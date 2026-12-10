@@ -1,0 +1,25 @@
+# Secrets and local environment files at any depth
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies, builds, generated reports, caches
+node_modules/
+dist/
+coverage/
+.vite/
+.cache/
+*.tsbuildinfo
+*.log
+apps/api/src/generated/
+
+# Local database files and volume directories
+postgres-data/
+*.sqlite
+*.sqlite3
+
+# Operating system files
+.DS_Store
+Thumbs.db

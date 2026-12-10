@@ -1,0 +1,86 @@
+name: pulseai
+
+services:
+  api:
+    build:
+      context: .
+      target: development
+    init: true
+    command: [npm, run, dev, --workspace, '@pulseai/api']
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      PORT: '3000'
+      SCHEDULER_MODE: internal
+      CHOKIDAR_USEPOLLING: 'true'
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - type: bind
+        source: ./apps/api/src
+        target: /workspace/apps/api/src
+        read_only: true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - --input-type=module
+        - -e
+        - const r=await fetch('http://127.0.0.1:3000/api/health');if(!r.ok)process.exit(1)
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      target: development
+    init: true
+    command: [npm, run, dev, --workspace, '@pulseai/web', --, --host, 0.0.0.0]
+    environment:
+      API_PROXY_TARGET: http://api:3000
+      CHOKIDAR_USEPOLLING: 'true'
+    ports:
+      - '127.0.0.1:5173:5173'
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ./apps/web/src
+        target: /workspace/apps/web/src
+        read_only: true
+      - type: bind
+        source: ./apps/web/index.html
+        target: /workspace/apps/web/index.html
+        read_only: true
+
+  check:
+    profiles: [tools]
+    build:
+      context: .
+      target: development
+    init: true
+    command: [npm, run, check]
+    environment:
+      LOG_LEVEL: silent
+
+  postgres-test:
+    profiles: [test]
+    image: postgres:17-bookworm
+    environment:
+      # Disposable local test credentials only; never reuse for Neon or production.
+      POSTGRES_USER: pulseai_test
+      POSTGRES_PASSWORD: local_test_only
+      POSTGRES_DB: pulseai_test
+    ports:
+      - '127.0.0.1:55432:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U pulseai_test -d pulseai_test]
+      interval: 5s
+      timeout: 3s
+      retries: 10

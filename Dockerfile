@@ -1,0 +1,43 @@
+# syntax=docker/dockerfile:1
+ARG NODE_IMAGE=node:22-bookworm-slim
+FROM ${NODE_IMAGE} AS base
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates openssl \
+    && rm -rf /var/lib/apt/lists/* \
+    && npm install --global npm@11.2.0
+WORKDIR /workspace
+RUN chown node:node /workspace
+USER node
+
+FROM base AS dependencies
+COPY --chown=node:node package.json package-lock.json .npmrc ./
+COPY --chown=node:node apps/api/package.json ./apps/api/package.json
+COPY --chown=node:node apps/web/package.json ./apps/web/package.json
+RUN npm ci --no-audit
+
+FROM dependencies AS development
+COPY --chown=node:node . .
+EXPOSE 3000 5173
+CMD ["npm", "run", "dev"]
+
+FROM development AS build
+RUN npm run build
+
+FROM base AS production-dependencies
+COPY --chown=node:node package.json package-lock.json .npmrc ./
+COPY --chown=node:node apps/api/package.json ./apps/api/package.json
+COPY --chown=node:node apps/web/package.json ./apps/web/package.json
+RUN npm ci --omit=dev --workspace @pulseai/api --include-workspace-root=false --no-audit
+
+FROM base AS production
+ENV NODE_ENV=production
+COPY --from=production-dependencies --chown=node:node /workspace/node_modules ./node_modules
+COPY --chown=node:node package.json ./package.json
+COPY --chown=node:node apps/api/package.json ./apps/api/package.json
+COPY --from=build --chown=node:node /workspace/apps/api/dist ./apps/api/dist
+COPY --from=build --chown=node:node /workspace/apps/web/dist ./apps/web/dist
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD node --input-type=module -e "const r=await fetch('http://127.0.0.1:'+process.env.PORT+'/api/health');if(!r.ok)process.exit(1)"
+ENV PORT=3000
+CMD ["node", "apps/api/dist/main.js"]

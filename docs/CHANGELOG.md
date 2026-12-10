@@ -1,0 +1,27 @@
+# Changelog
+
+## 2026-12-11 — Neon connection and GitHub target setup
+
+Moved user-provided pooled Neon URL into ignored DATABASE_URL and configured matching direct endpoint in DIRECT_URL; removed trailing unassigned connection text and preserved TLS parameters. Both authenticated TLS connectivity checks passed; API environment refreshed and frontend proxy remained healthy. Configured exact user-provided GitHub origin for milestone publication under standing authorization. No Neon schema changes, provisioning or additional application features.
+
+## 2026-12-11 — Container runtime verification
+
+Verified actual Linux development/check and production images, API/web proxy, non-root execution, runtime secret separation, production health/assets/404 and isolated PostgreSQL authenticated transaction. Removed checker-level NODE_ENV=test; corrected final container run passed29 tests, lint/format/types/coverage and production builds. Development API/web left running; disposable DB stopped and production smoke removed. Neon and GitHub prerequisites remain pending; no cloud DB, monitoring or AI acceptance claimed.
+
+## 2026-12-10 — Container-first workflow amendment
+
+Moved Docker foundation before Phase3 (new Phase2A), leaving Phase12 for hardening/review. Added multi-stage non-root Dockerfile, secret/build exclusion rules, dev API/web Compose services, container-check tools profile and disposable PostgreSQL test profile. Vite supports a server-only container-network API proxy and polling. Compose syntax validation passed; image build/runtime remains blocked by unavailable Docker engine. Recorded standing phase/major-step commit/push authorization after pending GitHub connection/target identification; no remote, commit or push created.
+
+## 2026-12-10 — Phases 1 and 2
+
+Finalized design under delegated authority: workspace/module boundaries, schema/DTOs, UTC/date rules, monitoring execution claims, incident baseline and severity, AI intent/quota/cache/stream design, UI/testing direction and hosting feasibility gate. Added DEC-007–009; retained previous decisions as history.
+
+Initialized private npm API/web workspaces, strict TypeScript, stable compatible pinned dependencies and lockfile, lint/format, Vite/Tailwind/React/TanStack Query, server-only environment validation, safe HTTP/logging/security infrastructure, liveness and compiled frontend delivery. Added 29 foundation tests and coverage output, verified actual dev/proxy/production startup. Git initialized locally without commit, remote, push or deployment. No database, monitoring, Socket.IO or AI feature functionality claimed. Final npm run check passed (lint, format, types,29 tests/coverage and both builds); final artifact/link/ignore/source/secret-bundle checks passed. See [PROGRESS](PROGRESS.md) for exact results and first external dependency.
+
+## 2026-12-10 — Phase 0
+
+Added documentation foundation: agent instructions, README, requirement traceability, stack, proposed architecture/design/schema/API/AI/UI/security/testing/deployment, phases, rules, decisions, progress, setup, and submission checklist.
+
+Added secret ignore rules and numbered configuration sections in tracked `.env.example` and local placeholder-only `.env`. Source PDF/master preserved. No application functionality, dependency installation, Git initialization/commit, cloud resources or deployment added. Verification results are maintained in [PROGRESS](PROGRESS.md); no application check results are claimed.
+
+Verified 24 artifacts, 71 relative links, 36 requirement IDs, all 15 phases, environment consistency/empty credential fields, Markdown fences, and 10 Git ignore probes. Static checks passed after correcting the validator's count assumption and Windows newline handling. Phase 0 complete; Phase 1 architecture/design awaiting approval.

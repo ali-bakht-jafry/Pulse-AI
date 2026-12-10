@@ -1,0 +1,53 @@
+# API contracts — Phase 1 selected design
+
+Selected under delegated design authority. CORE-005, AI-001/003/008, PROJ-002–007. Final contract below supersedes retained initial proposals. Phase2 implements only health and HTTP infrastructure; all feature routes remain future work. Same-origin production; Vite proxy locally.
+
+## Final transport contract
+
+- Success JSON `{data,meta?}`; error `{error:{code,message,requestId}}`; generated UUID `X-Request-Id`, never echo unchecked client IDs. Phase2 health `GET /api/health` => `{data:{status:"ok",service:"pulseai-api"}}` proves process liveness only. DB readiness arrives with DB integration. Unknown route404 NOT_FOUND; invalid JSON400 INVALID_JSON; >16KiB413 PAYLOAD_TOO_LARGE; unexpected error500 INTERNAL_ERROR with no raw values.
+- Records DTO: id,requestedAt,endpoint,method,latencyMs,statusCode,success,responseBytes,bodyTruncated; detail adds requestPayload,bodyKind,responseBody,errorCode/errorMessage. Page1/size20 defaults, size<=100, timestamp/latency/status sorts plus ID tie-breaker, dates UTC `[from,to)`, max30d. Statistics counts/rates and nullable mean plus max288 trend buckets. No results => null mean/rate. Incident DTO facts separate from hypotheses/recommendations/enrichment state.
+- Trigger `POST /api/monitor/trigger`: external mode only, auth Bearer secret, no user slot override; current DB slot. 200 `{data:{outcome:"completed"|"duplicate",runId}}` for durable completed work,409 active lease,401 auth,503 DB unavailable or uncertain state. Persisted upstream HTTP/network failure is still a completed monitoring execution. No premature success acknowledgment. No public manual trigger.
+- Chat `POST /api/ai/chat` accepts question1..2000 chars, optional valid IANA timezone. SSE events context(resolved range/mode), delta(text), complete(usage/answer metadata), error(safe code/message); JSON errors before stream starts. After streaming starts, error event then end; no fake complete. Quota/provider fallback uses context/complete with mode=fallback and actual retrieved facts where possible. Disconnect aborts provider request, never refunds quota or stores partial answer as complete.
+- Socket.IO events selected: monitoring:created `{id,requestedAt}`, incident:created `{id,recordId}`, incident:updated `{id}`. Emit only after commit; invalidate queries; reconnect refetches records/statistics/incidents/usage. Socket writes prohibited. Payload summaries initially integrated into detail/overview, not extra CRUD. Other routes below remain404 until their implementation phase.
+
+| Method / path               | Input                                                              | Output / expected status                           | Protection                              |
+| --------------------------- | ------------------------------------------------------------------ | -------------------------------------------------- | --------------------------------------- |
+| GET `/api/health`           | None                                                               | 200 liveness; no credentials/internal diagnostics  | Public, bounded                         |
+| GET `/api/ready`            | None                                                               | 200 ready, 503 unavailable; DB check with timeout  | Minimal output; deployment use          |
+| GET `/api/records`          | `page`, `pageSize`, `from`, `to`, `success`, `sortBy`, `sortOrder` | 200 bounded records + pagination                   | Public read rate limit                  |
+| GET `/api/records/:id`      | UUID                                                               | 200 bounded detail, 404 missing                    | Public read rate limit                  |
+| GET `/api/statistics`       | `from`, `to`, time bucket                                          | 200 counts/rate/latency/trend                      | Bounded ranges                          |
+| POST `/api/monitor/trigger` | Auth header; slot derived server-side                              | 200 completed/duplicate, 409 busy, 503 unavailable | Scheduler secret, external mode only    |
+| GET `/api/incidents`        | Pagination/time/severity                                           | 200 incidents                                      | Public read rate limit                  |
+| POST `/api/ai/chat`         | `{question, timezone?}`                                            | 200 answer stream or structured fallback           | Body limit, abuse control, global quota |
+| GET `/api/ai/usage`         | Bounded usage range                                                | 200 calls/tokens/cache/estimated cost              | Aggregates only                         |
+
+Health/readiness are separated for operational meaning, not a monitoring keep-alive. No public manual trigger, settings mutations, or unrestricted SQL endpoint proposed. Payload insight placement (record detail versus dedicated endpoint) must be decided from actual frontend needs.
+
+Pagination proposal: default page 1, pageSize 20, maximum 100; allowlisted sorting with UUID tie-breaker, default newest first. UTC ISO-8601 filters with inclusive lower/exclusive upper bound. Trend bucket/range caps and definitions of success/averages await approval. Summary lists exclude full bodies; details include bounded JSON. Validate all query/path/body values with Zod; reject unknown unsupported operations.
+
+Example proposed request: `GET /api/records?page=1&pageSize=20&sortBy=requestedAt&sortOrder=desc`.
+
+Illustrative empty response (contract example, not a real monitoring result):
+
+```json
+{ "data": [], "meta": { "page": 1, "pageSize": 20, "total": 0 } }
+```
+
+Proposed JSON error envelope:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request",
+    "requestId": "example-request-id"
+  }
+}
+```
+
+Expected generic errors: 400 validation, 401 missing/invalid scheduler auth, 404 missing resource, 409 run conflict, 413 oversized request, 429 public/AI request throttling, 500 safe unexpected error, 503 unavailable dependency. Quota fallback may be a successful response explicitly marked `fallback`; transport status must be finalized. Never return raw stack traces or secrets.
+
+Scheduler: proposed `Authorization: Bearer <SCHEDULER_SECRET>`, no URL query secret. Duplicate slot returns existing completion metadata only, not another outbound request. Reject malformed claims, handle active lease safely. AI SSE framing, mid-stream errors, final usage, client disconnect, and fallback content types require Phase 1 contracts; streaming is backend-to-browser, independent of Socket.IO updates.
+
+Socket.IO proposed events: `monitoring:created {id, requestedAt}`, `incident:created {id, recordId}`, `incident:updated {id}` after database commit. These invalidate matching queries. Reconnect refetches authoritative records/statistics/incidents/usage; no guaranteed event replay. Server must not accept monitoring writes from socket clients.

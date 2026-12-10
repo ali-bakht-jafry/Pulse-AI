@@ -1,0 +1,93 @@
+# Setup and external requirements
+
+Status2026-12-11: STEP1 pooled/direct Neon development URLs configured and authenticated connectivity verified; API environment refreshed. GitHub target is [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI). Do not paste the same credentials again. Prisma schema/migrations remain Phase3; Groq key remains unnecessary untilPhase7. Instructions below remain for fresh setups.
+
+Current stage: design and local initialization. **No credentials needed for the shell.** `.env` exists with numbered labels and blank secret fields; `.env.example` is a public placeholder template. The API loads the root file without overriding supplied process variables and validates it with Zod. Vite does not load that file. Never paste credentials into tracked Markdown, chat reports, source code, or example files.
+
+## Local tools
+
+Inspected versions and compatibility are in [STACK](STACK.md). Node/npm/Git and Docker CLI/Compose installed. Start Docker Desktop before Phase 3 integration tests; the Docker engine was unavailable during inspection. `psql`/`gh` are optional and absent. Do not install/update global tools during Phase 0.
+
+Read-only checks (PowerShell):
+
+```powershell
+node --version
+npm.cmd --version
+git --version
+docker --version
+docker compose version
+docker info
+```
+
+## Local commands (PowerShell, repository root)
+
+Container-first is the current workflow (DEC-010). Keep Docker Desktop running; use [container commands](DEPLOYMENT.md). Host commands below remain troubleshooting fallback. Actual development/production container runtime and isolated PostgreSQL checks passed on2026-12-11.
+
+```powershell
+docker compose up --build
+docker compose --profile tools run --rm --build check
+```
+
+First command starts API/web with hot-reloading source mounts; second verifies an image build without host node_modules or backend secrets. API reads runtime env_file, web never receives it. Start test PostgreSQL only with its test profile. No GitHub token goes in application `.env`. Once connected, provide the intended GitHub repository URL; standing authorization covers verified phase/major-step commits and pushes.
+
+```powershell
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open `http://127.0.0.1:5173`. Vite proxies API calls to port3000. Health: `http://127.0.0.1:3000/api/health`. This is a service-connection shell, not the Phase6 monitoring dashboard. No DB/Groq calls or scheduled monitoring occur yet. Ctrl+C stops both processes.
+
+```powershell
+npm.cmd run check
+npm.cmd test
+npm.cmd run test:coverage
+npm.cmd run build
+npm.cmd start
+```
+
+`check` runs lint, formatting, strict types, coverage tests and production build. `start` launches the compiled API. In development mode it serves API only; after production configuration and build, it serves the compiled frontend from the same port too. Production requires DATABASE_URL and external scheduling requires a secret >=32 chars; Groq can remain unavailable with future feature fallback. No migration/container scripts exist until Phase3/12. Exact execution results are recorded in [PROGRESS](PROGRESS.md), not implied by this command list.
+
+## External setup order
+
+| Label / phase        | Your action when requested                                                                                                               | Where the value goes                                                                                   |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| STEP 1 / Phase 3     | Create/sign into [Neon](https://neon.com/), remain Free; select a development branch and copy connection strings. Do not use production. | Local `DATABASE_URL`; same-branch direct `DIRECT_URL`.                                                 |
+| STEP 2 / Phase 3     | Start Docker Desktop. Project will supply a disposable isolated PostgreSQL configuration.                                                | `TEST_DATABASE_URL`, supplied locally by project; never Neon dev/prod.                                 |
+| STEP 3 / Phase 7     | Create/sign into [Groq Console](https://console.groq.com/), remain Free; create an API key and confirm model/limits.                     | Local `GROQ_API_KEY`. Keep model configurable.                                                         |
+| GitHub / Phases 2–11 | Provide desired repository location/name when needed; sign in through your normal Git/GitHub flow.                                       | No GitHub token in application `.env`; CI secrets only if actually necessary.                          |
+| STEP 4 / Phase 13    | Confirm Render Free/no-card eligibility; create separate production Neon branch/project; configure cron-job.org.                         | Production DB/Groq/scheduler secrets in Render; matching scheduler secret in cron-job.org auth header. |
+
+No paid plans, billing activation or card entry. If a provider requires a card, stop that provider setup and report it; alternatives require approval. Render account eligibility, actual free operation and policy compliance remain pending. No Render deploy token, cron-job.org API key or Neon management API key is required by the proposed manual setup. Do not collect unnecessary credentials.
+
+## Next action: Neon development connection strings (Phase 3 prerequisite)
+
+1. Sign in to Neon and choose the Free plan without adding billing/card details.
+2. Create/select a development project/branch; do not use a production database. Keep development and future production separate.
+3. Open Connect. Copy the PostgreSQL URL with connection pooling enabled into root `.env`, STEP1, `DATABASE_URL=`. Preserve TLS parameters such as `sslmode=require`.
+4. Disable pooling in the connection dialog and copy the direct URL for the **same branch/database** into `DIRECT_URL=`.
+5. Save locally; tell the agent only that both values are added. Do not paste the URLs in chat or tracked files.
+6. Start Docker Desktop for isolated database integration tests. If it requests setup/terms/admin action, finish that locally; do not authorize paid cloud resources.
+
+No Groq key, hosting account, GitHub token or scheduler configuration is needed for the next database phase. Existing pooled/direct credentials stay backend-only; the project will verify connectivity and migrations during Phase3, not assume success from filled fields.
+
+## Environment reference — validated contract
+
+| Variable                   | Required when / value guidance                                                                             |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                 | Supplied: development locally, production in hosting.                                                      |
+| `PORT`                     | Supplied local 3000; respect Render-provided port in production.                                           |
+| `LOG_LEVEL`                | Supplied `info`; validation/redaction in Phase 2.                                                          |
+| `DATABASE_URL`             | Phase 3: Neon **development** pooled PostgreSQL URL with TLS parameters; production value stays in Render. |
+| `DIRECT_URL`               | Phase3: direct migration URL for same development branch, selected Prisma7.                                |
+| `TEST_DATABASE_URL`        | Phase 3: isolated local/container PostgreSQL; never share dev/prod.                                        |
+| `GROQ_API_KEY`             | Phase 7: backend-only key.                                                                                 |
+| `GROQ_MODEL`               | Supplied candidate `openai/gpt-oss-120b`; verify account access.                                           |
+| `LLM_MAX_CALLS_PER_HOUR`   | Supplied 20; application must reject/cap higher values.                                                    |
+| `MONITOR_TARGET_URL`       | Supplied fixed `https://httpbin.org/anything`; not public user input.                                      |
+| `MONITOR_INTERVAL_MINUTES` | Supplied 5; assessment cadence cannot silently change.                                                     |
+| `SCHEDULER_MODE`           | Supplied internal locally; proposed external in production; no dual scheduling.                            |
+| `SCHEDULER_SECRET`         | Phase 13: securely generated locally; required for external mode, empty now.                               |
+
+When asked to enter a value, open local `.env`, find its numbered section, replace only the blank field, save, and report only that the step is complete. Do not print/share the value. Never prefix any secret with `VITE_`. Empty DB/Groq fields are intentional until the relevant phase; startup mode validation must explicitly define which features require them.
+
+Troubleshooting: if Docker info reports unavailable Linux engine, start Docker Desktop and verify it is ready before tests. If a DB connection fails, check correct branch, TLS, pooled/direct purpose and secret syntax without printing the URL. If model/429 errors occur, check Groq account limits and selected model, not automatic upgrades. Git has been initialized locally but no commit/remote is created. If `.env` appears tracked, stop and repair ignore/tracking before adding real secrets; `.gitignore` does not untrack existing files. If port3000/5173 is occupied, stop only your known previous dev process or set matching API/proxy ports; never terminate unrelated services. Node22.14.0/npm11 is the tested baseline; newer majors need compatibility review.

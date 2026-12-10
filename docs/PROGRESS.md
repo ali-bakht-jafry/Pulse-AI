@@ -1,0 +1,90 @@
+# Project progress
+
+Updated: 2026-12-11 (Asia/Karachi).
+
+## Latest configuration update
+
+User supplied repository target [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI) and appended one pooled Neon connection to local `.env`. Configured DATABASE_URL, derived matching DIRECT_URL, preserved TLS/query parameters and removed the stray pasted line. Both pooled/direct endpoints passed authenticated TLS SELECT1 using an ephemeral PostgreSQL client; no schema/migration/write operation performed against Neon. API recreated with current env_file, validated configuration and health/proxy passed. No credentials printed or put into tracked files.
+
+Origin is the exact provided repository; remote inspection found no refs. Git credential-manager account exists. Publishing the verified setup/container milestone follows reviewed explicit-path staging and actual push verification; do not assume write access from read access. No application-code/dependency changes in this step. Current schema/Prisma integration remains unimplemented; Phase3 is next. Historical credential/remote blockers below describe earlier state and are superseded by this entry.
+
+## Current state and authorization
+
+- Phases0/1/2 and Phase2A complete. Development/production containers, isolated PostgreSQL and corrected container check suite verified.
+- Latest user instruction explicitly approved Phase 1 and automatic local initialization/setup/design until user input is needed (DEC-007). This authorizes Phase 2 without repeated permission.
+- DEC-010 authorizes meaningful commits/pushes after verified phases/major steps. Exact origin now configured to the user-provided Pulse-AI repository; actual publication is verified through Git history/upstream and reported on completion. No paid/cloud provisioning, visibility change, force-push or deployment authorized.
+- Local branch main and original PDF/master preserved. Milestone publication uses explicit staged paths and secret checks; no environment file is eligible for Git.
+- Neon pooled/direct development connectivity and Docker28.4.0 Linux engine verified. No Prisma schema/migrations applied; Groq key remains a Phase7 prerequisite.
+
+## Completed scope
+
+Phase 0: 21 Markdown documents, labeled environment files, ignore rules. Verified 24 artifacts, 71 initial relative links, 36 requirement IDs, all 15 phases and environment/ignore consistency. Initial validator mistakes (count/Windows newline handling) were corrected; final checks passed.
+
+Phase 1: selected monolith/workspace/module boundaries, four-table schema, REST/Socket.IO/SSE contracts, incident baseline, query intents, advisory-lock execution/quota design, cache/timezone/pagination/retention rules, UI and testing direction. DEC-008 supersedes earlier proposed design status under delegated authority. Cloud hosting feasibility remains gated, not approved as proven reliable.
+
+Phase 2: npm workspaces apps/api and apps/web, exact dependency pins/lockfile, strict TypeScript, Vite/Tailwind, lint/format, Node API factory/server and graceful shutdown, root-only environment loading and Zod checks, Pino safe logging, Helmet, bounded JSON, safe request-ID errors, public API limiter, health liveness, production static serving, React service-connection shell/TanStack Query, Vitest/Supertest/React Testing Library and coverage. No monitoring records or artificial runtime data; no scheduled/external API/LLM calls.
+
+## Technical decisions
+
+- Node22.14.0/npm11.2.0 retained; TypeScript5.9.3 and jsdom26.1.0 avoid latest peer/engine incompatibilities; Prisma7.10.1 family selected for Phase3 but not installed/generated yet.
+- Environment permits blank credentials for development shell, requires production DB URL and external-mode scheduler secret >=32 chars. Neon URLs require TLS; test URLs must target local isolated *_test DB and cannot match dev DB identity.
+- API health means process liveness only. Unknown feature routes return404. Production serves compiled frontend after root build; no DB readiness claim.
+- See DEC-007/008/009, ARCHITECTURE, DESIGN, DATABASE, API, AI, AI_COST and TESTING for exact selected rules. Original DEC-003 through006 remain historical proposals superseded by DEC-008, not silently overwritten.
+
+## Verification results
+
+- npm install --no-audit: passed, 366 packages installed. One transitive whatwg-encoding deprecation warning; no engine/peer failure.
+- npm audit --json: passed, zero known vulnerabilities at inspection; not a security guarantee.
+- npm run lint: passed, zero warnings.
+- npm run typecheck: passed for API and web.
+- npm run test:coverage: passed, 3 files / 29 tests. Statements83.5%, branches80.24%, functions87.5%, lines82.22% for current foundation only; not future monitoring coverage. Reports under ignored coverage directory.
+- Initial coverage invocation found no tests because project include globs repeated workspace paths. Corrected explicit project roots and src-relative globs, rerun passed. No unresolved test failures.
+- npm run build: passed for web/API. Actual Vite build emitted HTML/CSS/JS and tsc emitted ESM backend.
+- Actual startup smoke via owned hidden subprocesses: API source startup from workspace cwd; Vite HTML/transformed TSX; real Vite-to-API health proxy; built API in production serving frontend/CSS/JS/CSP; API and missing-asset404. All processes stopped after checks. Production smoke used a nonconnecting placeholder DB configuration, not verified DB access. No Neon/Groq calls.
+- Final combined npm run check: passed (exit0), including lint, formatting, both typechecks, all29 tests/coverage and both builds. Final static checks passed:21 Markdown files,75 relative links,36 requirement IDs,15 phases,13 env keys,9 actual Git-ignore probes,exact dependency pins,original PDF/master hashes and no backend config names or configured secrets in compiled frontend bundles.
+- Not run: Prisma schema/migration integration tests, Socket.IO/monitoring/AI, hosted CI/CD, cloud deployment, browser screenshot or Mermaid renderer. Do not claim these passed.
+
+## Changed-file manifest
+
+Created Phase2: package.json, package-lock.json, .npmrc, .nvmrc, .editorconfig, .gitattributes, .prettierrc.json, .prettierignore, tsconfig.base.json, eslint.config.js, vitest.config.ts; apps/api/package.json, tsconfig.json, tsconfig.build.json, vitest.config.ts, src/main.ts, src/app.ts, src/app.test.ts, src/config/env.ts, src/config/env.test.ts, src/config/load-env.ts, src/lib/logger.ts, src/http/errors.ts; apps/web/package.json, tsconfig.json, vite.config.ts, vitest.config.ts, index.html, src/main.tsx, src/App.tsx, src/App.test.tsx, src/styles.css, src/lib/health.ts, src/test/setup.ts. Local .git created without staging/commit/remote. node_modules, dist and coverage generated and ignored.
+
+Modified: AGENTS.md, README.md, .gitignore, environment-file comments only (credential fields preserved), and design/state/setup documentation. Prettier normalized existing Markdown table formatting; no original PDF/master edits or user-file deletions. Documentation: STACK, ARCHITECTURE, DESIGN, DATABASE, API, AI, AI_COST, UI_UX, SECURITY, TESTING, DEPLOYMENT, PHASES, DECISIONS, PROGRESS, CHANGELOG, SETUP, RULES, REQUIREMENTS and SUBMISSION reflect phase scope/status or formatting.
+
+## Requirements covered and limitations
+
+Design/documentation traceability covers all36 IDs. Phase2 partially implements PROJ-001, PROJ-007, PROJ-010, UI-003/004 and DEPLOY-002 (environment/setup). Local tests support future TEST-001/002 but no hosted CI or comprehensive monitoring tests yet. CORE-001 through005 and AI feature acceptance remain unimplemented.
+
+No known failing foundation checks after fixes. Future prerequisites: Neon dev pooled/direct URLs (Phase3), Groq key (Phase7), GitHub/Render/scheduler accounts and explicit deployment authorization later. Hosting risks: cold-start versus scheduler timeout, Neon compute allowance under five-minute queries, account no-card eligibility and policy verification. No indefinite free/exact continuous execution guarantee.
+
+Working name remains provisional. No other design choice needs user input to finish current setup. Feature contracts are design, not promises of completed runtime behavior.
+
+## Next action
+
+Neon connection setup and container verification prerequisites are satisfied. Next development work is Phase3 Prisma/schema/migrations and isolated database integration tests, under the documented scoped phase workflow. Keep Docker running; no Groq key needed untilPhase7. GitHub target is established, so verified milestone commits/pushes follow standing authorization. No additional credentials need to be pasted into chat or tracked files.
+
+Suggested commits (not performed): docs: finalize monitoring architecture and implementation contracts; chore: initialize typed API and React workspaces with verified tooling.
+
+Source SHA256 baselines: PDF f7c817590dd2559d0b91e440263f93376a79690a75e25df34665531431864ffe; master 37ff9c8ea07bd15655f0af169fd4afc851b45917c15fdf542ec62de156c7c620.
+
+## Phase2A preparation history — 2026-12-10 (DEC-010)
+
+User explicitly moved containers ahead of database/feature development and requested verified phase/major-step commits and pushes after GitHub connection. Added Dockerfile, .dockerignore and compose.yaml. Updated Vite server-only API_PROXY_TARGET/polling and documentation/roadmap; environment values unchanged. No app dependencies added or cloud resources created. Phase12 now hardening/review, not initial containerization.
+
+Compose default and tools/test-profile `config --quiet` passed; default services are api/web. Actual `docker buildx build --check --target production .` failed before build due unavailable Docker Desktop Linux-engine pipe, matching `docker info`. Images, non-root runtime, container checks/dev proxy/test PostgreSQL health are therefore NOT verified. No Docker resources were created. Host npm run check rerun passed (lint, formatting, both typechecks,29 tests/coverage and both builds). Actual dev smoke with explicit API_PROXY_TARGET override and polling passed against owned API/Vite processes on isolated ports; all stopped. This is not container runtime evidence. Changed-file scope: Dockerfile, .dockerignore, compose.yaml, apps/web/vite.config.ts, AGENTS/README and architecture/deployment/setup/rules/requirements/roadmap/decision/progress/changelog docs. No environment credentials changed.
+
+Next prerequisites: start Docker Desktop (Linux engine), supply Neon pooled/direct development URLs when ready, and connect GitHub/provide intended repository URL for milestone publication. Docker steps run before proper feature implementation. No credentials should be shared in chat. Suggested pending commit: build: establish container-first development and verification workflow. GitHub identity in local config is not proof of account access.
+
+## Phase2A runtime verification — 2026-12-11
+
+This entry supersedes preparation-time Docker blockers above. User confirmed Docker running and authorized completion. Engine28.4.0 Linux; actual container runtime Node22.24.0/npm11.2.0. Host Node22.14.0 unchanged. Resolved Node base digest: `sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070`.
+
+- `docker compose --profile tools run --rm --build check`: first run passed29 tests, lint/format/types/coverage and builds. Coverage statements83.5%, branches80.24%, functions87.5%, lines82.22%, foundation only. Removed check-service outer NODE_ENV=test override that made the later Vite build include development React; Vitest sets its own test mode. Corrected final run passed all checks (exit0),29 tests and production JS318.87kB without the oversized-chunk warning.
+- `docker compose up -d --build --wait --wait-timeout 120 api web`: passed. Real API health at port3000, frontend HTML and Vite API proxy at5173. Non-root users, absent baked `.env`, readonly source mounts and no backend credential variables in web service verified. API/web left running for user preview.
+- `docker build --target production -t pulseai:phase2a .`: passed. Production JS318.87kB/gzip97.75kB, no oversized-chunk warning. API-only production dependencies installed. Local image manifest-list digest `sha256:17f4933168013138be3a039d81c77749f2f1b73bb8214c82a3bc5df8a16c5a46`; not pushed to any registry.
+- Actual production container smoke: passed healthy Docker HEALTHCHECK, frontend/CSS/JS/CSP, health JSON, API/asset404, non-root user, no `.env` or TypeScript dev dependency. Config-only placeholder DB URL used, no DB client/connection yet. Temporary production container stopped/removed.
+- `docker compose --profile test up -d --wait --wait-timeout 120 postgres-test`: passed. Authenticated TCP SQL, temporary table insert/read/rollback, tmpfs storage and loopback-only port55432 verified. Disposable test service stopped. No Prisma schema/migration tests claimed.
+- `docker buildx build --check --target production .`: passed, no Dockerfile warnings. Final documentation/source/ignore checks follow completion-record updates; no additional application changes were made.
+
+Changed: compose.yaml (build-mode fix), README and status/setup/deployment/testing/stack/roadmap/requirements/changelog documents. No dependency/application-code changes, environment credential edits or original PDF/master changes. Partial requirements: PROJ-001/007/008/010 and local DEPLOY-002; core monitoring/AI still unimplemented.
+
+Next: fill Neon development pooled DATABASE_URL and same-branch direct DIRECT_URL under STEP1 in ignored root `.env`. GitHub connection/target repository URL still pending; no commit/push/remote. Groq key is not needed untilPhase7. Development preview running at http://127.0.0.1:5173; collection is not implemented. Suggested pending commit: `build: verify container-first development and production workflows`.
