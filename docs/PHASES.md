@@ -26,3 +26,23 @@ All other phases below have an approval checkpoint **before starting**; Phase 1 
 | 14 — Final review/submission    | Phase 13 verification and repository access                                                 | Audit traceability/security/code/README/cost/CI/Docker/local reproducibility; final checklist and technical explanation.                      | All mandatory and selected AI requirements evidenced; known gaps explicit; submit/send only when authorized.                                                            | Not approved                                                |
 
 CI and deployment evidence cannot be claimed at Phase 6 even though core runtime should work then. Tests are added alongside implementation; Phase 11 consolidates verification. New approvals and status changes must be reflected in [PROGRESS](PROGRESS.md) and [DECISIONS](DECISIONS.md).
+
+## Next two phases — concrete scope for review
+
+### Phase3: database integration (next, implementation not started)
+
+- Objective: implement the selected four-table PostgreSQL schema and make Prisma usable from the containerized API. Existing Neon credentials, Docker and GitHub access are sufficient; no additional external key needed.
+- Files: API package manifest/root lockfile; `apps/api/prisma/schema.prisma`, reviewed versioned migration SQL, `apps/api/prisma.config.ts`, database client/lifecycle module and integration tests; Dockerfile/Compose generation and test wiring; affected setup/database/architecture/progress documents.
+- Work: inspect existing development schema first; configure paired stable Prisma CLI/client/PostgreSQL adapter, pooled runtime and direct migration URL; generate client in Linux, keeping generated files compatible with readonly source mounts; review/apply additive migrations to supplied development DB; build an isolated test database path and fail-closed test-identity guard. No development/production resets or fabricated monitoring rows. Prisma readiness must prove actual DB access, distinct from current process liveness.
+- Acceptance: schema validates; migrations apply cleanly to fresh test DB and safely to supplied dev DB; Prisma reads succeed; CRUD/unique/FK/CHECK/rollback/isolation tests run only in disposable Docker PostgreSQL. Existing tests/lint/types/build and actual container startup still pass. No secret in image/client/Git, no migration on ordinary startup. Document and push verified milestone under standing authorization.
+- Risks: inspect current schema before migration; direct/pooler distinction and TLS; generated client must survive development mounts and production packaging; do not confuse successful SQL SELECT1 with completed Prisma integration.
+
+### Phase4: core monitoring engine (after Phase3)
+
+- Objective: collect actual HTTP results through a reusable domain service with five-minute execution control and comprehensive tests. No Groq key required.
+- Files: `apps/api/src/modules/monitoring/**`, scheduling/claim/persistence modules and tests, Axios/node-cron dependencies, startup/shutdown integration, and relevant design/testing/progress documents.
+- Work: fresh random JSON POST to fixed httpbin endpoint,10-second timeout and bounded response; monotonic latency, UTC timestamps, status/body/failure persistence; internal five-minute cron calls the same service intended for authenticated external triggers. Durable unique slot, advisory-lock claim, fencing token and lease protect duplicate/overlapping persistence. Persist before publishing a notification through an injected boundary. External HTTP transport and Socket.IO delivery stay Phase5 unless separately scoped; no pretend realtime UI in Phase4.
+- Acceptance: actual controlled request yields a real persisted record; deterministic external mocks cover success/non-2xx/timeout/network/size/DB failure, duplicate/overlap and crash/lease behavior; isolated DB tests verify constraints/claims. Target monitoring-module coverage >=90% statements/lines/functions and>=85% branches. Check no publish before commit, no retry of uncertain slots and no unbounded transactions. Existing checks and container builds still pass; document remaining uncertainty and push milestone.
+- Risks: httpbin availability, scheduler timezone/cadence, uncertain work after process pause/crash and test isolation. Hosting feasibility remains a Phase13 gate; this phase does not prove production continuous monitoring.
+
+These are implementation plans, not claims of completed features. Approval of audit/planning does not start Phase3 or Phase4.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — Previous-phase audit and next-phase scope
+
+Audited Phases0/1/2/2A against requirements, code and current container/Git/credential state. Fresh health, repository sync, committed-secret/source-integrity/traceability checks and read-only Neon readiness passed;0 public base tables. Corrected stale documentation status/coverage/design statements. Added concrete Phase3 database and Phase4 monitoring plans with files, acceptance, test and container-generation/isolation requirements. No new application/schema implementation or DB writes.
+
 ## 2026-12-11 — Neon connection and GitHub target setup
 
 Moved user-provided pooled Neon URL into ignored DATABASE_URL and configured matching direct endpoint in DIRECT_URL; removed trailing unassigned connection text and preserved TLS parameters. Both authenticated TLS connectivity checks passed; API environment refreshed and frontend proxy remained healthy. Configured exact user-provided GitHub origin for milestone publication under standing authorization. No Neon schema changes, provisioning or additional application features.

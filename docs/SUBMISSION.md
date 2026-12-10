@@ -1,6 +1,6 @@
 # Final submission checklist
 
-Status: **Not ready**. All runtime/hosted evidence pending. Requirements in [REQUIREMENTS](REQUIREMENTS.md); actual results in [PROGRESS](PROGRESS.md). Check items only after verification.
+Status: **Not ready**. Foundation/container runtime and Neon connectivity are verified; complete application, hosted CI and deployment evidence remain pending. Requirements in [REQUIREMENTS](REQUIREMENTS.md); actual results in [PROGRESS](PROGRESS.md). Check final acceptance items only after their full verification.
 
 - [ ] CORE-001–005: real five-minute random JSON requests, persisted results, historical REST, live broadcasts.
 - [ ] UI-001–004: response table, live updates, state management, responsive and error/loading behavior.

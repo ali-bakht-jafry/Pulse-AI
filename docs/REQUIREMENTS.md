@@ -17,7 +17,7 @@ Priority M = mandatory assessment; B = selected Option B (optional in the PDF, c
 | UI-004     | Plus, p2/6      | Responsive layout; loading/error states; basic component tests.                                                                                                                     | 6,11     |
 | TEST-001   | M, p2           | CI executes test suite and lint checks; successful hosted run recorded.                                                                                                             | 11       |
 | TEST-002   | M, p2           | CI generates actual coverage reports/artifacts.                                                                                                                                     | 11       |
-| TEST-003   | M, p2/7         | Identify core components with rationale; comprehensive tests for one component. Monitoring engine proposed.                                                                         | 4,11     |
+| TEST-003   | M, p2/7         | Identify core components with rationale; comprehensive tests for one component. Monitoring engine selected.                                                                         | 4,11     |
 | AI-001     | B, p3           | Chat derives appropriate database queries from questions and conversational answers from retrieved facts.                                                                           | 8        |
 | AI-002     | B, p4           | Latency strictly greater than 2x average triggers automatic report containing timestamp, severity, endpoint, potential causes, actionable recommendations.                          | 9        |
 | AI-003     | B, p4           | Persist incident reports and display a dedicated Incidents tab.                                                                                                                     | 9        |
@@ -51,4 +51,4 @@ Page 1 says GitHub only; page 7 permits GitHub/GitLab. GitHub already selected b
 
 ## Open assumptions
 
-Approve HTTP POST choice, UTC/timezone rules, success definition, incident baseline/sample policy, history retention, query limits, and migration strategy in Phase 1. Failure recording, Docker, persistence of quotas, and detailed dashboard metrics come from the master prompt, not the PDF's minimum core. Token estimation is allowed by the master prompt; document it honestly against the PDF's token-counting wording.
+HTTP POST, UTC/timezone rules, success definition, incident baseline/sample policy, retention and query limits were selected under delegated Phase1 authority in DEC-008 and DESIGN. Phase3 will implement the reviewed migration strategy; cloud feasibility remains a deployment gate. Failure recording, Docker, persistence of quotas, and detailed dashboard metrics come from the master prompt, not the PDF's minimum core. Token estimation is allowed by the master prompt; document it honestly against the PDF's token-counting wording.

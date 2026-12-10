@@ -19,7 +19,7 @@ TEST-001–003, UI-004, AI-005–009, PROJ-001–007. Foundation tests/configura
 
 Isolated fixtures are permitted in test storage; never fabricate runtime monitoring. Mock Axios/httpbin and Groq calls; no paid or external network calls in CI. Freeze time/randomness where assertions require deterministic behavior. Guard test reset against nonlocal/non-test URLs and database identity. Never use Neon development/production as integration test target.
 
-Coverage proposal: monitoring module >=90% statements/lines/functions and >=85% branches, subject to Phase 1 approval; no numeric PDF requirement. Assert failure/concurrency semantics rather than chasing coverage alone. Reports should include text, HTML, and CI-consumable LCOV if supported. No coverage percentage currently exists.
+Selected monitoring-module target (DEC-008): >=90% statements/lines/functions and >=85% branches; no numeric PDF requirement. This target applies when the monitoring module is implemented in Phase4. Existing foundation coverage is83.5% statements,80.24% branches,87.5% functions and82.22% lines, from the verified container suite. Assert failure/concurrency semantics rather than chasing coverage alone. Current reports include text, HTML and LCOV; hosted CI remains Phase11.
 
 CI Phase11 will automate npm lockfile install, lint, strict typecheck, unit/integration/component tests, coverage artifacts, production builds; PostgreSQL service container with readiness wait and test-only connection. Local scripts now include `npm run check`, `npm test`, `npm run test:coverage`. No hosted pipeline exists yet. Add relevant tests during each implementation phase rather than deferring correctness until Phase11.
 

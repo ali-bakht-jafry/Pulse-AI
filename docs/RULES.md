@@ -2,7 +2,7 @@
 
 Latest workflow override (DEC-010): container-first from Phase2A onward; use Docker development/check/test flows before feature work, with Phase12 reserved for hardening/review. Once GitHub is connected and target known, commit/push verified phase or substantial-step changes under standing user authorization. This supersedes earlier prohibitions on automatic routine commits/pushes; it does not authorize deployment, force-push, unrelated changes, history rewrite or visibility changes. Before publication inspect exact staged paths/diff and exclude `.env`, keys, dependencies/builds/reports; do not use blanket staging without review.
 
-Approved constraints derive from [master prompt](../Master_prompt.txt); designs remain proposed until separately approved. See [AGENTS](../AGENTS.md) for session/approval workflow.
+Approved constraints derive from [master prompt](../Master_prompt.txt) and later user instructions. DEC-008 selected the Phase1 design under delegated authority; unapproved deviations remain proposals. See [AGENTS](../AGENTS.md) for session/approval workflow.
 
 Latest user instruction delegates Phase1 design choices and automatic local Phase2 setup until user input is needed; DEC-007/008 record this authority. Do not ask again for already-authorized Phase2 work. Future feature/cloud/publication boundaries remain scoped. Node ESM, exact package pins, TypeScript strict/noUncheckedIndexedAccess/exactOptionalPropertyTypes, src-adjacent behavioral tests, and root ESLint/Prettier configurations are now established.
 
