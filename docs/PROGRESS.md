@@ -8,6 +8,8 @@ User supplied repository target [Pulse-AI](https://github.com/ali-bakht-jafry/Pu
 
 Origin is the exact provided repository; remote inspection found no refs. Git credential-manager account exists. Publishing the verified setup/container milestone follows reviewed explicit-path staging and actual push verification; do not assume write access from read access. No application-code/dependency changes in this step. Current schema/Prisma integration remains unimplemented; Phase3 is next. Historical credential/remote blockers below describe earlier state and are superseded by this entry.
 
+Publication verified: initial setup/container milestone `c8001ac` committed and pushed to `origin/main` successfully. Main tracks origin/main. Explicit62-file staging, exact credential/private-key scan, ignored-environment check, relative-link and whitespace checks passed before commit. `.env`, dependencies, builds and coverage were excluded. Follow-up documentation records this successful publication; final local/remote SHA parity is checked after push. No full test rerun needed for credential-only/local-environment and documentation changes; previous container29-test/build checks remain applicable, and actual Neon/API/proxy checks ran in this step.
+
 ## Current state and authorization
 
 - Phases0/1/2 and Phase2A complete. Development/production containers, isolated PostgreSQL and corrected container check suite verified.

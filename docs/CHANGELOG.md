@@ -4,6 +4,8 @@
 
 Moved user-provided pooled Neon URL into ignored DATABASE_URL and configured matching direct endpoint in DIRECT_URL; removed trailing unassigned connection text and preserved TLS parameters. Both authenticated TLS connectivity checks passed; API environment refreshed and frontend proxy remained healthy. Configured exact user-provided GitHub origin for milestone publication under standing authorization. No Neon schema changes, provisioning or additional application features.
 
+Published initial verified foundation commit `c8001ac` to origin/main after scoped staging and credential/private-key checks. `.env`, dependencies, build output and coverage excluded; follow-up documentation records publication and connectivity evidence.
+
 ## 2026-12-11 — Container runtime verification
 
 Verified actual Linux development/check and production images, API/web proxy, non-root execution, runtime secret separation, production health/assets/404 and isolated PostgreSQL authenticated transaction. Removed checker-level NODE_ENV=test; corrected final container run passed29 tests, lint/format/types/coverage and production builds. Development API/web left running; disposable DB stopped and production smoke removed. Neon and GitHub prerequisites remain pending; no cloud DB, monitoring or AI acceptance claimed.

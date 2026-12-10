@@ -35,7 +35,7 @@ npm.cmd run check
 
 Runs lint, formatting, strict types, Vitest coverage and production builds. Individual commands: `npm.cmd test`, `npm.cmd run test:coverage`, `npm.cmd run build`. `npm.cmd start` runs compiled API; NODE_ENV=production also serves built frontend. Local startup/proxy/static delivery were exercised. Actual results: [PROGRESS](docs/PROGRESS.md).
 
-Monitoring engine is selected for comprehensive testing in Phase4. Current environment/HTTP/UI foundation tests are not evidence that monitoring or AI works. [Testing strategy](docs/TESTING.md). Git initialized locally, no commit/remote/publication; GitHub Actions remains Phase11.
+Monitoring engine is selected for comprehensive testing in Phase4. Current environment/HTTP/UI foundation tests are not evidence that monitoring or AI works. [Testing strategy](docs/TESTING.md). Verified setup/container milestone published to [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI) on main; GitHub Actions remains Phase11. Neon pooled/direct connectivity verified; schema/migrations remain Phase3.
 
 ## AI usage and cost
 

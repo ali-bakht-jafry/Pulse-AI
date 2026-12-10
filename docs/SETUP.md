@@ -2,6 +2,8 @@
 
 Status2026-12-11: STEP1 pooled/direct Neon development URLs configured and authenticated connectivity verified; API environment refreshed. GitHub target is [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI). Do not paste the same credentials again. Prisma schema/migrations remain Phase3; Groq key remains unnecessary untilPhase7. Instructions below remain for fresh setups.
 
+GitHub publication confirmed: initial setup/container commit c8001ac pushed to main and upstream configured. Repository/credentials setup is complete for the current development step; no GitHub token belongs in application `.env`.
+
 Current stage: design and local initialization. **No credentials needed for the shell.** `.env` exists with numbered labels and blank secret fields; `.env.example` is a public placeholder template. The API loads the root file without overriding supplied process variables and validates it with Zod. Vite does not load that file. Never paste credentials into tracked Markdown, chat reports, source code, or example files.
 
 ## Local tools
