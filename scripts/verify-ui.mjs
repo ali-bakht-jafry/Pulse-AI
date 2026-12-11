@@ -132,11 +132,11 @@ try {
       if (process.env.PULSEAI_BROWSER_FIXTURES === '1')
         await expect(page.locator('.incident-card')).toHaveCount(1);
     }
-    if (tab === 'payloads' && !usage.data.configured) {
+    if (tab === 'payloads' && !usage.data.providerConfigured) {
       await page.getByRole('button', { name: 'Summarize patterns' }).click();
       await expect(page.getByText(/Measured patterns.*fallback/)).toBeVisible();
     }
-    if (tab === 'assistant' && !usage.data.configured) {
+    if (tab === 'assistant' && !usage.data.providerConfigured) {
       await page
         .getByLabel('What would you like to understand?')
         .fill('How is the API performing today?');
