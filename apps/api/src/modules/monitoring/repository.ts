@@ -3,6 +3,7 @@ import { Prisma } from '../../generated/prisma/client.js';
 import type { Database } from '../../lib/database.js';
 import type { ClaimResult, MonitoringRepository } from './types.js';
 import { TARGET } from './types.js';
+import { detectIncident } from '../incidents/detector.js';
 
 type Transaction = Prisma.TransactionClient;
 async function lockAndTime(tx: Transaction) {
@@ -78,6 +79,7 @@ export function createMonitoringRepository(database: Database): MonitoringReposi
                   : observation.responseBody,
           },
         });
+        await detectIncident(tx, record);
         await tx.monitoringRun.update({
           where: { id: run.id },
           data: { state: 'completed', completedAt: clock.now },

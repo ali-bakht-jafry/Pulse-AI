@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11: Phase 9 incidents
+
+Added transactional 24-hour latency baselines, persisted reports, one-attempt asynchronous AI enrichment with fallback, incident APIs/socket events and severity/range/pagination UI. Container checks and 42 DB tests passed.
+
 ## 2026-12-11: Phase 8 assistant
 
 Added validated intents, safe bounded retrieval, SSE/cancellation, shared quota/cache integration, measured-data fallbacks and assistant/usage UI. Container checks, 37 DB tests and actual browser fallback/accessibility passed; live Groq pending.

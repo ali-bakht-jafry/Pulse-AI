@@ -1,5 +1,9 @@
 # Project progress
 
+## Phase 9 complete
+
+Transactional latency incidents, immutable baseline evidence, safe enrichment worker and incident UI/API are implemented. Full container check and 42 DB tests passed; development browser responsive/axe checks passed. See [Phase 9 report](PHASE_9_REPORT.md). Phase 8 published as 70451db. Continuing payloads and CI.
+
 ## Phase 8 complete
 
 Grounded assistant, real SSE, safe database retrieval, cache and professional accessible UI are implemented and verified. Full container check and 37 isolated DB tests passed; actual browser fallback passed three viewport sizes and axe. See [Phase 8 report](PHASE_8_REPORT.md). Live Groq verification remains pending the key. Continuing authorized Phases 9-11.

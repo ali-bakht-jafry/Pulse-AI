@@ -29,13 +29,12 @@ import './dashboard.css';
 
 const LatencyChart = lazy(() => import('./LatencyChart'));
 const AssistantPanel = lazy(() => import('./AssistantPanel'));
-type View = 'overview' | 'history' | 'assistant';
+const IncidentsPanel = lazy(() => import('./IncidentsPanel'));
+type View = 'overview' | 'history' | 'assistant' | 'incidents';
 const viewFromHash = (): View =>
-  window.location.hash === '#assistant'
-    ? 'assistant'
-    : window.location.hash === '#history'
-      ? 'history'
-      : 'overview';
+  ['history', 'assistant', 'incidents'].includes(window.location.hash.slice(1))
+    ? (window.location.hash.slice(1) as View)
+    : 'overview';
 const ranges: Record<Range, string> = {
   '24h': 'Last 24 hours',
   '7d': 'Last 7 days',
@@ -70,12 +69,7 @@ export function Dashboard() {
     enabled: monitoringView,
   });
   useEffect(() => {
-    const change = () => {
-      if (window.location.hash === '#history') setView('history');
-      else if (window.location.hash === '#assistant') setView('assistant');
-      else if (window.location.hash === '#overview' || window.location.hash === '')
-        setView('overview');
-    };
+    const change = () => setView(viewFromHash());
     window.addEventListener('hashchange', change);
     return () => window.removeEventListener('hashchange', change);
   }, []);
@@ -132,10 +126,14 @@ export function Dashboard() {
             <History size={18} aria-hidden="true" />
             Request history
           </a>
-          <div className="nav-item future">
+          <a
+            href="#incidents"
+            className={view === 'incidents' ? 'nav-item active' : 'nav-item'}
+            aria-current={view === 'incidents' ? 'page' : undefined}
+          >
             <ShieldAlert size={18} aria-hidden="true" />
-            Incidents<span className="soon">Soon</span>
-          </div>
+            Incidents
+          </a>
           <a
             href="#assistant"
             className={view === 'assistant' ? 'nav-item active' : 'nav-item'}
@@ -184,11 +182,13 @@ export function Dashboard() {
             <span>Workspace</span>
             <span className="breadcrumb-slash">/</span>
             <strong>
-              {view === 'assistant'
-                ? 'Assistant'
-                : view === 'history'
-                  ? 'Request history'
-                  : 'Overview'}
+              {view === 'incidents'
+                ? 'Incidents'
+                : view === 'assistant'
+                  ? 'Assistant'
+                  : view === 'history'
+                    ? 'Request history'
+                    : 'Overview'}
             </strong>
           </div>
           <div className={'connection-pill ' + realtime.connection} role="status">
@@ -204,19 +204,23 @@ export function Dashboard() {
                 YOUR MONITORING WORKSPACE
               </div>
               <h1>
-                {view === 'assistant'
-                  ? 'Monitoring assistant'
-                  : view === 'history'
-                    ? 'Request history'
-                    : 'Monitoring overview'}
+                {view === 'incidents'
+                  ? 'Latency incidents'
+                  : view === 'assistant'
+                    ? 'Monitoring assistant'
+                    : view === 'history'
+                      ? 'Request history'
+                      : 'Monitoring overview'}
                 <span className="heading-dot">.</span>
               </h1>
               <p>
-                {view === 'assistant'
-                  ? 'Useful answers, grounded in measured data.'
-                  : view === 'history'
-                    ? 'The complete picture behind every request.'
-                    : 'A real-time pulse on your API performance.'}
+                {view === 'incidents'
+                  ? 'Measured deviations. Evidence before explanations.'
+                  : view === 'assistant'
+                    ? 'Useful answers, grounded in measured data.'
+                    : view === 'history'
+                      ? 'The complete picture behind every request.'
+                      : 'A real-time pulse on your API performance.'}
               </p>
             </div>
             {monitoringView && (
@@ -513,6 +517,17 @@ export function Dashboard() {
               pending={realtime.pending}
               onUpdate={refresh}
             />
+          )}
+          {view === 'incidents' && (
+            <Suspense
+              fallback={
+                <div className="panel-state" role="status">
+                  Loading incidents...
+                </div>
+              }
+            >
+              <IncidentsPanel />
+            </Suspense>
           )}
           {view === 'assistant' && (
             <Suspense

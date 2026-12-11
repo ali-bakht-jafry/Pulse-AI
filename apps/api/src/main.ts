@@ -6,6 +6,8 @@ import { createAiCache } from './modules/ai/cache.js';
 import { createGateway } from './modules/ai/gateway.js';
 import { createGroqProvider } from './modules/ai/provider.js';
 import { createAssistant } from './modules/assistant/service.js';
+import { createIncidentRepository } from './modules/incidents/repository.js';
+import { createEnrichment, startIncidentWorker } from './modules/incidents/enrichment.js';
 import { createApp } from './app.js';
 import { loadEnvironment } from './config/load-env.js';
 import { createLogger } from './lib/logger.js';
@@ -35,6 +37,7 @@ const ai = database
 const server = createServer(
   createApp(env, logger, database ? () => verifyDatabase(database) : undefined, {
     ...(database ? { history: createHistoryRepository(database) } : {}),
+    ...(database ? { incidents: createIncidentRepository(database) } : {}),
     ...(ai ? { ai } : {}),
     ...(ai && database ? { assistant: createAssistant(database, ai) } : {}),
     execute: () => (execute ? execute() : Promise.resolve({ state: 'unavailable' })),
@@ -45,6 +48,11 @@ const execute = database
   ? createMonitoringService(createMonitoringRepository(database), collectHttp, async (id) => {
       ai?.cache.clear();
       await realtime.publish(id);
+      const incident = await database.incident.findUnique({
+        where: { recordId: id },
+        select: { id: true },
+      });
+      if (incident) realtime.io.emit('incident:created', { id: incident.id });
     })
   : undefined;
 const scheduler = execute
@@ -52,6 +60,15 @@ const scheduler = execute
       logger.info(result, 'Monitoring execution finished'),
     )
   : undefined;
+const incidentWorker =
+  database && ai
+    ? startIncidentWorker(
+        createEnrichment(database, ai, async (id) => {
+          realtime.io.emit('incident:updated', { id });
+        }),
+        () => logger.warn('Incident enrichment could not finish; saved facts remain available'),
+      )
+    : undefined;
 
 server.on('error', () => {
   logger.fatal('HTTP server could not start; check port availability');
@@ -73,7 +90,7 @@ function shutdown() {
       resolve();
     }),
   );
-  void Promise.all([closed, scheduler?.stop(), realtime.close()])
+  void Promise.all([closed, scheduler?.stop(), incidentWorker?.stop(), realtime.close()])
     .then(() => database?.$disconnect())
     .catch(() => {
       logger.error('Shutdown could not finish cleanly');

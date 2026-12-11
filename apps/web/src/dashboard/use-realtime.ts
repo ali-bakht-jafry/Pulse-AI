@@ -16,6 +16,8 @@ export function useRealtime() {
       setConnection('live');
       void client.invalidateQueries({ queryKey: ['statistics'] });
       void client.invalidateQueries({ queryKey: ['records'] });
+      void client.invalidateQueries({ queryKey: ['incidents'] });
+      void client.invalidateQueries({ queryKey: ['ai-usage'] });
     });
     socket.on('disconnect', () => setConnection('reconnecting'));
     socket.on('connect_error', () => setConnection('offline'));
@@ -26,6 +28,13 @@ export function useRealtime() {
       // Let a person reading or inspecting the table choose when its rows move.
       setPending(true);
     });
+    const incidentUpdated = (event: unknown) => {
+      if (!z.object({ id: z.uuid() }).safeParse(event).success) return;
+      void client.invalidateQueries({ queryKey: ['incidents'] });
+      void client.invalidateQueries({ queryKey: ['ai-usage'] });
+    };
+    socket.on('incident:created', incidentUpdated);
+    socket.on('incident:updated', incidentUpdated);
     return () => {
       socket.removeAllListeners();
       socket.io.removeAllListeners();

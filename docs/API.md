@@ -1,5 +1,9 @@
 # API contracts — Phase 1 selected design
 
+## Implemented Phase 9 incidents
+
+`GET /api/incidents` accepts from/to (up to 30 days), severity warning/critical, page/pageSize (max100). Results include saved baseline evidence and explicitly unconfirmed guidance. `GET /api/incidents/:id` returns the stored report or404. Socket events `incident:created` and `incident:updated` carry only the incident UUID after persistence.
+
 ## Implemented Phase 8 assistant
 
 `POST /api/ai/chat` accepts `{question, timezone}`; question is 1-2000 characters and time zone is an IANA name. Returns SSE context/delta/complete events; deltas are provisional until complete. Invalid/ambiguous ranges return 400, unavailable DB returns 503 and busy/rate limited requests return 429. Client disconnect aborts upstream. Complete includes mode, reason, measured facts, resolved range and call IDs. Missing provider/quota/invalid output returns deterministic facts.
