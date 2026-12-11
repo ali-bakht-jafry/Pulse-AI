@@ -1,0 +1,75 @@
+name: pulseai-ci
+
+services:
+  check:
+    image: pulseai-ci-development:local
+    build:
+      context: .
+      target: development
+    init: true
+    environment:
+      LOG_LEVEL: silent
+    volumes:
+      - ./coverage:/workspace/coverage
+    command: [npm, run, check]
+
+  postgres-test:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: pulseai_test
+      POSTGRES_PASSWORD: local_test_only
+      POSTGRES_DB: pulseai_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U pulseai_test -d pulseai_test]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  integration:
+    image: pulseai-ci-development:local
+    init: true
+    environment:
+      PULSEAI_DATABASE_MODE: test
+      TEST_DATABASE_URL: postgresql://pulseai_test:local_test_only@postgres-test:5432/pulseai_test
+      LOG_LEVEL: silent
+    volumes:
+      - ./coverage:/workspace/coverage
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    command: [npm, run, test:integration, --workspace, '@pulseai/api']
+
+  seed-browser:
+    image: pulseai-ci-development:local
+    environment:
+      PULSEAI_DATABASE_MODE: test
+      PULSEAI_BROWSER_FIXTURES: '1'
+      TEST_DATABASE_URL: postgresql://pulseai_test:local_test_only@postgres-test:5432/pulseai_test
+      LOG_LEVEL: silent
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    command: [npx, tsx, apps/api/src/test/seed-browser.ts]
+
+  app:
+    image: pulseai-ci-production:local
+    build:
+      context: .
+      target: production
+    init: true
+    stop_grace_period: 50s
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      LOG_LEVEL: warn
+      DATABASE_URL: postgresql://pulseai_test:local_test_only@postgres-test:5432/pulseai_test
+      GROQ_API_KEY: ''
+      SCHEDULER_MODE: external
+      SCHEDULER_SECRET: isolated-browser-test-secret-not-for-deployment
+    ports:
+      - '127.0.0.1:3300:3000'
+    depends_on:
+      postgres-test:
+        condition: service_healthy

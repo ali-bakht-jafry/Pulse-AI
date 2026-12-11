@@ -123,6 +123,44 @@ try {
     );
     results.push({ viewport: name, width, height, overflow: false, axeViolations: 0 });
   }
+  const usage = await (await context.request.get(base + '/api/ai/usage')).json();
+  for (const tab of ['incidents', 'payloads', 'assistant']) {
+    await page.setViewportSize({ width: 1440, height: 1100 });
+    await page.goto(base + '/#' + tab, { waitUntil: 'networkidle' });
+    if (tab === 'incidents') {
+      await expect(page.getByRole('button', { name: 'Refresh incidents' })).toBeVisible();
+      if (process.env.PULSEAI_BROWSER_FIXTURES === '1')
+        await expect(page.locator('.incident-card')).toHaveCount(1);
+    }
+    if (tab === 'payloads' && !usage.data.configured) {
+      await page.getByRole('button', { name: 'Summarize patterns' }).click();
+      await expect(page.getByText(/Measured patterns.*fallback/)).toBeVisible();
+    }
+    if (tab === 'assistant' && !usage.data.configured) {
+      await page
+        .getByLabel('What would you like to understand?')
+        .fill('How is the API performing today?');
+      await page.getByRole('button', { name: 'Ask assistant', exact: true }).click();
+      await expect(page.getByLabel('Assistant response')).toBeVisible();
+    }
+    for (const width of [1440, 768, 375, 812, 1920]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        tab + ' overflow',
+      );
+      const audit = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+        .analyze();
+      assert.deepEqual(
+        audit.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) })),
+        [],
+        tab + ' accessibility',
+      );
+      results.push({ tab, width, axeViolations: 0 });
+    }
+    await page.screenshot({ path: 'artifacts/' + tab + '.png', fullPage: true });
+  }
   assert.deepEqual(errors, [], 'Browser runtime or console errors');
   await writeFile(
     'artifacts/ui-verification.json',
