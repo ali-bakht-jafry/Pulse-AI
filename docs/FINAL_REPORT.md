@@ -8,8 +8,8 @@ Phases 0-12 are implemented and verified. Phase 13 is deployed with operational 
 
 - Application: https://pulse-ai-1-ikvd.onrender.com/
 - Repository: https://github.com/ali-bakht-jafry/Pulse-AI
-- Verified application revision: f710e26164a92260670f4c5ef346632257e9317f. Render revision cannot be independently confirmed without dashboard access.
-- Hosted CI: [run 48776011852](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48776011852), completed successfully; 155 unit/UI and 46 isolated PostgreSQL tests, lint, formatting, types, builds, dependency audit, container restrictions, browser/accessibility checks and 55 responsive combinations passed. These are the latest completed application checks, not a claim that all 201 tests were rerun during this documentation update.
+- Final reviewed application revision: 840a3608880c086bd5192c69d8640972425891d0. Render revision cannot be independently confirmed without dashboard access.
+- Hosted CI: [run 48795877827](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48795877827), completed successfully; 155 unit/UI and 46 isolated PostgreSQL tests, lint, formatting, types, builds, dependency audit, container restrictions, browser/accessibility checks and 55 responsive combinations passed. All 201 tests and the full listed pipeline passed on the final application revision.
 
 ## Public verification
 
@@ -19,7 +19,7 @@ User supplied cron-job.org evidence of successful HTTP 200 execution at 18:40:16
 
 Deployed AI usage showed two successful provider calls (one intent, one answer), 1046 input tokens and 240 output tokens, no unknown usage, 18 of 20 calls remaining in the trailing hour. The displayed USD value is an equivalent paid estimate, not a billed charge. Earlier controlled development tests also verified structured output, SSE and payload summaries; provider availability is not guaranteed indefinitely.
 
-Public desktop/mobile browser checks found no runtime errors or375px horizontal overflow. A full axe audit identified the brand accessible-name mismatch; the final correction references the visible brand text using aria-labelledby, including when collapsed. This is a small frontend correction after the cited application CI revision; Local full axe checks passed expanded desktop, collapsed desktop and mobile, including the saved collapsed preference. Seven dashboard component tests and a frontend production build passed during correction review; hosted CI will verify the pushed revision.
+Public desktop/mobile browser checks found no runtime errors or375px horizontal overflow. A full axe audit identified the brand accessible-name mismatch; the final correction references the visible brand text using aria-labelledby, including when collapsed. This is a small frontend correction after the cited application CI revision; Local full axe checks passed expanded desktop, collapsed desktop and mobile, including the saved collapsed preference. Seven dashboard component tests and a frontend production build passed during correction review; Hosted CI run48795877827 subsequently passed the complete pipeline on840a360.
 
 ## Operations and remaining account checks
 
