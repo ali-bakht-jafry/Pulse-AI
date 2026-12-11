@@ -1,5 +1,9 @@
 # Dashboard UI/UX — implemented Phase6
 
+## Implemented insights screens
+
+Assistant, incidents and payload insights follow the existing charcoal/emerald shell, responsive native controls and explicit measured-data/fallback labels. AI usage shows durable shared quota and unknown token/cost values honestly. Incident hypotheses remain separate from immutable baseline evidence; payload samples show sampled/full counts. All text is escaped React content. Automated axe/browser checks supplement component tests; they are not a full accessibility certification.
+
 ## Phase6 visual implementation
 
 Verified in actual development and compiled production browsers at1440/768/375/812-landscape/1920 widths with real records, zero axe violations and no page overflow. Reviewed desktop/mobile/inspector screenshots; keyboard Escape/focus restoration, modal background scroll lock and offline recovery passed. Tests found and corrected initial focus, ARIA naming and table-contained screen-reader positioning issues. Remaining text below the implementation section is retained design history.

@@ -1,5 +1,9 @@
 # API contracts — Phase 1 selected design
 
+## Payload analysis implemented
+
+GET `/api/payloads` accepts from/to (maximum30 days) and returns deterministic latest100 response structure patterns with full matching count and explicit unknown/truncated indicators. POST `/api/ai/payload-summary` accepts the same range in JSON, produces a schema-validated optional AI summary or useful measured-data fallback, and uses the shared quota/cache. Neither endpoint returns raw body values.
+
 ## Implemented Phase 9 incidents
 
 `GET /api/incidents` accepts from/to (up to 30 days), severity warning/critical, page/pageSize (max100). Results include saved baseline evidence and explicitly unconfirmed guidance. `GET /api/incidents/:id` returns the stored report or404. Socket events `incident:created` and `incident:updated` carry only the incident UUID after persistence.

@@ -1,5 +1,7 @@
 # Development roadmap
 
+Current authorization: complete through Phase11 without further approval. Phases7-10 are implemented, tested and pushed. Phase11 hosted CI/browser verification succeeded (run48766903161); Phase12 hardening, Phase13 deployment and Phase14 submission remain outside this request. Earlier approval/status statements below are historical.
+
 Current delivery: user approved Phases5/6 together; both are complete, with137 unit/integration tests and actual development/production browser verification. Phase7 is the next approval checkpoint. Earlier scope/status entries below are retained history where superseded.
 
 Every phase requires its own explicit approval before implementation; one phase does not authorize another. Review relevant docs and repository, present scope/files/decisions/risks/acceptance/checks, then wait. After approval implement only that scope, run checks, update records, report evidence, and request next approval. Significant deviations require renewed approval. See [AGENTS](../AGENTS.md).
