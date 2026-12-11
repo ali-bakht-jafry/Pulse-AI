@@ -1249,6 +1249,7 @@ a.nav-item:hover {
     display: none;
   }
   .sidebar nav {
+    flex-wrap: wrap;
     display: flex;
     gap: 10px;
     padding-top: 16px;
