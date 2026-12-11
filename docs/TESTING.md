@@ -1,5 +1,7 @@
 # Testing strategy — verified database and monitoring
 
+Final verification: [CI run48795877827](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48795877827) passed on840a360, including201 tests, production browser/runtime checks and55 responsive cases. Final brand accessibility correction passed expanded/collapsed/mobile full axe checks. See [FINAL_REPORT](FINAL_REPORT.md).
+
 ## Final hosted verification
 
 See [FINAL_REPORT](FINAL_REPORT.md) for 2026-12-11 public HTTP/history/provider checks and the latest passing hosted CI run48776011852 (201 unit/integration tests plus production browser/runtime and55 responsive cases). Final review also corrected the brand accessible name; earlier CI evidence is distinct from verification of this final correction.

@@ -8,7 +8,7 @@ Phases 0-12 are implemented and verified. Phase 13 is deployed with operational 
 
 - Application: https://pulse-ai-1-ikvd.onrender.com/
 - Repository: https://github.com/ali-bakht-jafry/Pulse-AI
-- Final reviewed application revision: 840a3608880c086bd5192c69d8640972425891d0. Render revision cannot be independently confirmed without dashboard access.
+- Final reviewed application revision: 840a3608880c086bd5192c69d8640972425891d0. The live site now exposes the corrected workspace-brand-name attribute, confirming delivery of the final frontend correction. Exact Render deployment metadata was not inspected.
 - Hosted CI: [run 48795877827](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48795877827), completed successfully; 155 unit/UI and 46 isolated PostgreSQL tests, lint, formatting, types, builds, dependency audit, container restrictions, browser/accessibility checks and 55 responsive combinations passed. All 201 tests and the full listed pipeline passed on the final application revision.
 
 ## Public verification
