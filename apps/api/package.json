@@ -13,7 +13,8 @@
     "db:migrate": "prisma migrate deploy --config prisma.config.ts",
     "db:status": "prisma migrate status --config prisma.config.ts",
     "test:integration": "tsx src/test/run-integration.ts",
-    "monitor:once": "tsx src/modules/monitoring/once.ts"
+    "monitor:once": "tsx src/modules/monitoring/once.ts",
+    "ai:smoke": "tsx src/modules/ai/smoke.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
@@ -28,7 +29,9 @@
     "pino": "10.4.0",
     "pino-http": "11.0.0",
     "socket.io": "4.8.4",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "groq-sdk": "1.6.0",
+    "node-cache": "5.1.2"
   },
   "devDependencies": {
     "@types/express": "5.0.6",

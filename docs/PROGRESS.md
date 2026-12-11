@@ -2,6 +2,10 @@
 
 Updated: 2026-12-11 (Asia/Karachi).
 
+## Current delivery — Phases7 through11
+
+User explicitly authorized completion through Phase11. Phase7 AI gateway/accounting/cache implemented;122 unit/UI and32 isolated DB tests plus lint/format/types/build passed, audit0. Additive nullable accounting migration applied to disposable PostgreSQL then development Neon without resets. [Phase7 report](PHASE_7_REPORT.md) records contracts and limits. Groq key is blank; user was asked asynchronously to fill existing STEP3. No live provider/account verification is claimed. Continue Phases8–11 with mocked SDK tests and honest measured-data fallbacks. Deployment/paid resources and Phase12+ remain outside authorization.
+
 ## Current delivery — Phases5/6 authorized
 
 Both authorized phases are complete. Production browser pass also succeeded against compiled `pulseai:phase6`: actual data, lazy chart/CSP, same-origin socket, five viewport sizes, modal scroll lock/Escape/focus, native controls/navigation, offline recovery/refetch and zero automated axe violations/unexpected console errors. Production Docker health and graceful shutdown exit0 passed; temporary container removed. Disposable test DB stopped; development API/web remain healthy at http://127.0.0.1:5173. Screenshots and separate development/production JSON evidence are local ignored artifacts; no registry/cloud deployment or hosted CI claim. Final publication follows reviewed staging, configured-secret scan, source hashes and documentation checks. Phase7 AI foundation is the next checkpoint and requires new authorization; Groq credentials can remain blank until then.

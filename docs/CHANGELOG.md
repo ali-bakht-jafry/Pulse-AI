@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — Phase7 AI foundation
+
+Added official Groq provider adapter, shared persistent trailing-hour quota, token preflight/actual usage/cost/duration accounting, bounded revision-aware cache and safe usage API. Added nullable duration/usage metadata migration; preserved development data.122 unit/UI and32 DB tests, lint/types/build and audit0 passed. Groq key remains pending; no live provider success claimed. See PHASE_7_REPORT.
+
 ## 2026-12-11 — Phase6 professional monitoring dashboard
 
 Replaced the connection shell with actual-data metrics, latency chart, outcome summary, filterable/sortable/paginated history and a request/response inspector. Applied the requested UI UX Pro Max guidance with a charcoal sidebar, light canvas, emerald semantic tokens and responsive layouts. Added Socket.IO cache recovery, stable history updates, honest loading/empty/error states, chart text alternative, safe JSON rendering and modal focus/scroll behavior. Added frontend unit tests and reusable Playwright/axe browser verification; generated screenshots/reports remain ignored.108 unit/UI tests and29 DB integration tests passed; final Linux lint/format/types/build passed. No AI functionality or hosted deployment claimed.

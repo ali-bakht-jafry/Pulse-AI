@@ -1,5 +1,7 @@
 # API contracts — Phase 1 selected design
 
+Phase7 implements GET `/api/ai/usage`: trailing-hour used/remaining/limit, actual known token totals, unknown-usage count, equivalent paid estimate (not billing), per-state/purpose counts, configured-model/provider flag and process-local cache metrics. No query overrides; safe503 on unavailable accounting. AI credentials never appear in this response. Assistant/incident/payload routes are implemented in their next authorized phases.
+
 ## Phase5 implemented transport
 
 GET `/api/records`, GET `/api/records/:id`, GET `/api/statistics` and POST `/api/monitor/trigger` are implemented. Record lists exclude payloads; detail includes the bounded stored body and safe error. Query validation rejects unknown fields, invalid UUID/date/sort/page values and ranges over30 days. Default range is trailing24h; bounds are inclusive `from`, exclusive `to`. Lists default20, cap100 and sort with an ID tie-breaker; null status sorts last. Responses have `Cache-Control: no-store` and existing request IDs/error envelopes.

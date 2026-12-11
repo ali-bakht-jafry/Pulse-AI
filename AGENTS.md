@@ -8,6 +8,8 @@ Read this file, [progress](docs/PROGRESS.md), [phases](docs/PHASES.md), [decisio
 
 ## Approval workflow
 
+Latest authorization: user explicitly requested completion through Phase11, approving Phases7-11 together. Implement, verify and push each phase without repeated approval. Continue mocked-provider/fallback and CI work while Groq key is pending; never claim a live provider test without evidence. No deployment, paid services, destructive DB reset or Phase12+ work authorized.
+
 Latest authorization: user approved both Phase5 REST/realtime and Phase6 dashboard, with professional UI using the requested ui-ux-pro-max GitHub skill. Complete and verify both, retain container-first development and per-phase pushes. No new approval between these phases; AI remains Phase7+.
 
 Delivery status: Phases5/6 completed and verified, Phase5 published as7974510 and Phase6 milestone recorded in Git history. See PROGRESS for137 unit/integration tests, actual browser/runtime evidence and scope limitations. Phase7 AI foundation is next and requires new authorization; no further development is authorized automatically. Development API/web remain running with real monitoring.

@@ -12,12 +12,18 @@ import { historyRoutes } from './modules/history/routes.js';
 import type { HistoryRepository } from './modules/history/repository.js';
 import { triggerRoutes } from './modules/monitoring/routes.js';
 import type { ExecutionResult } from './modules/monitoring/service.js';
+import { aiUsageRoutes } from './modules/ai/routes.js';
+import type { AiFoundation } from './modules/ai/routes.js';
 
 export function createApp(
   env: Environment,
   logger: Logger,
   databaseReady?: () => Promise<void>,
-  features: { history?: HistoryRepository; execute?: () => Promise<ExecutionResult> } = {},
+  features: {
+    history?: HistoryRepository;
+    execute?: () => Promise<ExecutionResult>;
+    ai?: AiFoundation;
+  } = {},
 ) {
   const app = express();
   app.disable('x-powered-by');
@@ -68,6 +74,7 @@ export function createApp(
   });
   app.use('/api', historyRoutes(features.history));
   app.use('/api', triggerRoutes(env, features.execute));
+  app.use('/api', aiUsageRoutes(features.ai));
   app.use('/api', notFound);
   if (env.NODE_ENV === 'production') {
     const webRoot = fileURLToPath(new URL('../../web/dist/', import.meta.url));

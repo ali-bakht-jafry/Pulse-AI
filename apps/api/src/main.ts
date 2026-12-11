@@ -1,6 +1,10 @@
 import { createHistoryRepository } from './modules/history/repository.js';
 import { createRealtime } from './modules/realtime/server.js';
 import { createServer } from 'node:http';
+import { createAccounting } from './modules/ai/accounting.js';
+import { createAiCache } from './modules/ai/cache.js';
+import { createGateway } from './modules/ai/gateway.js';
+import { createGroqProvider } from './modules/ai/provider.js';
 import { createApp } from './app.js';
 import { loadEnvironment } from './config/load-env.js';
 import { createLogger } from './lib/logger.js';
@@ -13,15 +17,33 @@ import { startScheduler } from './modules/monitoring/scheduler.js';
 const env = loadEnvironment();
 const logger = createLogger(env.LOG_LEVEL);
 const database = env.DATABASE_URL ? createDatabase(env.DATABASE_URL) : undefined;
+const ai = database
+  ? (() => {
+      const accounting = createAccounting(database, env.LLM_MAX_CALLS_PER_HOUR);
+      return {
+        accounting,
+        cache: createAiCache(),
+        gateway: createGateway(
+          accounting,
+          env.GROQ_MODEL,
+          env.GROQ_API_KEY ? createGroqProvider(env.GROQ_API_KEY, env.GROQ_MODEL) : undefined,
+        ),
+      };
+    })()
+  : undefined;
 const server = createServer(
   createApp(env, logger, database ? () => verifyDatabase(database) : undefined, {
     ...(database ? { history: createHistoryRepository(database) } : {}),
+    ...(ai ? { ai } : {}),
     execute: () => (execute ? execute() : Promise.resolve({ state: 'unavailable' })),
   }),
 );
 const realtime = createRealtime(server, database);
 const execute = database
-  ? createMonitoringService(createMonitoringRepository(database), collectHttp, realtime.publish)
+  ? createMonitoringService(createMonitoringRepository(database), collectHttp, async (id) => {
+      ai?.cache.clear();
+      await realtime.publish(id);
+    })
   : undefined;
 const scheduler = execute
   ? startScheduler(env.SCHEDULER_MODE, execute, (result) =>

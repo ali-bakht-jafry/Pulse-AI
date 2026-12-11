@@ -116,5 +116,7 @@ model AiCall {
   estimatedEquivalentCost Decimal? @db.Decimal(18, 8)
   errorCode String? @db.VarChar(64)
   completedAt DateTime? @db.Timestamptz(3)
+  durationMs Int?
+  usageDetails Json? @db.JsonB
   @@index([reservedAt])
 }
