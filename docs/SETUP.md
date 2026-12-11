@@ -1,12 +1,18 @@
 # Setup and external requirements
 
+## Current dashboard workflow — Phases5/6 complete
+
+Existing Neon credentials and Docker are sufficient. Run `docker compose up -d --build --wait api web`, then open http://127.0.0.1:5173. The dashboard displays persisted metrics/history, chart, filters/sort/page and request/response details. Socket status describes the live channel; dependency failures have separate retry states. No new credential or cloud deployment is required. Preserve blank Groq STEP3 fields until Phase7 is authorized.
+
+Linux checks: `docker compose --profile tools run --rm --build check`; isolated DB checks: `docker compose --profile test run --rm --build integration`. For browser verification after host `npm.cmd ci`, install Chromium with `npm.cmd exec -- playwright install chromium` and run `npm.cmd run test:browser`; browser drives the container app. Optional `UI_BASE_URL` accepts local smoke ports only. Ignored `artifacts/` holds screenshots, browser JSON and copied coverage reports. Earlier shell/database setup text below is retained for fresh setups/history.
+
 ## Phase4 collection commands
 
-With the existing development Neon credentials and Docker running, `docker compose up -d --build --wait api web` enables internal collection at UTC five-minute boundaries. No immediate startup request occurs. The web page remains a connection shell until Phase6. No Groq key is needed for database/monitoring work.
+With the existing development Neon credentials and Docker running, `docker compose up -d --build --wait api web` enables internal collection at UTC five-minute boundaries. No immediate startup request occurs. Phase6 now supplies the actual-data dashboard. No Groq key is needed for database/monitoring work.
 
 For a controlled single attempt: `docker compose --profile database run --rm --build database-tools npm run monitor:once --workspace @pulseai/api`. It uses the same durable claims as the scheduler; busy/duplicate/uncertain outcomes issue no HTTP request. Completed means a real attempt was stored, including upstream failure; inspect stored status/error for target success. Missed slots are never backfilled. Do not use this command to generate fake data.
 
-External mode creates no internal timer and requires a >=32-character SCHEDULER_SECRET. Its authenticated HTTP trigger belongs to Phase5; no public trigger exists yet. Keep internal mode locally. Migrations remain explicit and never run automatically at API startup.
+External mode creates no internal timer and requires a >=32-character SCHEDULER_SECRET. Phase5 implements its authenticated HTTP trigger; there is no public manual trigger. Keep internal mode locally. Migrations remain explicit and never run automatically at API startup.
 
 Phase3 commands (Docker-first, repository root):
 

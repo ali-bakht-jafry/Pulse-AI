@@ -1,4 +1,16 @@
-# Dashboard UI/UX — selected design, feature implementation pending
+# Dashboard UI/UX — implemented Phase6
+
+## Phase6 visual implementation
+
+Verified in actual development and compiled production browsers at1440/768/375/812-landscape/1920 widths with real records, zero axe violations and no page overflow. Reviewed desktop/mobile/inspector screenshots; keyboard Escape/focus restoration, modal background scroll lock and offline recovery passed. Tests found and corrected initial focus, ARIA naming and table-contained screen-reader positioning issues. Remaining text below the implementation section is retained design history.
+
+User explicitly requested a professional dashboard using [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). Applied its verified app-shell, KPI, filterable table/detail, semantic feedback and accessibility guidance; reviewed quick-reference priorities1–3 and pro-rules. React-specific loading search had no match; repository React/TanStack conventions were retained. Recommendations are adapted to existing approved architecture, not treated as permission for additional features.
+
+Selected tokens: charcoal-green navigation#14251f, canvas#f6f8f7, white surfaces, text#192a25, muted#62736c, emerald action#13795b and error#b42336. System sans and monospace IDs/JSON keep typography local; no external fonts or decorative stock assets.12–14px compact interface text,32px heading,4/8px spacing,10px card radii. Semantic CSS variables centralize the palette. A narrow side navigation anchors the workspace; Overview and Request history have hash links/back navigation. Incident/AI labels are explicitly future features without fake controls.
+
+Overview: four measured metrics, a lazily loaded Recharts timeline and outcome/configuration summary; request table and an accessible modal inspector. Mobile navigation moves above content, cards become two columns, lower-value overview summary hides under1000px, and only the data table scrolls horizontally. Native selects/buttons/dialog support keyboard use, focus restoration, Escape, explicit labels and non-color statuses. Chart data has a visible text-table alternative; actual timestamps use a time axis and gaps remain null. No animation on chart updates; reduced-motion disables decorative transitions.
+
+Socket events invalidate statistics and announce new history; a person chooses when table rows refresh, preserving reading/focus. Reconnect refetches history/statistics, periodic60s reads cover missed local notifications. Fetch failures show retry controls, previously retrieved metrics are labeled, missing means/rates remain dashes. Time range/outcome/sort/page state survives updates; changing range/outcome resets page intentionally. No fabricated trends, deltas, health claims, AI balances or user accounts. Browser/contrast/responsive acceptance evidence is recorded in PROGRESS after verification.
 
 Phase1 design selected under delegated authority: navigation/cards/table/chart and palette below; system sans16px, monospace JSON, 4/8px spacing scale, 12px card corners, max1440px content width, single-column under768px, keyboard-visible focus and no color-only statuses. Phase2 delivers a small service-status landing screen only, not a complete dashboard. Phase6 implements feature layouts/states with actual data and verifies contrast/responsiveness. No decorative assets or fabricated sample data.
 

@@ -1,5 +1,9 @@
 # Testing strategy — verified database and monitoring
 
+Phase6 final Linux checks:108 unit/UI tests plus29 separate guarded PostgreSQL integration tests; lint/format/types/build pass, audit0. New UI cases cover actual API contracts, invalid responses, bounded ranges/filters/sort/page, honest loading/empty/failure states, safe untrusted JSON, inspector focus and realtime cache recovery. Overall unit-only coverage77.23% statements/76.57% branches; core monitoring unit modules and repositories100%. The chart is intentionally mocked for component flows and exercised as real Recharts in browser, not reported as100% unit coverage.
+
+Browser smoke: with Docker API/web healthy, run `npm.cmd exec -- playwright install chromium`, then `npm.cmd run test:browser`. This host browser reads the local container app and real development records without seeding. `UI_BASE_URL` may select a local production-smoke port; arbitrary remote hosts are rejected. The script checks actual totals, chart table, inspector/Escape/focus/scroll lock, native filters, hash/back navigation, offline recovery, five viewport sizes and axe WCAG2A/AA/2.1AA. Screenshots/JSON reports are under ignored `artifacts/`; these automated checks and scoped visual/keyboard reviews are not a full assistive-technology audit. Final results are in PROGRESS. Host browser tooling does not replace container-first application checks.
+
 Phase5 checks passed102 unit/component and29 PostgreSQL integration tests, lint/format/types/builds and audit0 after actual installed ws8.23.2 verification. New tests cover query bounds, false filters, pagination/status sorting, null empty metrics, transport exclusion from means, bearer authentication, exclusive scheduler mode, trigger throttling, post-commit events and cross-origin/socket-write rejection. Integration report includes monitoring/history repositories100% and realtime88.88% statements. Prior Phase3/4 numbers below are dated history.
 
 ## Phases3/4 verification

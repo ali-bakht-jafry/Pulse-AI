@@ -21,6 +21,10 @@ Selection approved through master prompt and delegated design/setup authority. P
 
 Alternatives: assessment permits Python, Vue/Angular, and other databases. User selected the stack above, so replacing them requires approval. LangChain, LangGraph, Redis, and vector databases excluded. Nginx requires deployment justification; none currently exists.
 
+## Implemented Phase5/6 dependencies
+
+Exact pins: Socket.IO/server and client4.8.4, Recharts3.11.3, Lucide React1.90.0; browser-only development tooling Playwright1.66.0 and axe-core/playwright4.14.1. Transitive ws override8.23.2 addresses the reviewed advisory without a major downgrade. Actual Linux install/type/build/unit/integration/audit and Windows Chromium checks passed. System fonts and code-native SVG avoid external runtime asset requests. Original compatibility inspection below is historical.
+
 ## Inspected compatibility — 2026-12-10
 
 Windows tools: Node 22.14.0, npm 11.2.0, Git 2.54.0.windows.1, Docker 28.4.0, Compose v2.39.4-desktop.1, Python 3.13.2. Docker engine unavailable; psql and gh not found. Neither CLI is mandatory; Docker engine is needed for integration tests.

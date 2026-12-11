@@ -1,8 +1,8 @@
 # PulseAI — Techmanion assessment
 
-Working name: **provisional**. Current state: foundations/container setup and Phase3 database integration implemented. Reviewed schema/migration applied to development Neon; runtime Prisma readiness verified. Phase4 monitoring engine is implemented and verified; Phase5 history/statistics APIs, protected external trigger and Socket.IO are verified. Dashboard and AI follow in their phases. No live deployment or hosted CI exists.
+Working name: **provisional**. Phases 0-6 are implemented and verified: Neon persistence, durable five-minute collection, bounded REST/realtime, and a professional React dashboard. AI features, hosted CI and cloud deployment remain later phases.
 
-The monitoring engine sends random JSON to `https://httpbin.org/anything` every five minutes, persists HTTP results. Later phases add historical and live dashboard views. Selected optional assessment enhancement: **Option B — LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
+The monitoring engine sends random JSON to `https://httpbin.org/anything` every five minutes and persists real HTTP results. The dashboard provides metrics, latency trends, history and JSON inspection. Selected optional assessment enhancement: **Option B — LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
 
 ## Stack and architecture
 
@@ -20,9 +20,9 @@ npm.cmd run db:generate --workspace @pulseai/api
 npm.cmd run dev
 ```
 
-Open `http://127.0.0.1:5173`. API health: `http://127.0.0.1:3000/api/health`. The page checks the real service connection; it does not claim database/AI readiness or display invented monitoring records. Ctrl+C stops both processes.
+Open `http://127.0.0.1:5173`. API health: `http://127.0.0.1:3000/api/health`. The dashboard displays actual persisted metrics/history, labels live-channel status, and offers loading/empty/error/retry states. No runtime records are fabricated. Ctrl+C stops both processes.
 
-Follow [SETUP](docs/SETUP.md) for accounts and numbered environment sections. API loads root `.env` and validates it with Zod; Vite does not load backend secrets. `.env.example` has no credentials; `.env` is ignored. The development shell needs no credentials. Production requires DATABASE_URL; external scheduler mode requires a >=32-character secret. No migrations run on startup.
+Follow [SETUP](docs/SETUP.md) for accounts and numbered environment sections. API loads root `.env` and validates it with Zod; Vite does not load backend secrets. `.env.example` has no credentials; `.env` is ignored. The connected dashboard uses the existing development DATABASE_URL. Groq is not required until the AI phase. Production requires DATABASE_URL; external scheduler mode requires a >=32-character secret. No migrations run on startup.
 
 ## Database and Docker
 
@@ -36,7 +36,9 @@ npm.cmd run check
 
 Runs lint, formatting, strict types, Vitest coverage and production builds. Individual commands: `npm.cmd test`, `npm.cmd run test:coverage`, `npm.cmd run build`. `npm.cmd start` runs compiled API; NODE_ENV=production also serves built frontend. Local startup/proxy/static delivery were exercised. Actual results: [PROGRESS](docs/PROGRESS.md).
 
-Monitoring verification passes69 unit/UI and24 isolated DB integration tests, with100% coverage in the monitoring unit modules and repository integration suite. Automated tests mock external calls; a separate real HTTP200 result was persisted to development Neon. AI is not implemented. [Testing strategy](docs/TESTING.md). Verified setup/container milestone published to [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI) on main; GitHub Actions remains Phase11. Neon pooled/direct connectivity verified; schema/migrations and monitoring collection are verified.
+Verification: **108 unit/UI tests and 29 isolated PostgreSQL integration tests passed**, plus Linux lint/format/types/build and audit0 findings. Core monitoring coverage remains100%; overall coverage is recorded separately in [TESTING](docs/TESTING.md). Browser checks passed against both development and compiled production containers at five viewport sizes, including inspector/keyboard, filters, offline recovery and axe accessibility. Run `npm.cmd exec -- playwright install chromium`, then `npm.cmd run test:browser` against the running local app. Screenshots/reports stay in ignored `artifacts/`.
+
+Dashboard design applies the requested [UI UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill); [UI decisions](docs/UI_UX.md). Verified milestones are published to [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI) on main. Hosted Actions remains Phase11.
 
 ## AI usage and cost
 

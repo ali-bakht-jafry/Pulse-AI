@@ -18,3 +18,4 @@
 *.pdf
 Master_prompt.txt
 **/src/generated
+artifacts

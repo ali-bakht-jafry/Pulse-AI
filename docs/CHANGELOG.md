@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — Phase6 professional monitoring dashboard
+
+Replaced the connection shell with actual-data metrics, latency chart, outcome summary, filterable/sortable/paginated history and a request/response inspector. Applied the requested UI UX Pro Max guidance with a charcoal sidebar, light canvas, emerald semantic tokens and responsive layouts. Added Socket.IO cache recovery, stable history updates, honest loading/empty/error states, chart text alternative, safe JSON rendering and modal focus/scroll behavior. Added frontend unit tests and reusable Playwright/axe browser verification; generated screenshots/reports remain ignored.108 unit/UI tests and29 DB integration tests passed; final Linux lint/format/types/build passed. No AI functionality or hosted deployment claimed.
+
 ## 2026-12-11 — Phase5 REST and realtime
 
 Implemented bounded history/detail/statistics APIs, repeatable-read aggregates, safe errors, protected external scheduler and same-origin push-only Socket.IO. Added durable run metadata on duplicates, query/route/auth/rate-limit and DB/socket coverage.102 unit/UI and29 integration tests, Linux lint/types/build and audit0 passed after patching transitive ws8.23.2 without a Socket.IO downgrade. Actual Neon history/detail/statistics reads verified. No schema migration or fake rows. Dashboard is Phase6.
