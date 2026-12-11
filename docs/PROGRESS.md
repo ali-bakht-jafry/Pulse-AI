@@ -1,5 +1,15 @@
 # Project progress
 
+## Phase12 complete
+
+User approved Phase12 and supplied Groq key in ignored.env. Structured model smoke, live assistant SSE and payload summaries passed using actual development data. Shared accounting recorded four calls,1470 input/366 output tokens, unknown usage0 at inspection. Earlier pending-key statements below are historical.
+
+Hardened production/CI runtime is implemented and pushed as97f4990: pinned Node22 base, current Debian upgrades, no production package managers, read-only/non-root/capability/resource controls, bounded health probe and standalone production rehearsal.155 unit/UI plus46 isolated DB tests, full lint/format/types/build, npm audit0, image build validation, actual kernel/filesystem/config restrictions, Neon readiness, restart/persistence/shutdown and production browser/axe checks passed. Final image is126,596,232 bytes. No schema change, development fixtures, deployment or paid resources.
+
+Trivy0.77.0 rescan found zero remaining fixable package advisories after16 Debian upgrades. Eight HIGH occurrences remain without available vendor patches; the CRITICAL zlib source finding is explicitly ignored by Debian because affected MiniZip code is not built into bookworm binaries. No findings were suppressed. See [Phase12 report](PHASE_12_REPORT.md) for exact findings, reproduction, evidence and limitations. npm audit0 does not mean the OS image has no advisories.
+
+Hosted run [48772041416](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48772041416) verifies commit97f499025fdbc05c2fe4bba021a7c4ac95aa804f, including the new actual runtime restriction check. All hosted steps succeeded, including production runtime restrictions, browser accessibility and artifact upload. Development app remains http://127.0.0.1:5173 with live Groq enabled. Next phase is13 deployment, requiring separate authorization and production hosting/database/scheduler setup; Phase14 is final review/submission.
+
 ## Completed through Phase 11
 
 Phases7-11 implementation and automated verification are complete and pushed. Hosted [CI run48766903161](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48766903161) succeeded for application commit cbb95f59a0297d74b9547d452bf74355c9c4fb81: container builds, lint/format/types,155 unit/UI tests,46 isolated PostgreSQL integration tests, coverage, audit0, production browser/accessibility checks and artifact upload.201 tests total; separate suite coverage is not merged. Core monitoring unit modules and repository remain100% covered. See [Phase11 report](PHASE_11_REPORT.md).

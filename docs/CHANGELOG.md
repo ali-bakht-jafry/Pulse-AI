@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11: Phase12 hardening and live provider verification
+
+Verified live Groq structured output, assistant SSE and payload summaries. Pinned base digest, split minimal runtime, upgraded16 Debian packages, removed production package managers, added restricted production/CI Compose settings and actual runtime verification script.201 tests/full checks/browser/restart/secret scans passed; image rescan has0 fixable findings with unpatched vendor findings explicitly documented in PHASE_12_REPORT. Hosted CI confirmation is recorded in PROGRESS. No deployment or data reset.
+
 ## 2026-12-11: Phases 10 and 11
 
 Added bounded payload categorization/echo/size/field patterns, honest sampling, on-demand summaries and dedicated responsive UI. Full container checks and46 DB tests passed. Added isolated production-browser fixtures, expanded accessibility checks and GitHub Actions coverage/build/audit/browser workflow. Hosted verification result follows in PROGRESS; live Groq remains pending.

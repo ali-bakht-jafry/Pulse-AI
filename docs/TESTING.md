@@ -1,5 +1,9 @@
 # Testing strategy — verified database and monitoring
 
+## Phase12 verified runtime
+
+155 unit/UI and46 isolated database tests passed again; restricted production browser/axe checks passed. scripts/verify-container.mjs now asserts actual read-only/capability/user/kernel/resource controls, compiled database access and absent package managers/env. Production restart preserved a real Neon record; graceful exit0 and unauthorized scheduler401 verified. Four separate authorized live Groq calls succeeded; automated suites/CI retain mocked providers and isolated fixtures. npm audit0 is distinct from the OS image scan, whose remaining unpatched findings are documented in PHASE_12_REPORT.
+
 ## Phase 11 verification
 
 CI is implemented in `.github/workflows/ci.yml` with SHA-pinned official actions, read-only repository permission, bounded timeout and seven-day coverage/browser artifacts. `compose.ci.yaml` is independent of the development Compose file and never imports `.env`. Integration tests and browser fixtures use guarded disposable PostgreSQL; the production browser app has external scheduling and no Groq key. No httpbin/provider calls are made by CI. Standard public-repository runner selected; no billing or hosting configuration changed.

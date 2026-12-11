@@ -1,6 +1,6 @@
 # Requirements and traceability
 
-Source: [assessment PDF](../Full%20Stack%20Engineer%20Take%20Home%20Test.pdf), all seven pages read. [Master prompt](../Master_prompt.txt) adds user constraints. Core monitoring and AI implementations through Phase10 are verified locally with mocked provider tests and measured-data fallbacks. Live Groq acceptance remains pending credentials; hosted CI status is recorded in PROGRESS. Foundation/container components of project requirements are partially implemented; actual evidence is in [PROGRESS](PROGRESS.md). Documentation alone does not satisfy runtime acceptance.
+Source: [assessment PDF](../Full%20Stack%20Engineer%20Take%20Home%20Test.pdf), all seven pages read. [Master prompt](../Master_prompt.txt) adds user constraints. Core monitoring and AI implementations through Phase10 are verified locally with mocked provider tests and measured-data fallbacks. Live Groq structured output, assistant SSE and payload summaries passed in Phase12; hosted CI and hardening evidence are recorded in PROGRESS. Foundation/container components of project requirements are partially implemented; actual evidence is in [PROGRESS](PROGRESS.md). Documentation alone does not satisfy runtime acceptance.
 
 Priority M = mandatory assessment; B = selected Option B (optional in the PDF, committed by project scope); P = additional project requirement; Plus = assessment preference. Owner is the planned implementation phase. Options A and C are not selected.
 

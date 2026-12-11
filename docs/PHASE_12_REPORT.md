@@ -18,9 +18,20 @@ Image layer/configuration scan found none of the configured secrets. The first a
 
 ## Advisory review
 
-Initial scan found51 fixable package/advisory occurrences. The runtime now upgrades16 Debian packages from official repositories before removing apt indexes. Final rescan found zero remaining fixable package advisories. Remaining vendor findings: {"LOW": 97, "MEDIUM": 96, "HIGH": 8, "UNKNOWN": 17, "CRITICAL": 1}. High findings remain unpatched upstream; the critical zlib source finding is discussed below. Hosted CI evidence follows in PROGRESS. Counts are package/advisory occurrences, not unique vulnerabilities or exploitability proof.
+Initial scan found51 fixable package/advisory occurrences. The runtime now upgrades16 Debian packages from official repositories before removing apt indexes. Final rescan found zero remaining fixable package advisories. Remaining vendor findings: {"LOW": 97, "MEDIUM": 96, "HIGH": 8, "UNKNOWN": 17, "CRITICAL": 1}. High findings remain unpatched upstream; the critical zlib source finding is discussed below. Hosted [CI run48772041416](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48772041416) passed for97f499025fdbc05c2fe4bba021a7c4ac95aa804f, including all201 tests, browser accessibility, runtime restrictions and coverage artifact upload. Counts are package/advisory occurrences, not unique vulnerabilities or exploitability proof.
 
 Trivy reports CVE-2023-45853 against zlib. Debian explicitly ignores this source-package finding for bookworm because contrib/minizip is not built into the affected binary packages; see [Debian tracker](https://security-tracker.debian.org/tracker/CVE-2023-45853). No ignore file hides findings. Remaining unpatched vendor findings must be reviewed before deployment and refreshed as upstream patches arrive; do not describe this image as vulnerability-free.
+
+Final local image size:126,596,232 bytes (Docker inspect). Residual high/critical package findings, without suppression:
+
+| Advisory       | Severity | Packages                             | Vendor status |
+| -------------- | -------- | ------------------------------------ | ------------- |
+| CVE-2026-41992 | HIGH     | gzip                                 | fix_deferred  |
+| CVE-2026-54369 | HIGH     | libacl1                              | fix_deferred  |
+| CVE-2026-16742 | HIGH     | libsystemd0, libudev1                | fix_deferred  |
+| CVE-2025-69720 | HIGH     | libtinfo6, ncurses-base, ncurses-bin | affected      |
+| CVE-2026-9538  | HIGH     | perl-base                            | fix_deferred  |
+| CVE-2023-45853 | CRITICAL | zlib1g                               | will_not_fix  |
 
 ## Reproduction and limits
 
