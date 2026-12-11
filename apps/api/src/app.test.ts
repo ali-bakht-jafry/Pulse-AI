@@ -37,7 +37,7 @@ describe('HTTP foundation', () => {
 
   it('rejects unimplemented API routes with a safe error and generated request ID', async () => {
     const response = await request(app())
-      .get('/api/records?secret=DO-NOT-ECHO')
+      .get('/api/not-implemented?secret=DO-NOT-ECHO')
       .set('X-Request-Id', 'unchecked-client-id')
       .expect(404);
     expect(response.body.error.code).toBe('NOT_FOUND');

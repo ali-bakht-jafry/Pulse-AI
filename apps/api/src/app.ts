@@ -8,8 +8,17 @@ import { pinoHttp } from 'pino-http';
 import type { Logger } from 'pino';
 import type { Environment } from './config/env.js';
 import { errorHandler, notFound, sendError } from './http/errors.js';
+import { historyRoutes } from './modules/history/routes.js';
+import type { HistoryRepository } from './modules/history/repository.js';
+import { triggerRoutes } from './modules/monitoring/routes.js';
+import type { ExecutionResult } from './modules/monitoring/service.js';
 
-export function createApp(env: Environment, logger: Logger, databaseReady?: () => Promise<void>) {
+export function createApp(
+  env: Environment,
+  logger: Logger,
+  databaseReady?: () => Promise<void>,
+  features: { history?: HistoryRepository; execute?: () => Promise<ExecutionResult> } = {},
+) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', false);
@@ -57,7 +66,8 @@ export function createApp(env: Environment, logger: Logger, databaseReady?: () =
       sendError(response, 503, 'DATABASE_UNAVAILABLE', 'Database is unavailable');
     }
   });
-  // Feature routes are added in their phases; never serve index.html for missing API routes.
+  app.use('/api', historyRoutes(features.history));
+  app.use('/api', triggerRoutes(env, features.execute));
   app.use('/api', notFound);
   if (env.NODE_ENV === 'production') {
     const webRoot = fileURLToPath(new URL('../../web/dist/', import.meta.url));

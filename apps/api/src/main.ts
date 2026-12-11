@@ -1,3 +1,5 @@
+import { createHistoryRepository } from './modules/history/repository.js';
+import { createRealtime } from './modules/realtime/server.js';
 import { createServer } from 'node:http';
 import { createApp } from './app.js';
 import { loadEnvironment } from './config/load-env.js';
@@ -11,16 +13,21 @@ import { startScheduler } from './modules/monitoring/scheduler.js';
 const env = loadEnvironment();
 const logger = createLogger(env.LOG_LEVEL);
 const database = env.DATABASE_URL ? createDatabase(env.DATABASE_URL) : undefined;
-const scheduler = database
-  ? startScheduler(
-      env.SCHEDULER_MODE,
-      createMonitoringService(createMonitoringRepository(database), collectHttp),
-      (result) => logger.info(result, 'Monitoring execution finished'),
+const server = createServer(
+  createApp(env, logger, database ? () => verifyDatabase(database) : undefined, {
+    ...(database ? { history: createHistoryRepository(database) } : {}),
+    execute: () => (execute ? execute() : Promise.resolve({ state: 'unavailable' })),
+  }),
+);
+const realtime = createRealtime(server, database);
+const execute = database
+  ? createMonitoringService(createMonitoringRepository(database), collectHttp, realtime.publish)
+  : undefined;
+const scheduler = execute
+  ? startScheduler(env.SCHEDULER_MODE, execute, (result) =>
+      logger.info(result, 'Monitoring execution finished'),
     )
   : undefined;
-const server = createServer(
-  createApp(env, logger, database ? () => verifyDatabase(database) : undefined),
-);
 
 server.on('error', () => {
   logger.fatal('HTTP server could not start; check port availability');
@@ -42,7 +49,7 @@ function shutdown() {
       resolve();
     }),
   );
-  void Promise.all([closed, scheduler?.stop()])
+  void Promise.all([closed, scheduler?.stop(), realtime.close()])
     .then(() => database?.$disconnect())
     .catch(() => {
       logger.error('Shutdown could not finish cleanly');

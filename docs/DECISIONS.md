@@ -1,5 +1,13 @@
 # Decision log
 
+## DEC-015 — Authorized REST/realtime and dashboard delivery
+
+User approved Phases5/6 together and requested a professional UI using [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). Installed outside repository at ref95b29e8302d486bb41278b3e0d3602637d7e059a; instructions/search engine reviewed. Verified design-system result supports app shell, metrics, filterable table/detail panel and semantic accessible states. Adapt its dark/green recommendation to the selected light operational canvas with charcoal navigation; system fonts avoid external font/network dependency. React-specific loading searches had no verified match, so existing React conventions remain authoritative. No external data/secrets were sent to the skill.
+
+Phase5 uses bounded UTC queries and repeatable-read statistics; empty values stay null and trend gaps are not seeded. Trigger shares durable execution and returns run identifiers on duplicates without HTTP replay. Socket notifications carry committed identifiers, accept no application writes and remain single-process; reconnect/refetch recovers missed events. UI must make future AI/incident features explicitly unavailable until their authorized phases.
+
+Socket.IO client's exact transitive ws pin initially resolved vulnerable8.21.3. [Reviewed advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) patches8.23.0 onward; override ws8.23.2 retains Socket.IO4.8.4 rather than npm audit's breaking downgrade. Clean lock resolution was needed to remove the nested old pin; proxy-agent dependencies were re-hoisted with their compatible versions. Verify actual installed ws, audit and socket tests before publication.
+
 ## DEC-014 — Phase4 monitoring execution
 
 Production installation omits dev, optional and peer-only dependencies; npm11 retained Prisma CLI/compiler through devOptional peer metadata with dev-only omission. Required Prisma runtime/adapter/pg are direct dependencies; generated client and real readiness are checked in the final production image. Development/build stages retain tooling. See [npm omit documentation](https://docs.npmjs.com/cli/v11/commands/npm-ci/#omit).

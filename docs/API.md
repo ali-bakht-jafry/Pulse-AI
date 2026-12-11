@@ -1,5 +1,15 @@
 # API contracts — Phase 1 selected design
 
+## Phase5 implemented transport
+
+GET `/api/records`, GET `/api/records/:id`, GET `/api/statistics` and POST `/api/monitor/trigger` are implemented. Record lists exclude payloads; detail includes the bounded stored body and safe error. Query validation rejects unknown fields, invalid UUID/date/sort/page values and ranges over30 days. Default range is trailing24h; bounds are inclusive `from`, exclusive `to`. Lists default20, cap100 and sort with an ID tie-breaker; null status sorts last. Responses have `Cache-Control: no-store` and existing request IDs/error envelopes.
+
+Statistics return total/successful/failed/responses, nullable successRate (percentage), averageLatencyMs/maximumLatencyMs over HTTP responses including non2xx, lastRequestedAt and actual trend buckets. Transport-only/missing latency is not zero. Optional `bucketMinutes` accepts5/15/60/360/1440; automatic selection caps288 epoch-aligned UTC buckets. `meta` contains actual from/to/bucketMinutes/timezone. Totals/trend/latest and list/count use repeatable-read snapshots.
+
+Trigger is external-mode-only, constant-time hashed Bearer comparison, at most10 requests/min/IP in addition to the public120/min bound. No caller body/query overrides accepted. It awaits the shared durable service:200 completed/duplicate with runId and recordId when available,409 busy,503 uncertain/stale/unavailable,401 invalid auth; internal mode404. No migration/schema change or public manual UI trigger.
+
+Socket.IO emits `monitoring:created {id, requestedAt}` only after commit and a successful DB read. Same-origin browser handshake, no arbitrary CORS,1KiB client message cap; application writes disconnect the client. Reconnect must refetch authoritative data; no event replay or multi-process broker claim. The private standalone CLI is a separate process and does not broadcast to the API's local sockets; periodic client refetch covers missed notifications. Future incident/AI routes remain404. Earlier sections below retain the design history.
+
 Phase4 implements the shared monitoring service, durable claims, internal cron and private `monitor:once` CLI. It adds no public collection/history/socket route. External mode has no internal timer; authenticated trigger transport and actual Socket.IO notification are Phase5. A committed monitoring attempt includes upstream failures, distinct from HTTP success.
 
 Phase3 implemented addition: GET `/api/ready` returns200 `{data:{status:"ready"}}` only after real bounded Prisma DB query; unconfigured/unavailable DB returns503 DATABASE_UNAVAILABLE with safe request ID. Liveness remains independent. Historical/history/statistics/socket/assistant routes remain future phases.

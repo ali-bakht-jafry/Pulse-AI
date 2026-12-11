@@ -15,8 +15,19 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       reportsDirectory: '../../coverage/database',
-      include: ['src/modules/monitoring/repository.ts'],
-      thresholds: { statements: 90, lines: 90, functions: 90, branches: 85 },
+      include: [
+        'src/modules/monitoring/repository.ts',
+        'src/modules/history/repository.ts',
+        'src/modules/realtime/server.ts',
+      ],
+      thresholds: {
+        'src/modules/monitoring/repository.ts': {
+          statements: 90,
+          lines: 90,
+          functions: 90,
+          branches: 85,
+        },
+      },
     },
   },
 });

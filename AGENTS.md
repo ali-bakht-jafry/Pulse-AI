@@ -8,6 +8,8 @@ Read this file, [progress](docs/PROGRESS.md), [phases](docs/PHASES.md), [decisio
 
 ## Approval workflow
 
+Latest authorization: user approved both Phase5 REST/realtime and Phase6 dashboard, with professional UI using the requested ui-ux-pro-max GitHub skill. Complete and verify both, retain container-first development and per-phase pushes. No new approval between these phases; AI remains Phase7+.
+
 Delivery status: Phases3/4 completed and verified; see latest PROGRESS entry for tests, actual HTTP result and milestone hashes. Phase5 REST/realtime is next and requires new authorization. Existing development API/web containers run internal monitoring; no additional credential required until later AI/deployment work.
 
 Latest authorization: user explicitly requested completion of both Phase3 (database integration) and Phase4 (monitoring engine), including their planned verification and per-phase GitHub pushes. Proceed through both without another phase approval. Apply reviewed additive migrations only to supplied development Neon; automated fixtures/reset/CRUD tests only in guarded disposable PostgreSQL. No paid resources, destructive development migrations, AI work or later phases authorized.

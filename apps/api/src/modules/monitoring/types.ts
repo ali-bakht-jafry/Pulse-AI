@@ -20,7 +20,8 @@ export type Observation = {
 };
 export type Claim = { id: string; leaseToken: string };
 export type ClaimResult =
-  { state: 'claimed'; claim: Claim } | { state: 'busy' | 'duplicate' | 'uncertain' };
+  | { state: 'claimed'; claim: Claim }
+  | { state: 'busy' | 'duplicate' | 'uncertain'; runId?: string };
 export interface MonitoringRepository {
   claim(): Promise<ClaimResult>;
   complete(claim: Claim, observation: Observation): Promise<string | null>;

@@ -32,6 +32,7 @@ export function createMonitoringRepository(database: Database): MonitoringReposi
         const existing = await tx.monitoringRun.findUnique({ where: { slotStart: clock.slot } });
         if (existing)
           return {
+            runId: existing.id,
             state:
               existing.state === 'completed'
                 ? 'duplicate'

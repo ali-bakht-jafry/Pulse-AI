@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — Phase5 REST and realtime
+
+Implemented bounded history/detail/statistics APIs, repeatable-read aggregates, safe errors, protected external scheduler and same-origin push-only Socket.IO. Added durable run metadata on duplicates, query/route/auth/rate-limit and DB/socket coverage.102 unit/UI and29 integration tests, Linux lint/types/build and audit0 passed after patching transitive ws8.23.2 without a Socket.IO downgrade. Actual Neon history/detail/statistics reads verified. No schema migration or fake rows. Dashboard is Phase6.
+
 ## 2026-12-11 — Phase4 monitoring engine
 
 Observed actual05:50 UTC cron execution and second persisted HTTP200 after the controlled05:45 slot. Fixed runtime packaging to exclude optional Prisma CLI/compiler peers; no application dependency downgrade or database reset.

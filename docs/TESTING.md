@@ -1,5 +1,7 @@
 # Testing strategy — verified database and monitoring
 
+Phase5 checks passed102 unit/component and29 PostgreSQL integration tests, lint/format/types/builds and audit0 after actual installed ws8.23.2 verification. New tests cover query bounds, false filters, pagination/status sorting, null empty metrics, transport exclusion from means, bearer authentication, exclusive scheduler mode, trigger throttling, post-commit events and cross-origin/socket-write rejection. Integration report includes monitoring/history repositories100% and realtime88.88% statements. Prior Phase3/4 numbers below are dated history.
+
 ## Phases3/4 verification
 
 Actual development checks additionally observed one controlled HTTP200 plus a real05:50 UTC scheduled HTTP200 in separate slots, and same-slot duplicate suppression. Final production image passed compiled Prisma retrieval, Neon readiness, frontend assets/CSP, Docker health and graceful exit0, with no baked env or optional Prisma/compiler tooling. These are local container results; hosted CI/deployment remains unimplemented.

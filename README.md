@@ -1,6 +1,6 @@
 # PulseAI — Techmanion assessment
 
-Working name: **provisional**. Current state: foundations/container setup and Phase3 database integration implemented. Reviewed schema/migration applied to development Neon; runtime Prisma readiness verified. Phase4 monitoring engine is implemented and verified; history/Socket.IO/dashboard/AI features remain later phases. No live deployment or hosted CI exists.
+Working name: **provisional**. Current state: foundations/container setup and Phase3 database integration implemented. Reviewed schema/migration applied to development Neon; runtime Prisma readiness verified. Phase4 monitoring engine is implemented and verified; Phase5 history/statistics APIs, protected external trigger and Socket.IO are verified. Dashboard and AI follow in their phases. No live deployment or hosted CI exists.
 
 The monitoring engine sends random JSON to `https://httpbin.org/anything` every five minutes, persists HTTP results. Later phases add historical and live dashboard views. Selected optional assessment enhancement: **Option B — LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
 

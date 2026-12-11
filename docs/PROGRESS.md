@@ -2,6 +2,12 @@
 
 Updated: 2026-12-11 (Asia/Karachi).
 
+## Current delivery — Phases5/6 authorized
+
+Phase5 verified:102 unit/component tests and29 isolated PostgreSQL integration tests, lint/format/typechecks/builds and npm audit0 vulnerabilities after ws8.23.2 override. Actual installed ws8.23.2 confirmed. Monitoring unit modules and monitoring/history repositories each100% coverage; realtime integration88.88% statements/75% branches; overall unit-only application77.32% statements, separate DB coverage96.36%. Actual development history/detail/statistics reads returned five real stored rows. No schema migration or fake data. API/DEC-015 document contracts and single-process notification limitations. Publish Phase5 before wiring prepared uncommitted Phase6 dashboard into the app.
+
+User approved REST/realtime and professional dashboard, explicitly using nextlevelbuilder/ui-ux-pro-max-skill. Skill installed outside the repository at ref95b29e8302d486bb41278b3e0d3602637d7e059a, read and design-system search verified app-shell/table/detail guidance. Phase5 implementation underway; Phase6 follows without another approval. Previous phases remain published as54fdf4f/fa09c46. No AI credentials/deployment needed.
+
 ## Current authorized delivery — Phases3 and4
 
 Both authorized phases are complete. Final `pulseai:phase4` production smoke passed actual compiled-client Neon readiness, retrieval of both persisted records after a separate process start, HTML/CSS/JS/CSP, Docker health, non-root execution, no baked `.env`, absent Prisma CLI/TypeScript compiler, and graceful shutdown exit0. Temporary production container removed; development API/web remain healthy at http://127.0.0.1:5173. Production image stays local, no deployment/registry publication. Phase4 milestone is committed/pushed after final reviewed staging and credential/whitespace checks; Git history provides its hash.

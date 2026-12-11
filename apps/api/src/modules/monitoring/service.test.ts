@@ -18,11 +18,18 @@ function setup() {
   };
 }
 describe('durable monitoring orchestration', () => {
+  it('returns existing durable run metadata for duplicate requests', async () => {
+    const { execute, repository, collect } = setup();
+    vi.mocked(repository.claim).mockResolvedValue({ state: 'duplicate', runId: 'existing-run' });
+    expect(await execute()).toEqual({ state: 'duplicate', runId: 'existing-run' });
+    expect(collect).not.toHaveBeenCalled();
+  });
   it('collects and commits before notifying, with a fresh payload', async () => {
     const { execute, repository, collect, publish } = setup();
     expect(await execute()).toEqual({
       state: 'completed',
       recordId: 'record',
+      runId: 'run',
       notification: 'delivered',
     });
     expect(collect.mock.calls[0]?.length).toBe(1);
@@ -66,6 +73,7 @@ describe('durable monitoring orchestration', () => {
     expect(await execute()).toEqual({
       state: 'completed',
       recordId: 'record',
+      runId: 'run',
       notification: 'failed',
     });
     expect(collect).toHaveBeenCalledTimes(1);

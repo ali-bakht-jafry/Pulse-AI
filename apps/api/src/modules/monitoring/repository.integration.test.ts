@@ -82,7 +82,7 @@ describe('durable monitoring claims and atomic persistence', () => {
       state: 'completed',
       completedAt: expect.any(Date),
     });
-    expect(await repo.claim()).toEqual({ state: 'duplicate' });
+    expect(await repo.claim()).toMatchObject({ state: 'duplicate', runId: claim.id });
     expect(await repo.complete(claim, observation())).toBeNull();
     expect(await db.monitoringRecord.count()).toBe(1);
   });
@@ -106,7 +106,7 @@ describe('durable monitoring claims and atomic persistence', () => {
       data: { leaseExpiresAt: new Date(0) },
     });
     const repo = createMonitoringRepository(db);
-    expect(await repo.claim()).toEqual({ state: 'uncertain' });
+    expect(await repo.claim()).toMatchObject({ state: 'uncertain', runId: claim.id });
     expect(await repo.complete(claim, observation())).toBeNull();
     expect(await db.monitoringRecord.count()).toBe(0);
     expect((await db.monitoringRun.findUniqueOrThrow({ where: { id: claim.id } })).state).toBe(
