@@ -1,5 +1,11 @@
 # Project progress
 
+## Wider collapsible sidebar
+
+User requested a wider professional sidebar, minimize control and removal of the promotional middle card. Expanded desktop width is280px (260px on smaller desktops); collapsed rail is80px. One width variable keeps the content offset synchronized. Added accessible expand/collapse button, preserved icon-only link names/hover titles and saved preference with safe localStorage fallback. Mobile retains full labelled navigation regardless of desktop preference. Removed the promotional card and unused styles.
+
+Extended responsive browser checks for collapse/expand, persisted reload state, keyboard activation, icon-only navigation, mobile recovery and collapsed axe audit, alongside the existing55 view/viewport combinations. No deployment or backend changes.
+
 ## Pre-deployment responsive navigation correction
 
 User requested sidebar clipping/responsiveness fixes before deployment. Fixed the desktop sidebar's viewport height and independent vertical scrolling at every height, prevented flex children/icons from shrinking, reduced footer spacing and kept branding on one line. Short desktop screens omit the supplementary monitor card to prioritize navigation; phone navigation remains in normal page flow. No provider/backend/deployment changes.

@@ -15,6 +15,38 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(base, { waitUntil: 'networkidle' });
+  await expect(page.locator('.sidebar')).toHaveCSS('width', '280px');
+  await page.getByRole('button', { name: 'Collapse sidebar', exact: true }).click();
+  await expect(page.locator('.sidebar')).toHaveCSS('width', '80px');
+  await expect(page.getByRole('button', { name: 'Expand sidebar', exact: true })).toHaveAttribute(
+    'aria-expanded',
+    'false',
+  );
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('.sidebar')).toHaveCSS('width', '80px');
+  const collapsedAudit = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+    .analyze();
+  assert.deepEqual(
+    collapsedAudit.violations.map((v) => v.id),
+    [],
+    'Collapsed navigation accessibility',
+  );
+  await page.getByRole('link', { name: 'Request history', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /Request history/ })).toBeVisible();
+  await page.screenshot({ path: 'artifacts/sidebar-collapsed.png' });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect(page.getByRole('link', { name: 'Payload insights', exact: true })).toBeVisible();
+  await expect(page.locator('.sidebar-label').first()).toBeVisible();
+  await expect(page.locator('.sidebar')).toHaveCSS('width', '375px');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole('button', { name: 'Expand sidebar', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.sidebar')).toHaveCSS('width', '280px');
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('.sidebar')).toHaveCSS('width', '280px');
   for (const [width, height] of [
     [1366, 768],
     [1280, 720],

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11: wider collapsible sidebar
+
+Widened navigation to280px/260px, added accessible persistent collapse to an80px icon rail, kept mobile labels visible, removed promotional content and expanded browser regression checks. No backend/deployment change.
+
 ## 2026-12-11: responsive sidebar correction
 
 Fixed sidebar content clipping above the old650px breakpoint, preserved link/footer reachability on short desktops, kept branding/icons stable and reduced supplementary content at short heights. Added55-case responsive browser verification and CI coverage. No deployment.

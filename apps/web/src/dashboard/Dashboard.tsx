@@ -13,6 +13,8 @@ import {
   Globe2,
   History,
   LayoutDashboard,
+  PanelLeftClose,
+  PanelLeftOpen,
   Radio,
   RefreshCw,
   ShieldAlert,
@@ -50,6 +52,22 @@ const initialFilters: HistoryFilters = {
 };
 
 export function Dashboard() {
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return window.localStorage.getItem('pulseai.sidebar.collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  function toggleSidebar() {
+    const next = !collapsed;
+    setCollapsed(next);
+    try {
+      window.localStorage.setItem('pulseai.sidebar.collapsed', String(next));
+    } catch {
+      /* Navigation still works when storage is unavailable. */
+    }
+  }
   const [view, setView] = useState<View>(viewFromHash);
   const monitoringView = view === 'overview' || view === 'history';
   const [range, setRange] = useState<Range>('24h');
@@ -89,20 +107,36 @@ export function Dashboard() {
     offline: 'Live updates offline',
   }[realtime.connection];
   return (
-    <div className="dashboard-shell">
+    <div className={collapsed ? 'dashboard-shell sidebar-collapsed' : 'dashboard-shell'}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
       <aside className="sidebar" aria-label="Workspace navigation">
-        <a className="brand" href="#overview" aria-label="PulseAI overview">
-          <span className="brand-mark">
-            <Activity size={22} strokeWidth={2.3} aria-hidden="true" />
-          </span>
-          <span>
-            Pulse<span className="brand-light">AI</span>
-            <small>API OBSERVABILITY</small>
-          </span>
-        </a>
+        <div className="sidebar-header">
+          <a className="brand" href="#overview" aria-label="PulseAI overview">
+            <span className="brand-mark">
+              <Activity size={22} strokeWidth={2.3} aria-hidden="true" />
+            </span>
+            <span className="sidebar-brand-text">
+              Pulse<span className="brand-light">AI</span>
+              <small>API OBSERVABILITY</small>
+            </span>
+          </a>
+          <button
+            className="sidebar-toggle"
+            onClick={toggleSidebar}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-expanded={!collapsed}
+            aria-controls="workspace-nav"
+          >
+            {collapsed ? (
+              <PanelLeftOpen size={19} aria-hidden="true" />
+            ) : (
+              <PanelLeftClose size={19} aria-hidden="true" />
+            )}
+          </button>
+        </div>
         <div className="workspace-switch">
           <span className="workspace-avatar">P</span>
           <span>
@@ -110,72 +144,64 @@ export function Dashboard() {
           </span>
         </div>
         <div className="nav-label">WORKSPACE</div>
-        <nav>
+        <nav id="workspace-nav" aria-label="Main navigation">
           <a
             href="#overview"
+            title={collapsed ? 'Overview' : undefined}
             className={view === 'overview' ? 'nav-item active' : 'nav-item'}
             aria-current={view === 'overview' ? 'page' : undefined}
           >
             <LayoutDashboard size={18} aria-hidden="true" />
-            Overview
+            <span className="sidebar-label">Overview</span>
             <span className="nav-indicator" />
           </a>
           <a
             href="#history"
+            title={collapsed ? 'Request history' : undefined}
             className={view === 'history' ? 'nav-item active' : 'nav-item'}
             aria-current={view === 'history' ? 'page' : undefined}
           >
             <History size={18} aria-hidden="true" />
-            Request history
+            <span className="sidebar-label">Request history</span>
           </a>
           <a
             href="#incidents"
+            title={collapsed ? 'Incidents' : undefined}
             className={view === 'incidents' ? 'nav-item active' : 'nav-item'}
             aria-current={view === 'incidents' ? 'page' : undefined}
           >
             <ShieldAlert size={18} aria-hidden="true" />
-            Incidents
+            <span className="sidebar-label">Incidents</span>
           </a>
           <a
             href="#assistant"
+            title={collapsed ? 'Assistant' : undefined}
             className={view === 'assistant' ? 'nav-item active' : 'nav-item'}
             aria-current={view === 'assistant' ? 'page' : undefined}
           >
             <Sparkles size={18} aria-hidden="true" />
-            Assistant
+            <span className="sidebar-label">Assistant</span>
           </a>
           <a
             href="#payloads"
+            title={collapsed ? 'Payload insights' : undefined}
             className={view === 'payloads' ? 'nav-item active' : 'nav-item'}
             aria-current={view === 'payloads' ? 'page' : undefined}
           >
             <Braces size={18} aria-hidden="true" />
-            Payload insights
+            <span className="sidebar-label">Payload insights</span>
           </a>
         </nav>
         <div className="sidebar-bottom">
-          <div className="sidebar-monitor">
-            <span className="sidebar-icon">
-              <Globe2 size={17} aria-hidden="true" />
-            </span>
-            <strong>One endpoint. Every signal.</strong>
-            <p>
-              Automatic checks.
-              <br />A clearer picture of performance.
-            </p>
-            <span className="schedule-label">
-              <Clock3 size={13} aria-hidden="true" />
-              5-minute interval
-            </span>
-          </div>
           <a
             className="documentation-link"
+            title={collapsed ? 'Documentation' : undefined}
             href="https://github.com/ali-bakht-jafry/Pulse-AI#readme"
             target="_blank"
             rel="noreferrer"
           >
             <BookOpen size={16} aria-hidden="true" />
-            Documentation
+            <span className="sidebar-label">Documentation</span>
             <ExternalLink size={13} aria-hidden="true" />
           </a>
           <div className="workspace-footer">
