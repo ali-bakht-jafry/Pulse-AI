@@ -5,6 +5,7 @@ export default defineConfig({
     projects: ['apps/api/vitest.config.ts', 'apps/web/vitest.config.ts'],
     coverage: {
       provider: 'v8',
+      reportsDirectory: 'coverage/unit',
       reporter: ['text', 'html', 'lcov'],
       thresholds: {
         'apps/api/src/modules/monitoring/{http,payload,service,scheduler}.ts': {

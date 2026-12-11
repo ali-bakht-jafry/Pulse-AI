@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11: Phases 10 and 11
+
+Added bounded payload categorization/echo/size/field patterns, honest sampling, on-demand summaries and dedicated responsive UI. Full container checks and46 DB tests passed. Added isolated production-browser fixtures, expanded accessibility checks and GitHub Actions coverage/build/audit/browser workflow. Hosted verification result follows in PROGRESS; live Groq remains pending.
+
 ## 2026-12-11: Phase 9 incidents
 
 Added transactional 24-hour latency baselines, persisted reports, one-attempt asynchronous AI enrichment with fallback, incident APIs/socket events and severity/range/pagination UI. Container checks and 42 DB tests passed.
