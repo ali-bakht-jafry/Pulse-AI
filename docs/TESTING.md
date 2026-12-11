@@ -1,5 +1,7 @@
 # Testing strategy — selected design and implemented foundation
 
+Phase3 results:36 unit/component tests and12 PostgreSQL integration tests passed in Linux. Integration command migrates and verifies a dedicated isolated database before tests; covers JSONB, JSON-null versus missing body, FK/uniqueness, finite/negative metrics, status consistency, token constraints and rollback. Never supplies development credentials to test service. Current unit coverage83.47% statements/82.41% branches excludes the separately executed database coverage; monitoring-specific target begins Phase4.
+
 2026-12-11: all29 foundation tests/lint/types/coverage/build executed in Linux check image. Actual dev API/web proxy and production health/assets/404/non-root/secret boundaries verified. Disposable PostgreSQL passed authenticated TCP and temporary SQL transaction; not Prisma schema testing. Checker-level NODE_ENV=test removed so later production build uses correct mode; final result in PROGRESS.
 
 Phase1 selection: monitoring engine comprehensive core; target>=90% statements/lines/functions and>=85% branches for that module once implemented. Phase2 foundation tests validate environment safety, HTTP middleware boundaries, and real UI health/error behavior; these do not meet comprehensive monitoring acceptance. Root Vitest projects separate Node API and jsdom UI environments. Coverage reports text/HTML/LCOV; no global threshold used to misrepresent incomplete features. See DEC-007–009 and [PROGRESS](PROGRESS.md) for actual results.

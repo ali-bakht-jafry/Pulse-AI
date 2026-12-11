@@ -17,3 +17,4 @@
 **/postgres-data
 *.pdf
 Master_prompt.txt
+**/src/generated

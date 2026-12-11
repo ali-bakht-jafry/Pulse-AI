@@ -13,10 +13,11 @@ FROM base AS dependencies
 COPY --chown=node:node package.json package-lock.json .npmrc ./
 COPY --chown=node:node apps/api/package.json ./apps/api/package.json
 COPY --chown=node:node apps/web/package.json ./apps/web/package.json
-RUN npm ci --no-audit
+RUN --mount=type=cache,id=pulseai-npm,target=/home/node/.npm,uid=1000,gid=1000,sharing=locked npm ci --no-audit
 
 FROM dependencies AS development
 COPY --chown=node:node . .
+RUN npm run db:generate --workspace @pulseai/api
 EXPOSE 3000 5173
 CMD ["npm", "run", "dev"]
 
@@ -27,7 +28,7 @@ FROM base AS production-dependencies
 COPY --chown=node:node package.json package-lock.json .npmrc ./
 COPY --chown=node:node apps/api/package.json ./apps/api/package.json
 COPY --chown=node:node apps/web/package.json ./apps/web/package.json
-RUN npm ci --omit=dev --workspace @pulseai/api --include-workspace-root=false --no-audit
+RUN --mount=type=cache,id=pulseai-npm,target=/home/node/.npm,uid=1000,gid=1000,sharing=locked npm ci --omit=dev --workspace @pulseai/api --include-workspace-root=false --no-audit
 
 FROM base AS production
 ENV NODE_ENV=production

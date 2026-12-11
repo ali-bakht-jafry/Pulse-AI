@@ -9,7 +9,7 @@ import type { Logger } from 'pino';
 import type { Environment } from './config/env.js';
 import { errorHandler, notFound, sendError } from './http/errors.js';
 
-export function createApp(env: Environment, logger: Logger) {
+export function createApp(env: Environment, logger: Logger, databaseReady?: () => Promise<void>) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', false);
@@ -48,6 +48,15 @@ export function createApp(env: Environment, logger: Logger) {
     }),
   );
   app.use(express.json({ limit: '16kb' }));
+  app.get('/api/ready', async (_request, response) => {
+    try {
+      if (!databaseReady) throw new Error('Database not configured');
+      await databaseReady();
+      response.json({ data: { status: 'ready' } });
+    } catch {
+      sendError(response, 503, 'DATABASE_UNAVAILABLE', 'Database is unavailable');
+    }
+  });
   // Feature routes are added in their phases; never serve index.html for missing API routes.
   app.use('/api', notFound);
   if (env.NODE_ENV === 'production') {

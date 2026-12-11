@@ -1,5 +1,15 @@
 # Setup and external requirements
 
+Phase3 commands (Docker-first, repository root):
+
+```powershell
+docker compose --profile test run --rm --build integration
+docker compose --profile database run --rm --build database-tools npm run db:status --workspace @pulseai/api
+docker compose --profile database run --rm --build database-tools npm run db:migrate --workspace @pulseai/api
+```
+
+Migration command is explicit and authorized for reviewed additive development migrations only; never reset an existing DB. Current initial migration is already applied to Neon. Test profile provides its own disposable URL, so STEP2 needs no user credential. Generated client is built in Linux; rebuild image after schema/dependency changes. For host-only fallback install matching deps and run API db:generate before type/build. Runtime health: `/api/health`; actual DB readiness: `/api/ready`. Use Compose env_file parsing; raw Docker --env-file retains quote characters in dotenv-formatted URI values.
+
 Status2026-12-11: STEP1 pooled/direct Neon development URLs configured and authenticated connectivity verified; API environment refreshed. GitHub target is [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI). Do not paste the same credentials again. Prisma schema/migrations remain Phase3; Groq key remains unnecessary untilPhase7. Instructions below remain for fresh setups.
 
 GitHub publication confirmed: initial setup/container commit c8001ac pushed to main and upstream configured. Repository/credentials setup is complete for the current development step; no GitHub token belongs in application `.env`.

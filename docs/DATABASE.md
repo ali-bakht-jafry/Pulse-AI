@@ -1,6 +1,12 @@
-# Database — Phase 1 selected schema design, not implemented
+# Database — Phase3 implemented schema
 
-Neon PostgreSQL selected; Prisma schema/migrations arrive in Phase 3. CORE-003/005, AI-003/007, PROJ-001–006. The table and diagram describe the selected design; no actual database schema exists yet. Selected under DEC-007/008.
+Phase3 implementation: paired Prisma7.10.1 client/CLI/adapter-pg and pg8.23.1. Reviewed migration `202612110001_initial_schema` applied to disposable test PostgreSQL and supplied development Neon after fresh empty-schema inspection. Prisma pooled runtime reads and actual `/api/ready` checks passed. No fixtures inserted into Neon; no reset/destructive migrations. Production branch remains Phase13.
+
+Source of implemented truth: `apps/api/prisma/schema.prisma` and its versioned migration SQL, including explicit CHECK constraints not representable in Prisma schema. Generated client lives in image `src/generated/prisma`; granular readonly source mounts leave that generated directory visible. No host-native generated files are copied to Linux. Generation and schema changes are build/explicit operational steps, never automatic startup migration.
+
+`database-tools` Compose profile receives runtime `.env` for explicit migration/status operations; `integration` service receives only dedicated test URL/mode, not Neon credentials. Test runner verifies allowed local hostname, exact test database/role and actual server identity before CRUD cleanup. `/api/health` remains process-only; `/api/ready` executes a bounded real database query and returns safe503 on failure. Pool max3,5s connect timeout and10s query/statement limits.
+
+Neon PostgreSQL and Prisma schema/migrations implemented in Phase3. CORE-003/005, AI-003/007, PROJ-001–006. The table and diagram summarize the implementation; source schema/migration are authoritative. Design selected under DEC-007/008.
 
 ## Final schema decisions
 

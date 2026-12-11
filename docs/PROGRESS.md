@@ -2,6 +2,18 @@
 
 Updated: 2026-12-11 (Asia/Karachi).
 
+## Current authorized delivery — Phases3 and4
+
+User explicitly requested both phases, including their checks and milestone pushes. Phase3 implementation complete with36 unit/component tests and12 guarded PostgreSQL integration tests passing; production image and compiled-client Neon readiness verified. Phase4 authorized, not yet implemented. Earlier unimplemented/pending statements below are dated history superseded here.
+
+Phase3 final security/compatibility gate passed: actual installed Effect3.22.1, npm audit0 vulnerabilities,36 tests/lint/types/build rerun and12 DB integration tests rerun after the override. Clean lock-only resolution changed only the vulnerable transitive Effect version. Applied migration bytes preserved in Git to match Neon checksum exactly; no migration-history rewrite. Phase3 ready for milestone publication, then Phase4 implementation.
+
+Phase3: implemented Prisma7.10.1 schema/client/adapter, pg8.23.1 pool, four tables/enums/indexes/FKs/JSONB and reviewed finite metric/status/body/token/baseline CHECKs. Offline SQL generation reviewed additive-only. Migration deployed first to disposable test DB, then Neon after fresh0-table preflight; Prisma reads confirmed all four application tables empty. No fake Neon records or resets. API/Vite readiness and regenerated-client visibility under granular readonly mounts passed. Local tests use explicit mode, hostname/role/database and actual identity guards; no Neon variables enter integration service. Lint/format/types/coverage/build passed in Linux. Unit coverage83.47% statements/82.41% branches; database tests are separate, not inflated into unit coverage.
+
+Implementation files: API manifest/lock, Prisma config/schema/migration, database/test guards/client/readiness,12 DB integration cases and6 guard cases, integration runner/config, Docker generation/mount/tools/test wiring. No additional credentials required. Migration tooling corrections: offline diff needs nonconnecting datasource config; scanner now uses SQL word boundaries instead of matching bodyTruncated; Compose env_file parsing avoids raw docker --env-file retaining dotenv quotes. Initial verifier cwd corrected; actual final Neon Prisma checks passed. No destructive migration attempted.
+
+Phase3 requirements: persistence/schema foundation CORE-003/005, DOC-002 and PROJ-001/007/008; actual periodic monitoring is Phase4. Known limitations: no history API/Socket.IO/UI data yet (Phase5/6), no AI/quota enforcement (Phase7+), no cloud deployment/CI yet. Production packaging and actual compiled-client Neon readiness passed; non-root/no baked .env verified. Next: publish verified Phase3 milestone, then implement/test authorized Phase4 without another approval request.
+
 ## Previous-phase audit — 2026-12-11
 
 User requested confirmation of completed phases and the next two phases. Reviewed source instructions, requirement traceability, chosen design, HTTP/environment/logging/static delivery, Docker/Compose and current state. Phases0/1/2/2A acceptance remains supported by actual container29-test/lint/format/type/coverage/build and development/production/PostgreSQL checks already executed. No application-code defect blocking the next phase identified in this scoped review; this is not a guarantee of zero bugs or final assessment completion.

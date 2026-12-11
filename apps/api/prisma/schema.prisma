@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+  moduleFormat = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RunState {
+  running
+  completed
+  uncertain
+}
+
+enum BodyKind {
+  json
+  text
+  empty
+}
+
+enum IncidentSeverity {
+  warning
+  critical
+}
+
+enum EnrichmentState {
+  pending
+  completed
+  fallback
+}
+
+enum AiPurpose {
+  intent
+  answer
+  incident
+  payload
+}
+
+enum AiState {
+  reserved
+  succeeded
+  failed
+  uncertain
+}
+
+model MonitoringRun {
+  id String @id @default(uuid()) @db.Uuid
+  slotStart DateTime @unique @db.Timestamptz(3)
+  state RunState @default(running)
+  leaseToken String @db.Uuid
+  leaseExpiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  completedAt DateTime? @db.Timestamptz(3)
+  record MonitoringRecord?
+  @@index([state, leaseExpiresAt])
+}
+
+model MonitoringRecord {
+  id String @id @default(uuid()) @db.Uuid
+  runId String @unique @db.Uuid
+  run MonitoringRun @relation(fields: [runId], references: [id], onDelete: Restrict)
+  requestedAt DateTime @db.Timestamptz(3)
+  completedAt DateTime @db.Timestamptz(3)
+  endpoint String @db.VarChar(512)
+  method String @db.VarChar(8)
+  latencyMs Float @db.DoublePrecision
+  statusCode Int?
+  success Boolean
+  requestPayload Json @db.JsonB
+  bodyKind BodyKind
+  responseBody Json? @db.JsonB
+  contentType String? @db.VarChar(128)
+  responseBytes Int?
+  bodyTruncated Boolean @default(false)
+  errorCode String? @db.VarChar(64)
+  errorMessage String? @db.VarChar(256)
+  incident Incident?
+  @@index([requestedAt, id])
+  @@index([endpoint, success, requestedAt])
+}
+
+model Incident {
+  id String @id @default(uuid()) @db.Uuid
+  recordId String @unique @db.Uuid
+  record MonitoringRecord @relation(fields: [recordId], references: [id], onDelete: Restrict)
+  detectedAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  severity IncidentSeverity
+  baselineMs Float @db.DoublePrecision
+  observedMs Float @db.DoublePrecision
+  baselineSamples Int
+  baselineStart DateTime @db.Timestamptz(3)
+  baselineEnd DateTime @db.Timestamptz(3)
+  description String
+  hypotheses Json @default("[]") @db.JsonB
+  recommendations Json @default("[]") @db.JsonB
+  enrichmentState EnrichmentState @default(pending)
+  model String? @db.VarChar(128)
+  @@index([detectedAt, id])
+}
+
+model AiCall {
+  id String @id @default(uuid()) @db.Uuid
+  reservedAt DateTime @default(now()) @db.Timestamptz(3)
+  purpose AiPurpose
+  model String @db.VarChar(128)
+  state AiState @default(reserved)
+  estimatedInputTokens Int
+  maxOutputTokens Int
+  inputTokens Int?
+  outputTokens Int?
+  estimatedEquivalentCost Decimal? @db.Decimal(18, 8)
+  errorCode String? @db.VarChar(64)
+  completedAt DateTime? @db.Timestamptz(3)
+  @@index([reservedAt])
+}

@@ -18,8 +18,24 @@ services:
       - '127.0.0.1:3000:3000'
     volumes:
       - type: bind
-        source: ./apps/api/src
-        target: /workspace/apps/api/src
+        source: ./apps/api/src/config
+        target: /workspace/apps/api/src/config
+        read_only: true
+      - type: bind
+        source: ./apps/api/src/http
+        target: /workspace/apps/api/src/http
+        read_only: true
+      - type: bind
+        source: ./apps/api/src/lib
+        target: /workspace/apps/api/src/lib
+        read_only: true
+      - type: bind
+        source: ./apps/api/src/main.ts
+        target: /workspace/apps/api/src/main.ts
+        read_only: true
+      - type: bind
+        source: ./apps/api/src/app.ts
+        target: /workspace/apps/api/src/app.ts
         read_only: true
     healthcheck:
       test:
@@ -84,3 +100,26 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  database-tools:
+    profiles: [database]
+    build:
+      context: .
+      target: development
+    env_file: [.env]
+    command: [npm, run, db:status, --workspace, '@pulseai/api']
+
+  integration:
+    profiles: [test]
+    build:
+      context: .
+      target: development
+    init: true
+    environment:
+      PULSEAI_DATABASE_MODE: test
+      TEST_DATABASE_URL: postgresql://pulseai_test:local_test_only@postgres-test:5432/pulseai_test
+      LOG_LEVEL: silent
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    command: [npm, run, test:integration, --workspace, '@pulseai/api']

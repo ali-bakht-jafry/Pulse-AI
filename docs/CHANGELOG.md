@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 — Phase3 database implementation
+
+Added Prisma7 PostgreSQL schema/config/client generation and reviewed additive migration with explicit CHECK constraints; applied to disposable test DB then provided development Neon after preflight. Added real DB readiness, bounded pooling, test identity guards, integration runner and12 database tests plus6 guard tests;36 unit/component tests and Linux lint/types/build passed. Updated Docker generated-client mounts, migration tools and isolated test profile. No fake monitoring records, data reset or auto startup migration. Production packaging verification recorded in PROGRESS before milestone push.
+
+Patched Prisma tooling's transitive Effect dependency to3.22.1 (DEC-013), verified actual installed version and zero audit findings; reran generation,36 tests/build checks and12 DB integration tests. Git preserves immutable migration bytes/checksums; BuildKit caches public npm downloads.
+
 ## 2026-12-11 — Previous-phase audit and next-phase scope
 
 Audited Phases0/1/2/2A against requirements, code and current container/Git/credential state. Fresh health, repository sync, committed-secret/source-integrity/traceability checks and read-only Neon readiness passed;0 public base tables. Corrected stale documentation status/coverage/design statements. Added concrete Phase3 database and Phase4 monitoring plans with files, acceptance, test and container-generation/isolation requirements. No new application/schema implementation or DB writes.

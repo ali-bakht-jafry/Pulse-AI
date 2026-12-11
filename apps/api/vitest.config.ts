@@ -7,6 +7,7 @@ export default defineConfig({
     name: 'api',
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    exclude: ['**/*.integration.test.ts'],
     restoreMocks: true,
     clearMocks: true,
   },

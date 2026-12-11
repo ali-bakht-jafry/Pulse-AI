@@ -1,5 +1,23 @@
 # Decision log
 
+## DEC-013 — Prisma tooling security mitigation
+
+- Context: Phase3 dependency audit found high-severity Effect ReDoS in Prisma config's pinned effect3.20.0, propagated through prisma/config. [Reviewed advisory](https://github.com/advisories/GHSA-7589-6fvf-x4pw) identifies3.22.1 as patched.
+- Decision: scoped npm override of @prisma/config's effect to3.22.1, retaining selected Prisma7.10.1 family and APIs; verify generation, migrations, tests/build and zero audit findings before publication. Do not follow npm's suggested breaking downgrade to Prisma6 or latest Effect4.
+- Reason: patch the transitive vulnerability without a major stack/version change. BuildKit npm cache avoids repeatedly downloading unchanged public dependencies.
+- Approval: routine security fix inside authorized Phase3; no new framework introduced as a direct app dependency, no credentials in build cache. Compatibility/audit results recorded in PROGRESS.
+
+Implementation note: npm11 retained the old transitive version when reusing its lock tree. A clean lock-only resolution with the same exact manifest pins changed only effect3.20.0 to3.22.1. Root transitive override now enforces that patched version (Prisma config is its only consumer). Applied SQL migration bytes are preserved by path-specific Git attributes; no post-application line-ending normalization or migration-history rewrite is performed.
+
+## DEC-012 — Authorized database and monitoring delivery
+
+- Date:2026-12-11. User explicitly requested completion of both Phase3 and Phase4, retaining container-first checks and verified milestone pushes; no repeated approval between them.
+- Decision: Prisma7 new generated client built in Linux; granular source mounts preserve image-owned generated code. Four-table additive initial migration reviewed and applied to test DB before supplied Neon development. No shadow database/reset or automatic startup migration. Runtime pool uses pooled URL; CLI migrations use direct URL through Compose runtime env_file, not build secrets.
+- Decision: explicit test-mode runner accepts only dedicated local pulseai_test role/database and verifies server identity; integration service never receives Neon credentials. Readiness is real DB access separate from liveness. Automated fixtures/cleanup remain disposable-only.
+- Reason: reproducible generated code, migration safety, isolated tests and truthful health status. Alternatives: host-generated Prisma client hidden by mounts, process-start schema updates, test resets against Neon, quoting-sensitive direct Docker env-file invocation.
+- Consequences: new deps and generation step in images; migrations remain explicit operational commands; PostgreSQL17 test profile required. Numeric CHECKs are explicit migration SQL because Prisma DSL cannot model them.
+- Approval: explicit user authorization for both phases. Production branch/cloud deployment and AI remain outside this scope. Phase4 selected claims/lease/no-uncertain-replay policy still DEC-008.
+
 ## DEC-011 — Development connection setup and repository target
 
 - Date: 2026-12-11.

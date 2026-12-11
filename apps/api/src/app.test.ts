@@ -9,6 +9,24 @@ function app() {
 }
 
 describe('HTTP foundation', () => {
+  it('reports database readiness separately and never exposes driver errors', async () => {
+    const ready = createApp(
+      parseEnvironment({ NODE_ENV: 'test' }),
+      createLogger('silent'),
+      async () => {},
+    );
+    expect((await request(ready).get('/api/ready').expect(200)).body.data.status).toBe('ready');
+    const failed = createApp(
+      parseEnvironment({ NODE_ENV: 'test' }),
+      createLogger('silent'),
+      async () => {
+        throw new Error('PRIVATE-DRIVER-DETAIL');
+      },
+    );
+    const response = await request(failed).get('/api/ready').expect(503);
+    expect(JSON.stringify(response.body)).not.toContain('PRIVATE-DRIVER-DETAIL');
+    await request(app()).get('/api/ready').expect(503);
+  });
   it('reports process liveness without claiming database or AI readiness', async () => {
     const response = await request(app()).get('/api/health').expect(200);
     expect(response.body).toEqual({ data: { status: 'ok', service: 'pulseai-api' } });

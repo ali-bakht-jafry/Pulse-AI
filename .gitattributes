@@ -3,3 +3,5 @@
 *.png binary
 *.jpg binary
 *.ico binary
+# Applied migrations are checksummed byte-for-byte; never normalize them on checkout.
+apps/api/prisma/migrations/** -text whitespace=cr-at-eol,-blank-at-eof

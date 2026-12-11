@@ -12,6 +12,9 @@
     "npm": ">=11 <12"
   },
   "packageManager": "npm@11.2.0",
+  "overrides": {
+    "effect": "3.22.1"
+  },
   "scripts": {
     "dev": "concurrently --kill-others --names api,web \"npm run dev -w @pulseai/api\" \"npm run dev -w @pulseai/web\"",
     "build": "npm run build -w @pulseai/web && npm run build -w @pulseai/api",
