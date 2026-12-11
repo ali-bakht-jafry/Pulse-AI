@@ -1,5 +1,9 @@
 # Dashboard UI/UX — implemented Phase6
 
+## Collapsible navigation
+
+Desktop sidebar expands to280px (260px below1200px) and collapses to an80px icon rail using the button beside the brand. Main content uses the same width variable, preventing overlap. Selection persists locally with a safe fallback if storage is blocked. Icon links retain accessible names, hover titles, active-page states and keyboard focus. Phone navigation remains fully labelled regardless of the desktop preference. Promotional middle card removed; navigation and documentation remain. Final responsive/collapse/browser CI evidence is in PROGRESS.
+
 ## Implemented insights screens
 
 Assistant, incidents and payload insights follow the existing charcoal/emerald shell, responsive native controls and explicit measured-data/fallback labels. AI usage shows durable shared quota and unknown token/cost values honestly. Incident hypotheses remain separate from immutable baseline evidence; payload samples show sampled/full counts. All text is escaped React content. Automated axe/browser checks supplement component tests; they are not a full accessibility certification.
