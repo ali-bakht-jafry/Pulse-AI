@@ -1,5 +1,13 @@
 # Setup and external requirements
 
+## Phase4 collection commands
+
+With the existing development Neon credentials and Docker running, `docker compose up -d --build --wait api web` enables internal collection at UTC five-minute boundaries. No immediate startup request occurs. The web page remains a connection shell until Phase6. No Groq key is needed for database/monitoring work.
+
+For a controlled single attempt: `docker compose --profile database run --rm --build database-tools npm run monitor:once --workspace @pulseai/api`. It uses the same durable claims as the scheduler; busy/duplicate/uncertain outcomes issue no HTTP request. Completed means a real attempt was stored, including upstream failure; inspect stored status/error for target success. Missed slots are never backfilled. Do not use this command to generate fake data.
+
+External mode creates no internal timer and requires a >=32-character SCHEDULER_SECRET. Its authenticated HTTP trigger belongs to Phase5; no public trigger exists yet. Keep internal mode locally. Migrations remain explicit and never run automatically at API startup.
+
 Phase3 commands (Docker-first, repository root):
 
 ```powershell
@@ -10,15 +18,15 @@ docker compose --profile database run --rm --build database-tools npm run db:mig
 
 Migration command is explicit and authorized for reviewed additive development migrations only; never reset an existing DB. Current initial migration is already applied to Neon. Test profile provides its own disposable URL, so STEP2 needs no user credential. Generated client is built in Linux; rebuild image after schema/dependency changes. For host-only fallback install matching deps and run API db:generate before type/build. Runtime health: `/api/health`; actual DB readiness: `/api/ready`. Use Compose env_file parsing; raw Docker --env-file retains quote characters in dotenv-formatted URI values.
 
-Status2026-12-11: STEP1 pooled/direct Neon development URLs configured and authenticated connectivity verified; API environment refreshed. GitHub target is [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI). Do not paste the same credentials again. Prisma schema/migrations remain Phase3; Groq key remains unnecessary untilPhase7. Instructions below remain for fresh setups.
+Status2026-12-11: STEP1 pooled/direct Neon development URLs configured and authenticated connectivity verified; API environment refreshed. GitHub target is [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI). Do not paste the same credentials again. Prisma schema/migrations and monitoring are now verified; Groq key remains unnecessary untilPhase7. Instructions below remain for fresh setups.
 
 GitHub publication confirmed: initial setup/container commit c8001ac pushed to main and upstream configured. Repository/credentials setup is complete for the current development step; no GitHub token belongs in application `.env`.
 
-Current stage: design and local initialization. **No credentials needed for the shell.** `.env` exists with numbered labels and blank secret fields; `.env.example` is a public placeholder template. The API loads the root file without overriding supplied process variables and validates it with Zod. Vite does not load that file. Never paste credentials into tracked Markdown, chat reports, source code, or example files.
+Current stage: Phases3/4 database and monitoring verified. Existing development DB credentials are configured in ignored `.env`; Groq and future external scheduler fields remain blank. `.env` has numbered labels; `.env.example` is a public placeholder template. The API loads the root file without overriding supplied process variables and validates it with Zod. Vite does not load that file. Never paste credentials into tracked Markdown, chat reports, source code, or example files.
 
 ## Local tools
 
-Inspected versions and compatibility are in [STACK](STACK.md). Node/npm/Git and Docker CLI/Compose installed. Start Docker Desktop before Phase 3 integration tests; the Docker engine was unavailable during inspection. `psql`/`gh` are optional and absent. Do not install/update global tools during Phase 0.
+Inspected versions and compatibility are in [STACK](STACK.md). Node/npm/Git and Docker CLI/Compose installed. Docker Desktop is running and verified; start it before development or integration tests on a fresh session. `psql`/`gh` are optional and absent. Do not install/update global tools during Phase 0.
 
 Read-only checks (PowerShell):
 

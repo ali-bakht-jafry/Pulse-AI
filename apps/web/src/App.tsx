@@ -35,7 +35,7 @@ export function App() {
           A clearer view of every response.
         </h1>
         <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
-          Monitoring history and operational insights will appear here once collection is enabled.
+          Monitoring history and operational insights will appear here as the dashboard is built.
         </p>
         <div className="mt-10 max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-base font-semibold text-slate-950">Service connection</h2>
@@ -64,7 +64,7 @@ export function App() {
         </div>
       </section>
       <footer className="text-xs text-slate-500">
-        Built for measured data. No monitoring results yet.
+        Built for measured data. Dashboard development is in progress.
       </footer>
     </main>
   );

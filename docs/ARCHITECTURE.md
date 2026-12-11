@@ -1,5 +1,7 @@
 # Architecture — Phase 1 selected design
 
+Phases3/4 implementation: `src/lib/database.ts` owns bounded Prisma/pg connections. `src/modules/monitoring` separates payload generation, bounded HTTP, durable repository transactions, execution orchestration and cron lifecycle; CLI/bootstrap call the same service. Transaction-scoped advisory locks precede DB-clock reads, no network operation holds a transaction, and notification follows commit. External HTTP/socket transports and data UI remain future phases.
+
 Workflow amendment DEC-010: containers are established before Phase3. Development API/web run as separate Compose services using the development image; Vite proxies to `http://api:3000` inside the network via server-only API_PROXY_TARGET. Only the API service receives root `.env`; frontend does not. Source-only read-only mounts preserve image-owned Linux dependencies. The production image remains a single Express process serving compiled frontend. Tools/test profiles are opt-in and do not provision a local development database in place of selected Neon.
 
 Selected under delegated Phase 1 authority (DEC-007/008). Requirements: CORE-001–005, AI-001–009, PROJ-001–009. Feature modules are implemented in later phases. The final design section below supersedes initial proposal wording retained for context.

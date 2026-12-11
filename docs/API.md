@@ -1,5 +1,7 @@
 # API contracts — Phase 1 selected design
 
+Phase4 implements the shared monitoring service, durable claims, internal cron and private `monitor:once` CLI. It adds no public collection/history/socket route. External mode has no internal timer; authenticated trigger transport and actual Socket.IO notification are Phase5. A committed monitoring attempt includes upstream failures, distinct from HTTP success.
+
 Phase3 implemented addition: GET `/api/ready` returns200 `{data:{status:"ready"}}` only after real bounded Prisma DB query; unconfigured/unavailable DB returns503 DATABASE_UNAVAILABLE with safe request ID. Liveness remains independent. Historical/history/statistics/socket/assistant routes remain future phases.
 
 Selected under delegated design authority. CORE-005, AI-001/003/008, PROJ-002–007. Final contract below supersedes retained initial proposals. Phase2 implements only health and HTTP infrastructure; all feature routes remain future work. Same-origin production; Vite proxy locally.

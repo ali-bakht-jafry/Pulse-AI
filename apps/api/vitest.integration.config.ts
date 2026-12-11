@@ -11,5 +11,12 @@ export default defineConfig({
     maxWorkers: 1,
     testTimeout: 20_000,
     hookTimeout: 20_000,
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html', 'lcov'],
+      reportsDirectory: '../../coverage/database',
+      include: ['src/modules/monitoring/repository.ts'],
+      thresholds: { statements: 90, lines: 90, functions: 90, branches: 85 },
+    },
   },
 });

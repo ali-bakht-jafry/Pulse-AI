@@ -36,7 +36,7 @@ describe('service connection screen', () => {
     renderApp();
     expect(await screen.findByText('Service connected')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(screen.getByText(/once collection is enabled/)).toBeInTheDocument();
+    expect(screen.getByText(/as the dashboard is built/)).toBeInTheDocument();
   });
 
   it('allows retry after a connection failure', async () => {

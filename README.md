@@ -1,8 +1,8 @@
 # PulseAI — Techmanion assessment
 
-Working name: **provisional**. Current state: foundations/container setup and Phase3 database integration implemented. Reviewed schema/migration applied to development Neon; runtime Prisma readiness verified. Monitoring, Socket.IO and AI features are not implemented yet. No live deployment or hosted CI exists.
+Working name: **provisional**. Current state: foundations/container setup and Phase3 database integration implemented. Reviewed schema/migration applied to development Neon; runtime Prisma readiness verified. Phase4 monitoring engine is implemented and verified; history/Socket.IO/dashboard/AI features remain later phases. No live deployment or hosted CI exists.
 
-The planned application sends random JSON to `https://httpbin.org/anything` every five minutes, persists HTTP results, and displays historical and live data. Selected optional assessment enhancement: **Option B — LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
+The monitoring engine sends random JSON to `https://httpbin.org/anything` every five minutes, persists HTTP results. Later phases add historical and live dashboard views. Selected optional assessment enhancement: **Option B — LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
 
 ## Stack and architecture
 
@@ -16,6 +16,7 @@ Use Node22.14.0 and npm11. From the repository root in PowerShell:
 
 ```powershell
 npm.cmd ci
+npm.cmd run db:generate --workspace @pulseai/api
 npm.cmd run dev
 ```
 
@@ -25,7 +26,7 @@ Follow [SETUP](docs/SETUP.md) for accounts and numbered environment sections. AP
 
 ## Database and Docker
 
-Neon is the selected development database. Production will be separate; integration tests use isolated Docker PostgreSQL. [Database design](docs/DATABASE.md), [Docker/deployment plan](docs/DEPLOYMENT.md). Docker runtime and disposable PostgreSQL verified; Prisma/Neon integration remains Phase3.
+Neon is the selected development database. Production will be separate; integration tests use isolated Docker PostgreSQL. [Database design](docs/DATABASE.md), [Docker/deployment plan](docs/DEPLOYMENT.md). Docker runtime and disposable PostgreSQL verified; Prisma/Neon integration is verified (Phase3).
 
 ## Testing and CI
 
@@ -35,11 +36,11 @@ npm.cmd run check
 
 Runs lint, formatting, strict types, Vitest coverage and production builds. Individual commands: `npm.cmd test`, `npm.cmd run test:coverage`, `npm.cmd run build`. `npm.cmd start` runs compiled API; NODE_ENV=production also serves built frontend. Local startup/proxy/static delivery were exercised. Actual results: [PROGRESS](docs/PROGRESS.md).
 
-Monitoring engine is selected for comprehensive testing in Phase4. Current environment/HTTP/UI foundation tests are not evidence that monitoring or AI works. [Testing strategy](docs/TESTING.md). Verified setup/container milestone published to [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI) on main; GitHub Actions remains Phase11. Neon pooled/direct connectivity verified; schema/migrations remain Phase3.
+Monitoring verification passes69 unit/UI and24 isolated DB integration tests, with100% coverage in the monitoring unit modules and repository integration suite. Automated tests mock external calls; a separate real HTTP200 result was persisted to development Neon. AI is not implemented. [Testing strategy](docs/TESTING.md). Verified setup/container milestone published to [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI) on main; GitHub Actions remains Phase11. Neon pooled/direct connectivity verified; schema/migrations and monitoring collection are verified.
 
 ## AI usage and cost
 
-One persistent global quota caps all LLM calls at 20 per hour. Free-tier usage must not be displayed as paid charges. [AI design](docs/AI.md), [cost analysis and limits](docs/AI_COST.md).
+Planned AI phases enforce one persistent global quota of20 LLM calls per hour. Free-tier usage must not be displayed as paid charges. [AI design](docs/AI.md), [cost analysis and limits](docs/AI_COST.md).
 
 ## Deployment and limitations
 

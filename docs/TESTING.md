@@ -1,4 +1,12 @@
-# Testing strategy — selected design and implemented foundation
+# Testing strategy — verified database and monitoring
+
+## Phases3/4 verification
+
+Actual development checks additionally observed one controlled HTTP200 plus a real05:50 UTC scheduled HTTP200 in separate slots, and same-slot duplicate suppression. Final production image passed compiled Prisma retrieval, Neon readiness, frontend assets/CSP, Docker health and graceful exit0, with no baked env or optional Prisma/compiler tooling. These are local container results; hosted CI/deployment remains unimplemented.
+
+Linux checks passed69 unit/component tests, lint, formatting, strict types and both builds. Separately,24 guarded PostgreSQL integration tests passed (12 schema/constraints,12 monitoring concurrency/fencing/persistence). Monitoring HTTP/payload/service/scheduler unit coverage and repository integration coverage each reached100% statements/branches/functions/lines. Gates enforce90% statements/functions/lines and85% branches. Overall unit-only application coverage is80.18% statements; separate repository integration results are not merged into that number. Dependency audit:0 known vulnerabilities at verification.
+
+Run `docker compose --profile tools run --rm --build check`, then `docker compose --profile test run --rm --build integration`. The integration runner verifies isolated URL/mode/actual DB identity, rejects development credentials, deploys migrations and runs integration coverage. Never replace its URL with Neon. Automated HTTP/provider failures are mocked; separate real development smoke is recorded in PROGRESS. No test proves future history/socket/AI functionality.
 
 Phase3 results:36 unit/component tests and12 PostgreSQL integration tests passed in Linux. Integration command migrates and verifies a dedicated isolated database before tests; covers JSONB, JSON-null versus missing body, FK/uniqueness, finite/negative metrics, status consistency, token constraints and rollback. Never supplies development credentials to test service. Current unit coverage83.47% statements/82.41% branches excludes the separately executed database coverage; monitoring-specific target begins Phase4.
 

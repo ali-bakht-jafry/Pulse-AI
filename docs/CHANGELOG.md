@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 — Phase4 monitoring engine
+
+Observed actual05:50 UTC cron execution and second persisted HTTP200 after the controlled05:45 slot. Fixed runtime packaging to exclude optional Prisma CLI/compiler peers; no application dependency downgrade or database reset.
+
+Added fixed-target random JSON collection, bounded Axios HTTP/status/body/error capture, monotonic timings and atomic persistence. Added PostgreSQL-clock slot claims/advisory locking/leases/fencing, exclusive UTC cron/external modes, safe shutdown and private one-shot CLI. No replay/retry of uncertain work; notifications occur only after commit. Added33 unit tests and12 monitoring DB tests; totals69 unit/UI and24 integration, with100% core monitoring coverage and audit0 findings. Controlled real HTTP200 persisted in development Neon; same-slot repeat suppressed. Updated container source mounts, shutdown grace, truthful shell copy and setup/design/test/status documentation. Phase3 already pushed as54fdf4f; no new credentials required.
+
 ## 2026-12-11 — Phase3 database implementation
 
 Added Prisma7 PostgreSQL schema/config/client generation and reviewed additive migration with explicit CHECK constraints; applied to disposable test DB then provided development Neon after preflight. Added real DB readiness, bounded pooling, test identity guards, integration runner and12 database tests plus6 guard tests;36 unit/component tests and Linux lint/types/build passed. Updated Docker generated-client mounts, migration tools and isolated test profile. No fake monitoring records, data reset or auto startup migration. Production packaging verification recorded in PROGRESS before milestone push.

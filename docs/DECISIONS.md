@@ -1,5 +1,15 @@
 # Decision log
 
+## DEC-014 — Phase4 monitoring execution
+
+Production installation omits dev, optional and peer-only dependencies; npm11 retained Prisma CLI/compiler through devOptional peer metadata with dev-only omission. Required Prisma runtime/adapter/pg are direct dependencies; generated client and real readiness are checked in the final production image. Development/build stages retain tooling. See [npm omit documentation](https://docs.npmjs.com/cli/v11/commands/npm-ci/#omit).
+
+Implement DEC-008 with Axios and node-cron. Short Prisma transactions obtain the same PostgreSQL advisory lock before sampling database time or reading runs. UTC five-minute slots, sixty-second leases and UUID fencing coordinate processes. Expired work becomes uncertain and is never replayed in that slot. HTTP occurs outside transactions with a ten-second timeout and abort deadline, no redirects/retries. Finalization commits record and run before an optional notification callback. Notification failure preserves the committed result; Socket.IO delivery belongs to Phase5.
+
+Internal mode starts only at cron boundaries and drains on shutdown. External mode creates no timer; its protected HTTP transport belongs to Phase5. A private `monitor:once` CLI uses the same service. DB errors fail closed. Responses discarded by Axios for exceeding its cap have unknown status/size, stored as null with RESPONSE_TOO_LARGE/bodyTruncated indicators. JSON beyond depth32 or10,000 nodes stays bounded text. HTTP 2xx remains success even when its body cannot be retained, following the selected status-based definition.
+
+Coverage gates apply separately to HTTP/payload/service/scheduler unit tests and repository PostgreSQL integration tests: >=90% statements/lines/functions and >=85% branches. CLI/bootstrap receive runtime smoke verification. Automated tests never call Neon/httpbin; actual development verification is separate. References: [Axios configuration](https://axios-http.com/docs/req_config), [cancellation](https://axios-http.com/docs/cancellation), [cron options](https://nodecron.com/scheduling-options.html).
+
 ## DEC-013 — Prisma tooling security mitigation
 
 - Context: Phase3 dependency audit found high-severity Effect ReDoS in Prisma config's pinned effect3.20.0, propagated through prisma/config. [Reviewed advisory](https://github.com/advisories/GHSA-7589-6fvf-x4pw) identifies3.22.1 as patched.

@@ -13,7 +13,11 @@ const api = fileURLToPath(new URL('../../', import.meta.url));
 const env = { ...process.env, NODE_ENV: 'test' };
 for (const [program, args, cwd] of [
   ['prisma/build/index.js', ['migrate', 'deploy', '--config', 'prisma.config.ts'], api],
-  ['vitest/vitest.mjs', ['run', '--config', 'apps/api/vitest.integration.config.ts'], root],
+  [
+    'vitest/vitest.mjs',
+    ['run', '--coverage', '--config', 'apps/api/vitest.integration.config.ts'],
+    root,
+  ],
 ] as const) {
   const result = spawnSync(process.execPath, [root + 'node_modules/' + program, ...args], {
     cwd,

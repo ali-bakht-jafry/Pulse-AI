@@ -7,6 +7,7 @@ services:
       target: development
     init: true
     command: [npm, run, dev, --workspace, '@pulseai/api']
+    stop_grace_period: 50s
     env_file:
       - .env
     environment:
@@ -28,6 +29,10 @@ services:
       - type: bind
         source: ./apps/api/src/lib
         target: /workspace/apps/api/src/lib
+        read_only: true
+      - type: bind
+        source: ./apps/api/src/modules
+        target: /workspace/apps/api/src/modules
         read_only: true
       - type: bind
         source: ./apps/api/src/main.ts
