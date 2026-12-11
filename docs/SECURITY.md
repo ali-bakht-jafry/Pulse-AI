@@ -1,5 +1,9 @@
 # Security requirements and proposed controls
 
+## Phase12 runtime controls
+
+Implemented and exercised restricted production/CI runtime: non-root UID1000, read-only root, ALL capabilities dropped, no-new-privileges,128 process limit,512MiB memory/1CPU, bounded noexec temporary space and loopback-only rehearsal port. Production omits package managers/compiler/Prisma CLI and contains no baked env. Base digest is pinned; current Debian package upgrades are applied during production build. Runtime checks are in scripts/verify-container.mjs and hosted CI. Scan findings, residual upstream advisories and refresh policy are recorded in PHASE_12_REPORT. No scanner result is a security guarantee.
+
 Phase2 implemented: server-only environment loading/validation, secret redaction, minimal request logging, generated request IDs, Helmet headers, bounded JSON, safe errors, local API rate limiting, isolated-test URL validation and frontend health validation. Database/scheduler/AI/socket controls below remain future implementation. PROJ-005–009. Threats: public API/LLM abuse, leaked secrets, scheduler replay/overlap, SQL/prompt injection, malicious remote payloads, oversized content, and accidental production test writes.
 
 | Boundary           | Required control                                                                                                                                                              |

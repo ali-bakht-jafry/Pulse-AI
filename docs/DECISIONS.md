@@ -1,5 +1,11 @@
 # Decision log
 
+## DEC-016: Phase12 hardened runtime
+
+User approved Phase12 and supplied Groq credentials locally. Retain Node22/Debian compatibility and pin the reviewed multi-platform base digest. Separate build/tooling from production, remove runtime package managers and test the same restricted production settings in CI and local rehearsal. Runtime requires no writable app directory; only bounded noexec temporary space is writable. Keep production DB readiness separate from liveness; database failures use existing safe503 responses. No cloud deployment, paid resource or schema change. Optional reviewer-local persistent PostgreSQL is deferred because the configured Neon development database already supports the rehearsal; disposable test storage remains separate.
+
+References: [Docker container settings](https://docs.docker.com/reference/compose-file/container-spec/), [Trivy image scanning](https://trivy.dev/docs/latest/guide/references/configuration/cli/trivy_image/). Scan findings and actual verification are in PHASE_12_REPORT and PROGRESS.
+
 ## DEC-015 — Authorized REST/realtime and dashboard delivery
 
 User approved Phases5/6 together and requested a professional UI using [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). Installed outside repository at ref95b29e8302d486bb41278b3e0d3602637d7e059a; instructions/search engine reviewed. Verified design-system result supports app shell, metrics, filterable table/detail panel and semantic accessible states. Adapt its dark/green recommendation to the selected light operational canvas with charcoal navigation; system fonts avoid external font/network dependency. React-specific loading searches had no verified match, so existing React conventions remain authoritative. No external data/secrets were sent to the skill.

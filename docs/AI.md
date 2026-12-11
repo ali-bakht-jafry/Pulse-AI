@@ -1,5 +1,9 @@
 # AI enhancement — Option B
 
+## Live provider verification completed in Phase12
+
+Configured openai/gpt-oss-120b accepted the strict structured smoke prompt, returned actual usage, streamed an assistant answer from measured Neon data, and generated a payload summary. All four physical calls used persistent shared accounting:1470 input and366 output tokens at inspection, unknown usage0. Model access at verification does not guarantee future availability or organization quota. No key or raw prompts were logged.
+
 Selected by user; runtime implementation **not started**. Requirements AI-001–009 and PROJ-005–007. Provider: official Groq JavaScript SDK; configurable initial model `openai/gpt-oss-120b` subject to account-level smoke test in Phase 7.
 
 ## Phase 1 selected contract

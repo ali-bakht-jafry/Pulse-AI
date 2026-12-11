@@ -8,6 +8,8 @@ Read this file, [progress](docs/PROGRESS.md), [phases](docs/PHASES.md), [decisio
 
 ## Approval workflow
 
+Latest authorization: user supplied the Groq key in ignored.env and approved Phase12 container hardening/review, including controlled live provider verification and routine verified push. Proceed without repeated approval. No cloud deployment, paid resources or destructive database changes. Prior scope limits below are historical.
+
 Latest authorization: user explicitly requested completion through Phase11, approving Phases7-11 together. Implement, verify and push each phase without repeated approval. Continue mocked-provider/fallback and CI work while Groq key is pending; never claim a live provider test without evidence. No deployment, paid services, destructive DB reset or Phase12+ work authorized.
 
 Latest authorization: user approved both Phase5 REST/realtime and Phase6 dashboard, with professional UI using the requested ui-ux-pro-max GitHub skill. Complete and verify both, retain container-first development and per-phase pushes. No new approval between these phases; AI remains Phase7+.

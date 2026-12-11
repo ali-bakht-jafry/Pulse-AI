@@ -1,5 +1,21 @@
 # Deployment plan — Proposed, not deployed
 
+## Phase12 production rehearsal
+
+Groq credentials are now supplied and verified with a controlled structured response and a live assistant SSE answer. Keep the key only under STEP3 in ignored.env; never put it in VITE variables or image build arguments. Development API was recreated to load it.
+
+`compose.production.yaml` runs the compiled app locally against the configured development database in external scheduler mode. It binds127.0.0.1:3300, requires an ephemeral process-only rehearsal secret, and applies a read-only root, no capabilities, no privilege escalation, limited temporary space,128 processes,512MiB RAM and1 CPU. Do not run it simultaneously with CI's app on3300. It does not migrate or reset data and is not a cloud deployment.
+
+```powershell
+$env:PULSEAI_REHEARSAL_SECRET = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
+docker compose -f compose.production.yaml up -d --build --wait app
+node scripts/verify-container.mjs pulseai-production-app-1
+docker compose -f compose.production.yaml down
+Remove-Item Env:PULSEAI_REHEARSAL_SECRET
+```
+
+The default Node22 base is pinned by multi-platform digest. Production removes npm/npx/Corepack; migrations/checks remain in the development/database-tools image. Use the existing database-tools command for explicit migrations. To refresh the base, inspect the maintained Node22 bookworm-slim digest, review advisories, update the pin, rebuild and rerun CI/runtime checks. Pinning is not automatic security updating. Debian packages installed during the build still come from the current official repositories.
+
 ## Container-first workflow (DEC-010)
 
 Containers moved to Phase2A before database/feature implementation; Phase12 is now hardening/review. Added root Dockerfile stages base/dependencies/development/build/production-dependencies/production, `.dockerignore`, and `compose.yaml`. Base uses Node22 Debian slim with pinned npm11.2.0 and non-root node user; review/pin registry digests before deployment. Production installs API production dependencies only, includes compiled API/web output and process-liveness healthcheck. No environment file or build secret is copied; production secrets supplied at runtime.

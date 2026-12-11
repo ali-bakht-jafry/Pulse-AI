@@ -1,5 +1,9 @@
 # AI cost controls — selected design, implementation pending
 
+## Phase12 measured provider smoke
+
+Four controlled physical calls (one structured smoke, assistant intent/answer, one payload summary) used1470 reported input and366 output tokens; hourly remaining16 at inspection and unknown usage0. These are actual returned tokens, not tokenizer estimates or billed charges. Shared gateway reservations, usage API and model availability were verified live. Counts are a dated snapshot and will change as the application is used.
+
 Phase1 status: implementation design selected under DEC-007/008, runtime pending Phase7. The count-and-reserve mechanism is a fixed PostgreSQL transaction advisory lock with DB time, not a lock table. Trailing60min attempts include failed/unknown/reserved calls; no refunds; all SDK retries disabled unless separately reserved. Cache TTL60s/max200 with durable revision; process cache counters labeled since startup. Conservative token preflight and actual returned usage remain distinct. No paid billing is authorized. Later proposal wording below is superseded by these choices.
 
 Phase7 persistent accounting is implemented and tested. A live provider smoke remains pending the key; no measured real provider usage or billing is claimed. See PHASE_7_REPORT for current evidence. AI-005–009, PROJ-006. All changing provider facts below were checked 2026-12-10 and must be rechecked in Phase 7/13.
