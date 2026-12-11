@@ -113,11 +113,11 @@ export function Dashboard() {
       </a>
       <aside className="sidebar" aria-label="Workspace navigation">
         <div className="sidebar-header">
-          <a className="brand" href="#overview" aria-label="PulseAI overview">
+          <a className="brand" href="#overview" aria-labelledby="workspace-brand-name">
             <span className="brand-mark">
               <Activity size={22} strokeWidth={2.3} aria-hidden="true" />
             </span>
-            <span className="sidebar-brand-text">
+            <span id="workspace-brand-name" className="sidebar-brand-text">
               Pulse<span className="brand-light">AI</span>
               <small>API OBSERVABILITY</small>
             </span>

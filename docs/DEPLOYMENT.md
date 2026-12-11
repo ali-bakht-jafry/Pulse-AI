@@ -1,4 +1,8 @@
-# Deployment plan — Proposed, not deployed
+# Deployment plan â€” Proposed, not deployed
+
+## Live deployment
+
+The application is live at https://pulse-ai-1-ikvd.onrender.com/ on Render with external cron-job.org scheduling. Public checks and the user's successful scheduler event are verified on 2026-12-11. See [final report and operational runbook](FINAL_REPORT.md) for environment labels, scheduling, troubleshooting and account-side checks. Earlier proposed/rehearsal instructions below describe historical or local configurations; they do not override this delivery status.
 
 ## Phase12 production rehearsal
 

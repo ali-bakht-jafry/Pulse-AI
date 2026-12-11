@@ -1,5 +1,9 @@
 # Decision log
 
+## DEC-017: Render external scheduling and final handover
+
+User selected Render and configured external cron-job.org after the temporary Back4App deployment. Retain the tested Docker modular monolith and authenticated shared monitoring service; do not introduce a second scheduler or artificial keep-alive. User authorizes the remaining deployment verification and technical handover. Record actual public evidence, differentiate HTTP200 trigger transport from completed slot ownership, and disclose unverified database isolation, rotation, account capacity and free-tier continuity. Technical handover does not authorize sending a submission. See FINAL_REPORT.md.
+
 ## DEC-016: Phase12 hardened runtime
 
 User approved Phase12 and supplied Groq credentials locally. Retain Node22/Debian compatibility and pin the reviewed multi-platform base digest. Separate build/tooling from production, remove runtime package managers and test the same restricted production settings in CI and local rehearsal. Runtime requires no writable app directory; only bounded noexec temporary space is writable. Keep production DB readiness separate from liveness; database failures use existing safe503 responses. No cloud deployment, paid resource or schema change. Optional reviewer-local persistent PostgreSQL is deferred because the configured Neon development database already supports the rehearsal; disposable test storage remains separate.

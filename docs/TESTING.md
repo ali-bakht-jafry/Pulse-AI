@@ -1,5 +1,9 @@
 # Testing strategy — verified database and monitoring
 
+## Final hosted verification
+
+See [FINAL_REPORT](FINAL_REPORT.md) for 2026-12-11 public HTTP/history/provider checks and the latest passing hosted CI run48776011852 (201 unit/integration tests plus production browser/runtime and55 responsive cases). Final review also corrected the brand accessible name; earlier CI evidence is distinct from verification of this final correction.
+
 ## Phase12 verified runtime
 
 155 unit/UI and46 isolated database tests passed again; restricted production browser/axe checks passed. scripts/verify-container.mjs now asserts actual read-only/capability/user/kernel/resource controls, compiled database access and absent package managers/env. Production restart preserved a real Neon record; graceful exit0 and unauthorized scheduler401 verified. Four separate authorized live Groq calls succeeded; automated suites/CI retain mocked providers and isolated fixtures. npm audit0 is distinct from the OS image scan, whose remaining unpatched findings are documented in PHASE_12_REPORT.

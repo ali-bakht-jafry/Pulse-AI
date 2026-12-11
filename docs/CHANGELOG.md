@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11: deployment verification and final handover
+
+Verified Render public routes, real history, external-trigger authentication and successful deployed provider accounting; reconciled phase/submission/README status and supplied an operational runbook. Recorded the user's cron HTTP200 evidence and explicit account-side limitations. Corrected the brand accessible name to include its visible text; no schema or credential changes.
+
 ## 2026-12-11: wider collapsible sidebar
 
 Widened navigation to280px/260px, added accessible persistent collapse to an80px icon rail, kept mobile labels visible, removed promotional content and expanded browser regression checks. No backend/deployment change.

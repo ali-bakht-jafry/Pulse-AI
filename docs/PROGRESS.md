@@ -1,5 +1,9 @@
 # Project progress
 
+## Final delivery - 2026-12-11
+
+User authorized completion of the remaining phases after configuring Render and cron-job.org. Public application/health/readiness/history/AI usage return 200; unauthenticated trigger returns 401. Cron screenshot confirms authenticated HTTP 200 at 18:40:16 local time. Latest hosted application CI passed all 201 unit/integration tests and browser/runtime/responsive checks. Phase13 is deployed with qualifications; Phase14 technical handover is complete and submission has not been sent. See [final report](FINAL_REPORT.md) for actual evidence and unresolved production database isolation, credential rotation and free-tier availability. Earlier scope limits/statuses below are historical.
+
 ## Wider collapsible sidebar
 
 User requested a wider professional sidebar, minimize control and removal of the promotional middle card. Expanded desktop width is280px (260px on smaller desktops); collapsed rail is80px. One width variable keeps the content offset synchronized. Added accessible expand/collapse button, preserved icon-only link names/hover titles and saved preference with safe localStorage fallback. Mobile retains full labelled navigation regardless of desktop preference. Removed the promotional card and unused styles.

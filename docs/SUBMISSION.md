@@ -1,23 +1,29 @@
-# Final submission checklist
+# Final submission handover
 
-Status: **Not ready**. Foundation/container runtime and Neon connectivity are verified; complete application, hosted CI and deployment evidence remain pending. Requirements in [REQUIREMENTS](REQUIREMENTS.md); actual results in [PROGRESS](PROGRESS.md). Check final acceptance items only after their full verification.
+Status: **Technical handover ready with disclosed operational qualifications. Submission has not been sent.** Current evidence and outstanding account checks are in [FINAL_REPORT](FINAL_REPORT.md).
 
-- [ ] CORE-001–005: real five-minute random JSON requests, persisted results, historical REST, live broadcasts.
-- [ ] UI-001–004: response table, live updates, state management, responsive and error/loading behavior.
-- [ ] AI-001: natural-language queries execute bounded actual reads and generate grounded answers.
-- [ ] AI-002/003: >2x baseline anomalies generate persistent incident reports and dedicated Incidents tab.
-- [ ] AI-004: payload extraction, categories, patterns and useful natural-language summaries.
-- [ ] AI-005–009: preflight token control, cache freshness, persistent 20/hour quota including retries, provider fallback, displayed equivalent costs and detailed analysis, streaming UX.
-- [ ] TEST-001–003: real CI lint/tests/coverage run, identified core components, comprehensive selected-component tests.
-- [ ] DEPLOY-001/002: publicly accessible free application, verified environment/deployment guide, actual timing observations and documented hosting limitations.
-- [ ] DOC-001/002: reproducible README, architecture/technology reasoning, assumptions, future improvements, testing strategy, actual Prisma/database schema.
-- [ ] PROJ-001–010: selected stack, isolation, concurrency, security, Docker/Compose, provider eligibility/policies and approved delivery workflow.
-- [ ] Fresh local setup and Docker instructions reproduced; migration process safe and documented.
-- [ ] GitHub repository contains required sources/migrations/lockfiles and no secrets, node_modules, generated reports or unwanted local artifacts.
-- [ ] Security review completed: backend-only keys, public/AI rate limits, protected trigger, bounded input/output, prompt/SQL injection boundaries, redacted logs.
-- [ ] Real application URL, commit/version, verification date/window, coverage, hosted CI status and known gaps recorded.
-- [ ] README planned/completed wording reconciled; no fake URLs, seed monitoring or invented passing results.
-- [ ] Repository public or authorized evaluator access confirmed; visibility changes require approval.
-- [ ] Final technical explanation prepared: design trade-offs, incident baseline, query grounding, quotas, cache freshness, scheduling and capacity limits.
+- Application: https://pulse-ai-1-ikvd.onrender.com/
+- Source: https://github.com/ali-bakht-jafry/Pulse-AI
+- CI: [successful run48776011852](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48776011852),201 unit/integration tests and browser/runtime/responsive checks.
+- Setup and architecture: [README](../README.md), [SETUP](SETUP.md), [ARCHITECTURE](ARCHITECTURE.md).
+- Actual schema/migrations: [DATABASE](DATABASE.md) and apps/api/prisma.
+- Requirements and limitations: [REQUIREMENTS](REQUIREMENTS.md), [FINAL_REPORT](FINAL_REPORT.md), [PHASE_12_REPORT](PHASE_12_REPORT.md).
+- AI cost and testing strategy: [AI_COST](AI_COST.md), [TESTING](TESTING.md).
 
-Submission source discrepancy: p1 specifies GitHub only, p7 says GitHub/GitLab. Use selected GitHub to satisfy both. Recipients named in PDF: Zaryab Ahmad and Usama Riasat. Email addresses are absent; user must supply recipient details only when sending/sharing is explicitly authorized. Do not send messages, commit, push, deploy, or change visibility automatically. Known limitations must be disclosed rather than checking unmet acceptance criteria.
+## Acceptance checklist
+
+- [x] Real monitoring, persistence, historical reads and realtime dashboard implemented and tested.
+- [x] Grounded assistant, deterministic incidents, payload insights and shared persistent AI budget implemented and tested; controlled live provider verification recorded.
+- [x] Professional responsive/collapsible navigation, keyboard and accessibility checks passed in hosted CI.
+- [x] Container-first setup, explicit migrations, hardened runtime, lockfiles and hosted CI supplied.
+- [x] Public deployment and authenticated cron transport verified; free-tier limitations disclosed.
+- [x] Technical explanation, setup, schema, cost analysis, tests and known gaps documented.
+- [ ] Confirm separate production database and rotation of previously exposed credentials.
+- [ ] Confirm evaluator repository access and account free-tier eligibility/capacity.
+- [ ] Submit source and live URLs to the assessment recipients when explicitly authorized.
+
+## Suggested submission text
+
+PulseAI provides five-minute HTTP monitoring with persistent history, live metrics and a responsive dashboard. Optional AI features include grounded streaming questions, latency incident explanations and payload insights, sharing a durable20-call/hour budget and deterministic fallbacks. Source, deployment instructions, schema, architecture, CI and operating limitations are documented in the repository. The Render free deployment may cold-start and is subject to provider quotas; the final report records remaining account-side verification.
+
+The PDF names Zaryab Ahmad and Usama Riasat but supplies no email addresses. Do not invent recipients or send without explicit authorization. GitHub satisfies both source-host wording variants in the assessment. No repository visibility change was performed.

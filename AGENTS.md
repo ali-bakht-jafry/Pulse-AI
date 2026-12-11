@@ -1,5 +1,9 @@
 # Agent instructions
 
+## Current authorization and delivery
+
+The user's latest request authorizes completion and verification of remaining Phases13/14, documentation and routine verified GitHub pushes. Render and cron were configured by the user. Finish technical handover without repeated approval; no paid resources, destructive database work, visibility changes or sending submissions are authorized. Current evidence and qualifications are in docs/FINAL_REPORT.md. Earlier scope limits below are historical.
+
 PulseAI (provisional name) is the Techmanion full-stack assessment: real-time HTTP monitoring plus selected Option B, LLM-Powered Insights. The assessment PDF is the primary requirements source; [Master_prompt.txt](Master_prompt.txt) adds the user's project constraints. Report conflicts before implementation.
 
 ## Session initialization

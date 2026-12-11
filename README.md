@@ -1,8 +1,8 @@
-# PulseAI — Techmanion assessment
+# PulseAI â€” Techmanion assessment
 
-Working name: **provisional**. Phases0-12 are implemented and verified: persistent monitoring, professional dashboard, grounded streaming assistant, incidents, payload insights, durable AI budget, hosted CI and hardened production containers. Live Groq structured output, assistant streaming and payload summaries pass. Cloud deployment remains Phase13.
+Working name: **provisional**. Phases0-12 are implemented and verified: persistent monitoring, professional dashboard, grounded streaming assistant, incidents, payload insights, durable AI budget, hosted CI and hardened production containers. Live Groq structured output, assistant streaming and payload summaries pass. The application is deployed on Render; final verification and operational qualifications are in [FINAL_REPORT](docs/FINAL_REPORT.md).
 
-The monitoring engine sends random JSON to `https://httpbin.org/anything` every five minutes and persists real HTTP results. The dashboard provides metrics, latency trends, history and JSON inspection. Selected optional assessment enhancement: **Option B — LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
+The monitoring engine sends random JSON to `https://httpbin.org/anything` every five minutes and persists real HTTP results. The dashboard provides metrics, latency trends, history and JSON inspection. Selected optional assessment enhancement: **Option B â€” LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
 
 ## Stack and architecture
 
@@ -26,7 +26,7 @@ Follow [SETUP](docs/SETUP.md) for accounts and numbered environment sections. AP
 
 ## Database and Docker
 
-Neon is the selected development database. Production will be separate; integration tests use isolated Docker PostgreSQL. [Database design](docs/DATABASE.md), [Docker/deployment plan](docs/DEPLOYMENT.md). Docker runtime and disposable PostgreSQL verified; Prisma/Neon integration is verified (Phase3).
+Neon is the selected development database. Production database separation must be confirmed in provider settings; integration tests use isolated Docker PostgreSQL. [Database design](docs/DATABASE.md), [Docker/deployment plan](docs/DEPLOYMENT.md). Docker runtime and disposable PostgreSQL verified; Prisma/Neon integration is verified (Phase3).
 
 ## Testing and CI
 
@@ -48,7 +48,7 @@ Local production rehearsal: use [compose.production.yaml](compose.production.yam
 
 ## Deployment and limitations
 
-Proposed: Render Free + Neon Free + Groq Free + cron-job.org. Live URL: **not deployed**. Cold starts, scheduler timeouts, account eligibility, and Neon compute limits are unresolved constraints. Continuous five-minute production monitoring is not verified. See [deployment](docs/DEPLOYMENT.md).
+Live application: **https://pulse-ai-1-ikvd.onrender.com/**. Render + Neon + Groq + cron-job.org; public HTTP/readiness/history and successful cron transport verified on 2026-12-11. Free-tier cold starts/timeouts and capacity limits prevent a continuous-uptime guarantee. Production database separation and credential rotation remain unverified account-side checks. See [final report/runbook](docs/FINAL_REPORT.md) and [deployment](docs/DEPLOYMENT.md).
 
 ## Project documentation
 
@@ -56,4 +56,4 @@ Proposed: Render Free + Neon Free + Groq Free + cron-job.org. Live URL: **not de
 
 ## Assumptions and future improvements
 
-Assumptions awaiting approval include UTC storage, a bounded history window for incidents, stable pagination ordering, and no dashboard login for reviewers. Future improvements will be recorded only when they follow from implementation findings; no unrelated features are committed. Original assessment: [PDF](Full%20Stack%20Engineer%20Take%20Home%20Test.pdf). Project constraints: [master prompt](Master_prompt.txt).
+Implemented decisions include UTC storage, a bounded incident history window, stable pagination ordering and public assessment access without login. Future improvements include verified production database isolation, measured free-tier capacity and stronger deployment observability; uninterrupted monitoring requires hosting capacity that supports it. Original assessment: [PDF](Full%20Stack%20Engineer%20Take%20Home%20Test.pdf). Project constraints: [master prompt](Master_prompt.txt).

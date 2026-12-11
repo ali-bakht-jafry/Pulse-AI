@@ -1,5 +1,9 @@
 # Security requirements and proposed controls
 
+## Final deployment review
+
+The live external trigger rejects missing authentication with401. Previously exposed credential rotation and separate production database identity are not verified; these remain account-side actions. Local/CI runtime restrictions are verified, but equivalent Render host settings were not inspected. Residual upstream image advisories are disclosed in PHASE_12_REPORT.md. See FINAL_REPORT.md for current operational qualifications; earlier proposed-control wording below is historical.
+
 ## Phase12 runtime controls
 
 Implemented and exercised restricted production/CI runtime: non-root UID1000, read-only root, ALL capabilities dropped, no-new-privileges,128 process limit,512MiB memory/1CPU, bounded noexec temporary space and loopback-only rehearsal port. Production omits package managers/compiler/Prisma CLI and contains no baked env. Base digest is pinned; current Debian package upgrades are applied during production build. Runtime checks are in scripts/verify-container.mjs and hosted CI. Scan findings, residual upstream advisories and refresh policy are recorded in PHASE_12_REPORT. No scanner result is a security guarantee.
