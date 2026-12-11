@@ -1,6 +1,6 @@
 # PulseAI â€” Techmanion assessment
 
-Phases0-12 are implemented and verified: persistent monitoring, professional dashboard, grounded streaming assistant, incidents, payload insights, durable AI budget, hosted CI and hardened production containers. Live Groq structured output, assistant streaming and payload summaries pass. The application is deployed on Render; final verification and operational qualifications are in [FINAL_REPORT](docs/FINAL_REPORT.md).
+Phases0-12 are implemented and verified: persistent monitoring, professional dashboard, grounded streaming assistant, incidents, payload insights, durable AI budget, hosted CI and hardened production containers. Live Groq structured output, assistant streaming and payload summaries pass. The application is deployed on Render; final verification and operational qualifications are in [FINAL_REPORT](docs/FINAL_REPORT.pdf).
 
 The monitoring engine sends random JSON to `https://httpbin.org/anything` every five minutes and persists real HTTP results. The dashboard provides metrics, latency trends, history and JSON inspection. Selected optional assessment enhancement: **Option B â€” LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
 
@@ -34,7 +34,7 @@ Neon is the selected development database. Production database separation must b
 npm.cmd run check
 ```
 
-Runs lint, formatting, strict types, Vitest coverage and production builds. Individual commands: `npm.cmd test`, `npm.cmd run test:coverage`, `npm.cmd run build`. `npm.cmd start` runs compiled API; NODE_ENV=production also serves built frontend. Local startup/proxy/static delivery were exercised. Actual results: [Technical review](docs/FINAL_REPORT.md).
+Runs lint, formatting, strict types, Vitest coverage and production builds. Individual commands: `npm.cmd test`, `npm.cmd run test:coverage`, `npm.cmd run build`. `npm.cmd start` runs compiled API; NODE_ENV=production also serves built frontend. Local startup/proxy/static delivery were exercised. Actual results: [Technical review](docs/FINAL_REPORT.pdf).
 
 Verification: **155 unit/UI tests and46 isolated PostgreSQL integration tests passed**, plus Linux lint/format/types/build and audit0 findings. Core monitoring coverage remains100%; overall coverage is recorded separately in [TESTING](docs/TESTING.md). Browser checks passed against both development and compiled production containers at five viewport sizes, including inspector/keyboard, filters, offline recovery and axe accessibility. Run `npm.cmd exec -- playwright install chromium`, then `npm.cmd run test:browser` against the running local app. Screenshots/reports stay in ignored `artifacts/`.
 
@@ -48,11 +48,11 @@ Local production rehearsal: use [compose.production.yaml](compose.production.yam
 
 ## Deployment and limitations
 
-Live application: **https://pulse-ai-1-ikvd.onrender.com/**. Render + Neon + Groq + cron-job.org; public HTTP/readiness/history and successful cron transport verified on 2026-12-11. Free-tier cold starts/timeouts and capacity limits prevent a continuous-uptime guarantee. Production database separation and credential rotation remain unverified account-side checks. See [final report/runbook](docs/FINAL_REPORT.md) and [deployment](docs/DEPLOYMENT.md).
+Live application: **https://pulse-ai-1-ikvd.onrender.com/**. Render + Neon + Groq + cron-job.org; public HTTP/readiness/history and successful cron transport verified on 2026-12-11. Free-tier cold starts/timeouts and capacity limits prevent a continuous-uptime guarantee. Production database separation and credential rotation remain unverified account-side checks. See [final report/runbook](docs/FINAL_REPORT.pdf) and [deployment](docs/DEPLOYMENT.md).
 
 ## Project documentation
 
-[Architecture](docs/ARCHITECTURE.md), [setup](docs/SETUP.md), [API](docs/API.md), [database schema](docs/DATABASE.md), [testing](docs/TESTING.md), [AI costs](docs/AI_COST.md), [security](docs/SECURITY.md), [container review](docs/CONTAINER_REVIEW.md), [final verification report](docs/FINAL_REPORT.md).
+[Architecture](docs/ARCHITECTURE.md), [setup](docs/SETUP.md), [API](docs/API.md), [database schema](docs/DATABASE.md), [testing](docs/TESTING.md), [AI costs](docs/AI_COST.md), [security](docs/SECURITY.md), [container review](docs/CONTAINER_REVIEW.md), [final verification report](docs/FINAL_REPORT.pdf).
 
 ## Assumptions and future improvements
 

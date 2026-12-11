@@ -1,6 +1,10 @@
 # Changelog
 
-Final verification: [CI run48795877827](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48795877827) passed on840a360, including201 tests, production browser/runtime checks and55 responsive cases. Final brand accessibility correction passed expanded/collapsed/mobile full axe checks. See [FINAL_REPORT](FINAL_REPORT.md).
+## 2026-12-11: formatted final PDF report
+
+Replaced the Markdown final report with a concise two-page A4 PDF, embedded Poppins typography,12-point body text, one-inch content margins, cover page and clickable review links. Visually reviewed both pages and updated repository links. No application changes.
+
+Final verification: [CI run48795877827](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48795877827) passed on840a360, including201 tests, production browser/runtime checks and55 responsive cases. Final brand accessibility correction passed expanded/collapsed/mobile full axe checks. See [FINAL_REPORT](FINAL_REPORT.pdf).
 
 ## 2026-12-11: deployment verification and final handover
 
@@ -76,12 +80,12 @@ Moved Docker foundation before Phase3 (new Phase2A), leaving Phase12 for hardeni
 
 Finalized design under delegated authority: workspace/module boundaries, schema/DTOs, UTC/date rules, monitoring execution claims, incident baseline and severity, AI intent/quota/cache/stream design, UI/testing direction and hosting feasibility gate. Added DEC-007–009; retained previous decisions as history.
 
-Initialized private npm API/web workspaces, strict TypeScript, stable compatible pinned dependencies and lockfile, lint/format, Vite/Tailwind/React/TanStack Query, server-only environment validation, safe HTTP/logging/security infrastructure, liveness and compiled frontend delivery. Added 29 foundation tests and coverage output, verified actual dev/proxy/production startup. Git initialized locally without commit, remote, push or deployment. No database, monitoring, Socket.IO or AI feature functionality claimed. Final npm run check passed (lint, format, types,29 tests/coverage and both builds); final artifact/link/ignore/source/secret-bundle checks passed. See [Technical review](FINAL_REPORT.md) for exact results and first external dependency.
+Initialized private npm API/web workspaces, strict TypeScript, stable compatible pinned dependencies and lockfile, lint/format, Vite/Tailwind/React/TanStack Query, server-only environment validation, safe HTTP/logging/security infrastructure, liveness and compiled frontend delivery. Added 29 foundation tests and coverage output, verified actual dev/proxy/production startup. Git initialized locally without commit, remote, push or deployment. No database, monitoring, Socket.IO or AI feature functionality claimed. Final npm run check passed (lint, format, types,29 tests/coverage and both builds); final artifact/link/ignore/source/secret-bundle checks passed. See [Technical review](FINAL_REPORT.pdf) for exact results and first external dependency.
 
 ## 2026-12-10 — Phase 0
 
 Added documentation foundation: agent instructions, README, requirement traceability, stack, proposed architecture/design/schema/API/AI/UI/security/testing/deployment, phases, rules, decisions, progress, setup, and submission checklist.
 
-Added secret ignore rules and numbered configuration sections in tracked `.env.example` and local placeholder-only `.env`. Source PDF/master preserved. No application functionality, dependency installation, Git initialization/commit, cloud resources or deployment added. Verification results are maintained in [Technical review](FINAL_REPORT.md); no application check results are claimed.
+Added secret ignore rules and numbered configuration sections in tracked `.env.example` and local placeholder-only `.env`. Source PDF/master preserved. No application functionality, dependency installation, Git initialization/commit, cloud resources or deployment added. Verification results are maintained in [Technical review](FINAL_REPORT.pdf); no application check results are claimed.
 
 Verified 24 artifacts, 71 relative links, 36 requirement IDs, all 15 phases, environment consistency/empty credential fields, Markdown fences, and 10 Git ignore probes. Static checks passed after correcting the validator's count assumption and Windows newline handling. Phase 0 complete; Phase 1 architecture/design awaiting approval.

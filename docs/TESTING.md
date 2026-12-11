@@ -1,10 +1,10 @@
 # Testing strategy — verified database and monitoring
 
-Final verification: [CI run48795877827](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48795877827) passed on840a360, including201 tests, production browser/runtime checks and55 responsive cases. Final brand accessibility correction passed expanded/collapsed/mobile full axe checks. See [FINAL_REPORT](FINAL_REPORT.md).
+Final verification: [CI run48795877827](https://github.com/ali-bakht-jafry/Pulse-AI/actions/runs/48795877827) passed on840a360, including201 tests, production browser/runtime checks and55 responsive cases. Final brand accessibility correction passed expanded/collapsed/mobile full axe checks. See [FINAL_REPORT](FINAL_REPORT.pdf).
 
 ## Final hosted verification
 
-See [FINAL_REPORT](FINAL_REPORT.md) for 2026-12-11 public HTTP/history/provider checks and the latest passing hosted CI run48776011852 (201 unit/integration tests plus production browser/runtime and55 responsive cases). Final review also corrected the brand accessible name; earlier CI evidence is distinct from verification of this final correction.
+See [FINAL_REPORT](FINAL_REPORT.pdf) for 2026-12-11 public HTTP/history/provider checks and the latest passing hosted CI run48776011852 (201 unit/integration tests plus production browser/runtime and55 responsive cases). Final review also corrected the brand accessible name; earlier CI evidence is distinct from verification of this final correction.
 
 ## Phase12 verified runtime
 
@@ -34,7 +34,7 @@ Phase3 results:36 unit/component tests and12 PostgreSQL integration tests passed
 
 2026-12-11: all29 foundation tests/lint/types/coverage/build executed in Linux check image. Actual dev API/web proxy and production health/assets/404/non-root/secret boundaries verified. Disposable PostgreSQL passed authenticated TCP and temporary SQL transaction; not Prisma schema testing. Checker-level NODE_ENV=test removed so later production build uses correct mode; final result in FINAL_REPORT.
 
-Phase1 selection: monitoring engine comprehensive core; target>=90% statements/lines/functions and>=85% branches for that module once implemented. Phase2 foundation tests validate environment safety, HTTP middleware boundaries, and real UI health/error behavior; these do not meet comprehensive monitoring acceptance. Root Vitest projects separate Node API and jsdom UI environments. Coverage reports text/HTML/LCOV; no global threshold used to misrepresent incomplete features. See DEC-007–009 and [Technical review](FINAL_REPORT.md) for actual results.
+Phase1 selection: monitoring engine comprehensive core; target>=90% statements/lines/functions and>=85% branches for that module once implemented. Phase2 foundation tests validate environment safety, HTTP middleware boundaries, and real UI health/error behavior; these do not meet comprehensive monitoring acceptance. Root Vitest projects separate Node API and jsdom UI environments. Coverage reports text/HTML/LCOV; no global threshold used to misrepresent incomplete features. See DEC-007–009 and [Technical review](FINAL_REPORT.pdf) for actual results.
 
 TEST-001–003, UI-004, AI-005–009, PROJ-001–007. Foundation tests/configuration/scripts are implemented in Phase2. Selected core components: monitoring engine, history persistence/API, realtime delivery, incident logic, AI intent/quota gateway. Monitoring engine is selected for comprehensive testing because it connects scheduling, outbound IO, measurements, persistence, failure handling, and broadcast ordering. Foundation coverage is not monitoring-engine coverage.
 
@@ -55,4 +55,4 @@ Selected monitoring-module target (DEC-008): >=90% statements/lines/functions an
 
 CI Phase11 will automate npm lockfile install, lint, strict typecheck, unit/integration/component tests, coverage artifacts, production builds; PostgreSQL service container with readiness wait and test-only connection. Local scripts now include `npm run check`, `npm test`, `npm run test:coverage`. No hosted pipeline exists yet. Add relevant tests during each implementation phase rather than deferring correctness until Phase11.
 
-Manual deployment acceptance: real five-minute timestamps, persisted failures, browser live update/reconnect, actual retrieved chat facts, honest quota fallback, incident enrichment/fallback, secret absence, responsive keyboard flows. A controlled incident demonstration must use isolated test fixtures or clearly identified test infrastructure, not falsified production records. Record commands, dates, results, environment and limitations in [Technical review](FINAL_REPORT.md) and [Technical review](FINAL_REPORT.md).
+Manual deployment acceptance: real five-minute timestamps, persisted failures, browser live update/reconnect, actual retrieved chat facts, honest quota fallback, incident enrichment/fallback, secret absence, responsive keyboard flows. A controlled incident demonstration must use isolated test fixtures or clearly identified test infrastructure, not falsified production records. Record commands, dates, results, environment and limitations in [Technical review](FINAL_REPORT.pdf) and [Technical review](FINAL_REPORT.pdf).

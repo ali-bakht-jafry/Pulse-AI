@@ -2,7 +2,7 @@
 
 ## Final deployment review
 
-The live external trigger rejects missing authentication with401. Previously exposed credential rotation and separate production database identity are not verified; these remain account-side actions. Local/CI runtime restrictions are verified, but equivalent Render host settings were not inspected. Residual upstream image advisories are disclosed in CONTAINER_REVIEW.md. See FINAL_REPORT.md for current operational qualifications; earlier proposed-control wording below is historical.
+The live external trigger rejects missing authentication with401. Previously exposed credential rotation and separate production database identity are not verified; these remain account-side actions. Local/CI runtime restrictions are verified, but equivalent Render host settings were not inspected. Residual upstream image advisories are disclosed in CONTAINER_REVIEW.md. See FINAL_REPORT.pdf for current operational qualifications; earlier proposed-control wording below is historical.
 
 ## Phase12 runtime controls
 

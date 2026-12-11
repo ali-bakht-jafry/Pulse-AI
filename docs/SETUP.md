@@ -87,7 +87,7 @@ npm.cmd run build
 npm.cmd start
 ```
 
-`check` runs lint, formatting, strict types, coverage tests and production build. `start` launches the compiled API. In development mode it serves API only; after production configuration and build, it serves the compiled frontend from the same port too. Production requires DATABASE_URL and external scheduling requires a secret >=32 chars; Groq can remain unavailable with future feature fallback. No migration/container scripts exist until Phase3/12. Exact execution results are recorded in [Technical review](FINAL_REPORT.md), not implied by this command list.
+`check` runs lint, formatting, strict types, coverage tests and production build. `start` launches the compiled API. In development mode it serves API only; after production configuration and build, it serves the compiled frontend from the same port too. Production requires DATABASE_URL and external scheduling requires a secret >=32 chars; Groq can remain unavailable with future feature fallback. No migration/container scripts exist until Phase3/12. Exact execution results are recorded in [Technical review](FINAL_REPORT.pdf), not implied by this command list.
 
 ## External setup order
 
