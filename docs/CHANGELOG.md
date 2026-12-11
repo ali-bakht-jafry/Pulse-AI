@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11: responsive sidebar correction
+
+Fixed sidebar content clipping above the old650px breakpoint, preserved link/footer reachability on short desktops, kept branding/icons stable and reduced supplementary content at short heights. Added55-case responsive browser verification and CI coverage. No deployment.
+
 ## 2026-12-11: Phase12 hardening and live provider verification
 
 Verified live Groq structured output, assistant SSE and payload summaries. Pinned base digest, split minimal runtime, upgraded16 Debian packages, removed production package managers, added restricted production/CI Compose settings and actual runtime verification script.201 tests/full checks/browser/restart/secret scans passed; image rescan has0 fixable findings with unpatched vendor findings explicitly documented in PHASE_12_REPORT. Hosted CI confirmation is recorded in PROGRESS. No deployment or data reset.

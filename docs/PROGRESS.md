@@ -1,5 +1,11 @@
 # Project progress
 
+## Pre-deployment responsive navigation correction
+
+User requested sidebar clipping/responsiveness fixes before deployment. Fixed the desktop sidebar's viewport height and independent vertical scrolling at every height, prevented flex children/icons from shrinking, reduced footer spacing and kept branding on one line. Short desktop screens omit the supplementary monitor card to prioritize navigation; phone navigation remains in normal page flow. No provider/backend/deployment changes.
+
+Added scripts/verify-responsive.mjs and hosted CI execution for all five views at11 viewport sizes, including320px phones, tablet portrait/landscape,1366x768 and short desktop heights. It checks page overflow, keyboard/focus reachability of every sidebar link, footer reachability and axe accessibility at representative desktop/mobile widths. Evidence is under ignored artifacts/responsive-*.
+
 ## Phase12 complete
 
 User approved Phase12 and supplied Groq key in ignored.env. Structured model smoke, live assistant SSE and payload summaries passed using actual development data. Shared accounting recorded four calls,1470 input/366 output tokens, unknown usage0 at inspection. Earlier pending-key statements below are historical.

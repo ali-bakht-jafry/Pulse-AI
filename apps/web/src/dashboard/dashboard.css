@@ -68,6 +68,21 @@
   flex-direction: column;
   padding: 31px 18px 18px;
   z-index: 10;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #4e8168 #14251f;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+}
+.sidebar > * {
+  flex-shrink: 0;
+}
+.sidebar nav {
+  min-width: 0;
+}
+.sidebar .nav-item svg {
+  flex-shrink: 0;
 }
 .brand {
   display: flex;
@@ -81,6 +96,7 @@
   padding: 0 12px;
 }
 .brand-mark {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   width: 36px;
@@ -96,8 +112,9 @@
 }
 .brand small {
   display: block;
-  font-size: 10px;
-  letter-spacing: 2.2px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
   line-height: 1.6;
   color: #b0c2b7;
   font-weight: 500;
@@ -180,7 +197,7 @@ a.nav-item:hover {
 }
 .sidebar-bottom {
   margin-top: auto;
-  padding-top: 55px;
+  padding-top: 24px;
 }
 .sidebar-monitor {
   border: 1px solid #40594a;
@@ -1228,6 +1245,8 @@ a.nav-item:hover {
   .sidebar {
     position: static;
     width: 100%;
+    height: auto;
+    overflow: visible;
     padding: 17px 18px 0;
   }
   .brand {
@@ -1404,10 +1423,12 @@ a.nav-item:hover {
     left: 15px;
   }
 }
-@media (max-height: 650px) and (min-width: 768px) {
-  .sidebar {
-    overflow-y: auto;
+@media (max-height: 850px) and (min-width: 768px) {
+  .sidebar-monitor {
+    display: none;
   }
+}
+@media (max-height: 650px) and (min-width: 768px) {
   .sidebar-bottom {
     padding-top: 24px;
   }
