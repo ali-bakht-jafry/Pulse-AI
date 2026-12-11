@@ -1,6 +1,6 @@
-# Phase12: container hardening and live Groq verification
+# Container security review - 2026-12-11
 
-Authorized scope: local container hardening/review and controlled live provider checks. No cloud deployment, paid resources, schema changes or development fixtures.
+Scope: container hardening, runtime restrictions and controlled provider verification.
 
 ## Delivered
 
@@ -35,4 +35,4 @@ Final local image size:126,596,232 bytes (Docker inspect). Residual high/critica
 
 ## Reproduction and limits
 
-See SETUP/DEPLOYMENT for production rehearsal commands and TESTING for isolated CI checks. Run image scans locally against the final image, keep reports in ignored artifacts, refresh the base digest and official package upgrades periodically, then rerun CI/runtime checks. Debian package sources are intentionally current at build time, so a pinned base alone does not make builds byte-for-byte reproducible. Liveness does not prove DB/provider availability; deployment topology, trust-proxy settings, free-host capacity and public acceptance belong to Phase13. Phase14 covers final submission.
+See SETUP/DEPLOYMENT for production rehearsal commands and TESTING for isolated CI checks. Run image scans locally against the final image, keep reports in ignored artifacts, refresh the base digest and official package upgrades periodically, then rerun CI/runtime checks. Debian package sources are intentionally current at build time, so a pinned base alone does not make builds byte-for-byte reproducible. Liveness does not prove DB/provider availability; deployment limitations and public verification are documented in FINAL_REPORT.md.

@@ -34,6 +34,6 @@ Public desktop/mobile browser checks found no runtime errors or375px horizontal 
 
 ## Known limitations and acceptance
 
-No Render dashboard or deployment-log access was available for this final review. Production database isolation, exposed-secret rotation, independent scheduler ownership, long-duration uptime, actual account free-tier capacity and evaluator repository access are not certified. Runtime settings exercised in local/CI containers do not establish every Render host restriction. Residual upstream image advisories remain disclosed in [Phase 12 report](PHASE_12_REPORT.md); no claim of a vulnerability-free image is made.
+No Render dashboard or deployment-log access was available for this final review. Production database isolation, exposed-secret rotation, independent scheduler ownership, long-duration uptime, actual account free-tier capacity and evaluator repository access are not certified. Runtime settings exercised in local/CI containers do not establish every Render host restriction. Residual upstream image advisories remain disclosed in [Technical review](CONTAINER_REVIEW.md); no claim of a vulnerability-free image is made.
 
 The public dashboard is intentionally unauthenticated for assessment review and displays monitoring data. Do not send confidential payloads to it. The application and technical handover are ready for review with the qualifications above. Submission to recipients, repository visibility changes and paid upgrades require separate explicit instructions.

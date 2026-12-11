@@ -6,7 +6,7 @@ Four controlled physical calls (one structured smoke, assistant intent/answer, o
 
 Phase1 status: implementation design selected under DEC-007/008, runtime pending Phase7. The count-and-reserve mechanism is a fixed PostgreSQL transaction advisory lock with DB time, not a lock table. Trailing60min attempts include failed/unknown/reserved calls; no refunds; all SDK retries disabled unless separately reserved. Cache TTL60s/max200 with durable revision; process cache counters labeled since startup. Conservative token preflight and actual returned usage remain distinct. No paid billing is authorized. Later proposal wording below is superseded by these choices.
 
-Phase7 persistent accounting is implemented and tested. A live provider smoke remains pending the key; no measured real provider usage or billing is claimed. See PHASE_7_REPORT for current evidence. AI-005–009, PROJ-006. All changing provider facts below were checked 2026-12-10 and must be rechecked in Phase 7/13.
+Phase7 persistent accounting is implemented and tested. A live provider smoke remains pending the key; no measured real provider usage or billing is claimed. See FINAL_REPORT for current evidence. AI-005–009, PROJ-006. All changing provider facts below were checked 2026-12-10 and must be rechecked in Phase 7/13.
 
 Groq's published Free limits for `openai/gpt-oss-120b` at inspection: 30 requests/minute, 1,000/day, 8,000 tokens/minute, 200,000 tokens/day. Limits apply at organization level and the actual account console/headers may differ. Our 20/hour ceiling does not prevent hitting token limits or another application's shared organization allowance. [Groq rate limits](https://console.groq.com/docs/rate-limits).
 

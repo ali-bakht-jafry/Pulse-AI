@@ -1,6 +1,6 @@
 # PulseAI â€” Techmanion assessment
 
-Working name: **provisional**. Phases0-12 are implemented and verified: persistent monitoring, professional dashboard, grounded streaming assistant, incidents, payload insights, durable AI budget, hosted CI and hardened production containers. Live Groq structured output, assistant streaming and payload summaries pass. The application is deployed on Render; final verification and operational qualifications are in [FINAL_REPORT](docs/FINAL_REPORT.md).
+Phases0-12 are implemented and verified: persistent monitoring, professional dashboard, grounded streaming assistant, incidents, payload insights, durable AI budget, hosted CI and hardened production containers. Live Groq structured output, assistant streaming and payload summaries pass. The application is deployed on Render; final verification and operational qualifications are in [FINAL_REPORT](docs/FINAL_REPORT.md).
 
 The monitoring engine sends random JSON to `https://httpbin.org/anything` every five minutes and persists real HTTP results. The dashboard provides metrics, latency trends, history and JSON inspection. Selected optional assessment enhancement: **Option B â€” LLM-Powered Insights**, covering grounded monitoring chat, incident reporting, payload analysis, and cost controls.
 
@@ -34,11 +34,11 @@ Neon is the selected development database. Production database separation must b
 npm.cmd run check
 ```
 
-Runs lint, formatting, strict types, Vitest coverage and production builds. Individual commands: `npm.cmd test`, `npm.cmd run test:coverage`, `npm.cmd run build`. `npm.cmd start` runs compiled API; NODE_ENV=production also serves built frontend. Local startup/proxy/static delivery were exercised. Actual results: [PROGRESS](docs/PROGRESS.md).
+Runs lint, formatting, strict types, Vitest coverage and production builds. Individual commands: `npm.cmd test`, `npm.cmd run test:coverage`, `npm.cmd run build`. `npm.cmd start` runs compiled API; NODE_ENV=production also serves built frontend. Local startup/proxy/static delivery were exercised. Actual results: [Technical review](docs/FINAL_REPORT.md).
 
 Verification: **155 unit/UI tests and46 isolated PostgreSQL integration tests passed**, plus Linux lint/format/types/build and audit0 findings. Core monitoring coverage remains100%; overall coverage is recorded separately in [TESTING](docs/TESTING.md). Browser checks passed against both development and compiled production containers at five viewport sizes, including inspector/keyboard, filters, offline recovery and axe accessibility. Run `npm.cmd exec -- playwright install chromium`, then `npm.cmd run test:browser` against the running local app. Screenshots/reports stay in ignored `artifacts/`.
 
-Dashboard design applies the requested [UI UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill); [UI decisions](docs/UI_UX.md). Verified milestones are published to [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI) on main. Hosted Actions is implemented and passing; [Phase12 hardening evidence](docs/PHASE_12_REPORT.md) records runtime/advisory review.
+Dashboard design applies the requested [UI UX Pro Max skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill); [UI decisions](docs/UI_UX.md). Verified milestones are published to [Pulse-AI](https://github.com/ali-bakht-jafry/Pulse-AI) on main. Hosted Actions is implemented and passing; [Technical review](docs/CONTAINER_REVIEW.md) records runtime/advisory review.
 
 ## AI usage and cost
 
@@ -52,8 +52,8 @@ Live application: **https://pulse-ai-1-ikvd.onrender.com/**. Render + Neon + Gro
 
 ## Project documentation
 
-[Requirements](docs/REQUIREMENTS.md), [phases](docs/PHASES.md), [progress](docs/PROGRESS.md), [decisions](docs/DECISIONS.md), [design](docs/DESIGN.md), [UI/UX](docs/UI_UX.md), [security](docs/SECURITY.md), [rules](docs/RULES.md), [changelog](docs/CHANGELOG.md), [submission checklist](docs/SUBMISSION.md).
+[Architecture](docs/ARCHITECTURE.md), [setup](docs/SETUP.md), [API](docs/API.md), [database schema](docs/DATABASE.md), [testing](docs/TESTING.md), [AI costs](docs/AI_COST.md), [security](docs/SECURITY.md), [container review](docs/CONTAINER_REVIEW.md), [final verification report](docs/FINAL_REPORT.md).
 
 ## Assumptions and future improvements
 
-Implemented decisions include UTC storage, a bounded incident history window, stable pagination ordering and public assessment access without login. Future improvements include verified production database isolation, measured free-tier capacity and stronger deployment observability; uninterrupted monitoring requires hosting capacity that supports it. Original assessment: [PDF](Full%20Stack%20Engineer%20Take%20Home%20Test.pdf). Project constraints: [master prompt](Master_prompt.txt).
+Implemented decisions include UTC storage, a bounded incident history window, stable pagination ordering and public assessment access without login. Future improvements include verified production database isolation, measured free-tier capacity and stronger deployment observability; uninterrupted monitoring requires hosting capacity that supports it.

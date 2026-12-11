@@ -16,11 +16,11 @@ Fixed sidebar content clipping above the old650px breakpoint, preserved link/foo
 
 ## 2026-12-11: Phase12 hardening and live provider verification
 
-Verified live Groq structured output, assistant SSE and payload summaries. Pinned base digest, split minimal runtime, upgraded16 Debian packages, removed production package managers, added restricted production/CI Compose settings and actual runtime verification script.201 tests/full checks/browser/restart/secret scans passed; image rescan has0 fixable findings with unpatched vendor findings explicitly documented in PHASE_12_REPORT. Hosted CI confirmation is recorded in PROGRESS. No deployment or data reset.
+Verified live Groq structured output, assistant SSE and payload summaries. Pinned base digest, split minimal runtime, upgraded16 Debian packages, removed production package managers, added restricted production/CI Compose settings and actual runtime verification script.201 tests/full checks/browser/restart/secret scans passed; image rescan has0 fixable findings with unpatched vendor findings explicitly documented in CONTAINER_REVIEW. Hosted CI confirmation is recorded in FINAL_REPORT. No deployment or data reset.
 
 ## 2026-12-11: Phases 10 and 11
 
-Added bounded payload categorization/echo/size/field patterns, honest sampling, on-demand summaries and dedicated responsive UI. Full container checks and46 DB tests passed. Added isolated production-browser fixtures, expanded accessibility checks and GitHub Actions coverage/build/audit/browser workflow. Hosted verification result follows in PROGRESS; live Groq remains pending.
+Added bounded payload categorization/echo/size/field patterns, honest sampling, on-demand summaries and dedicated responsive UI. Full container checks and46 DB tests passed. Added isolated production-browser fixtures, expanded accessibility checks and GitHub Actions coverage/build/audit/browser workflow. Hosted verification result follows in FINAL_REPORT; live Groq remains pending.
 
 ## 2026-12-11: Phase 9 incidents
 
@@ -32,7 +32,7 @@ Added validated intents, safe bounded retrieval, SSE/cancellation, shared quota/
 
 ## 2026-12-11 — Phase7 AI foundation
 
-Added official Groq provider adapter, shared persistent trailing-hour quota, token preflight/actual usage/cost/duration accounting, bounded revision-aware cache and safe usage API. Added nullable duration/usage metadata migration; preserved development data.122 unit/UI and32 DB tests, lint/types/build and audit0 passed. Groq key remains pending; no live provider success claimed. See PHASE_7_REPORT.
+Added official Groq provider adapter, shared persistent trailing-hour quota, token preflight/actual usage/cost/duration accounting, bounded revision-aware cache and safe usage API. Added nullable duration/usage metadata migration; preserved development data.122 unit/UI and32 DB tests, lint/types/build and audit0 passed. Groq key remains pending; no live provider success claimed. See FINAL_REPORT.
 
 ## 2026-12-11 — Phase6 professional monitoring dashboard
 
@@ -50,7 +50,7 @@ Added fixed-target random JSON collection, bounded Axios HTTP/status/body/error 
 
 ## 2026-12-11 — Phase3 database implementation
 
-Added Prisma7 PostgreSQL schema/config/client generation and reviewed additive migration with explicit CHECK constraints; applied to disposable test DB then provided development Neon after preflight. Added real DB readiness, bounded pooling, test identity guards, integration runner and12 database tests plus6 guard tests;36 unit/component tests and Linux lint/types/build passed. Updated Docker generated-client mounts, migration tools and isolated test profile. No fake monitoring records, data reset or auto startup migration. Production packaging verification recorded in PROGRESS before milestone push.
+Added Prisma7 PostgreSQL schema/config/client generation and reviewed additive migration with explicit CHECK constraints; applied to disposable test DB then provided development Neon after preflight. Added real DB readiness, bounded pooling, test identity guards, integration runner and12 database tests plus6 guard tests;36 unit/component tests and Linux lint/types/build passed. Updated Docker generated-client mounts, migration tools and isolated test profile. No fake monitoring records, data reset or auto startup migration. Production packaging verification recorded in FINAL_REPORT before milestone push.
 
 Patched Prisma tooling's transitive Effect dependency to3.22.1 (DEC-013), verified actual installed version and zero audit findings; reran generation,36 tests/build checks and12 DB integration tests. Git preserves immutable migration bytes/checksums; BuildKit caches public npm downloads.
 
@@ -76,12 +76,12 @@ Moved Docker foundation before Phase3 (new Phase2A), leaving Phase12 for hardeni
 
 Finalized design under delegated authority: workspace/module boundaries, schema/DTOs, UTC/date rules, monitoring execution claims, incident baseline and severity, AI intent/quota/cache/stream design, UI/testing direction and hosting feasibility gate. Added DEC-007–009; retained previous decisions as history.
 
-Initialized private npm API/web workspaces, strict TypeScript, stable compatible pinned dependencies and lockfile, lint/format, Vite/Tailwind/React/TanStack Query, server-only environment validation, safe HTTP/logging/security infrastructure, liveness and compiled frontend delivery. Added 29 foundation tests and coverage output, verified actual dev/proxy/production startup. Git initialized locally without commit, remote, push or deployment. No database, monitoring, Socket.IO or AI feature functionality claimed. Final npm run check passed (lint, format, types,29 tests/coverage and both builds); final artifact/link/ignore/source/secret-bundle checks passed. See [PROGRESS](PROGRESS.md) for exact results and first external dependency.
+Initialized private npm API/web workspaces, strict TypeScript, stable compatible pinned dependencies and lockfile, lint/format, Vite/Tailwind/React/TanStack Query, server-only environment validation, safe HTTP/logging/security infrastructure, liveness and compiled frontend delivery. Added 29 foundation tests and coverage output, verified actual dev/proxy/production startup. Git initialized locally without commit, remote, push or deployment. No database, monitoring, Socket.IO or AI feature functionality claimed. Final npm run check passed (lint, format, types,29 tests/coverage and both builds); final artifact/link/ignore/source/secret-bundle checks passed. See [Technical review](FINAL_REPORT.md) for exact results and first external dependency.
 
 ## 2026-12-10 — Phase 0
 
 Added documentation foundation: agent instructions, README, requirement traceability, stack, proposed architecture/design/schema/API/AI/UI/security/testing/deployment, phases, rules, decisions, progress, setup, and submission checklist.
 
-Added secret ignore rules and numbered configuration sections in tracked `.env.example` and local placeholder-only `.env`. Source PDF/master preserved. No application functionality, dependency installation, Git initialization/commit, cloud resources or deployment added. Verification results are maintained in [PROGRESS](PROGRESS.md); no application check results are claimed.
+Added secret ignore rules and numbered configuration sections in tracked `.env.example` and local placeholder-only `.env`. Source PDF/master preserved. No application functionality, dependency installation, Git initialization/commit, cloud resources or deployment added. Verification results are maintained in [Technical review](FINAL_REPORT.md); no application check results are claimed.
 
 Verified 24 artifacts, 71 relative links, 36 requirement IDs, all 15 phases, environment consistency/empty credential fields, Markdown fences, and 10 Git ignore probes. Static checks passed after correcting the validator's count assumption and Windows newline handling. Phase 0 complete; Phase 1 architecture/design awaiting approval.
