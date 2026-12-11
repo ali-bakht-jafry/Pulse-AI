@@ -6,6 +6,7 @@ import { createAiCache } from './modules/ai/cache.js';
 import { createGateway } from './modules/ai/gateway.js';
 import { createGroqProvider } from './modules/ai/provider.js';
 import { createAssistant } from './modules/assistant/service.js';
+import { createPayloads } from './modules/payloads/service.js';
 import { createIncidentRepository } from './modules/incidents/repository.js';
 import { createEnrichment, startIncidentWorker } from './modules/incidents/enrichment.js';
 import { createApp } from './app.js';
@@ -40,6 +41,7 @@ const server = createServer(
     ...(database ? { incidents: createIncidentRepository(database) } : {}),
     ...(ai ? { ai } : {}),
     ...(ai && database ? { assistant: createAssistant(database, ai) } : {}),
+    ...(ai && database ? { payloads: createPayloads(database, ai) } : {}),
     execute: () => (execute ? execute() : Promise.resolve({ state: 'unavailable' })),
   }),
 );

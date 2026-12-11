@@ -18,6 +18,8 @@ import { assistantRoutes } from './modules/assistant/routes.js';
 import type { Assistant } from './modules/assistant/service.js';
 import { incidentRoutes } from './modules/incidents/routes.js';
 import type { IncidentRepository } from './modules/incidents/repository.js';
+import { payloadRoutes } from './modules/payloads/routes.js';
+import type { Payloads } from './modules/payloads/service.js';
 
 export function createApp(
   env: Environment,
@@ -29,6 +31,7 @@ export function createApp(
     ai?: AiFoundation;
     assistant?: Assistant;
     incidents?: IncidentRepository;
+    payloads?: Payloads;
   } = {},
 ) {
   const app = express();
@@ -83,6 +86,7 @@ export function createApp(
   app.use('/api', aiUsageRoutes(features.ai));
   app.use('/api', assistantRoutes(features.assistant));
   app.use('/api', incidentRoutes(features.incidents));
+  app.use('/api', payloadRoutes(features.payloads));
   app.use('/api', notFound);
   if (env.NODE_ENV === 'production') {
     const webRoot = fileURLToPath(new URL('../../web/dist/', import.meta.url));

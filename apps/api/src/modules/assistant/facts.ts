@@ -2,9 +2,23 @@ import type { Database } from '../../lib/database.js';
 import { createHistoryRepository } from '../history/repository.js';
 import { parseStatistics } from '../history/validation.js';
 import type { ResolvedIntent } from './intent.js';
+import { payloadFacts, payloadFallback } from '../payloads/features.js';
 
 export async function retrieveFacts(database: Database, intent: ResolvedIntent) {
   const { from, to, operation, limit } = intent;
+  if (operation === 'payload_summary') {
+    const payloads = await payloadFacts(database, {
+      from,
+      to,
+      ...(intent.success !== null ? { success: intent.success } : {}),
+    });
+    return {
+      operation,
+      range: { from: from.toISOString(), to: to.toISOString(), timezone: intent.timezone },
+      total: payloads.totalMatched,
+      values: { payloads },
+    };
+  }
   const where = {
     requestedAt: { gte: from, lt: to },
     ...(intent.success !== null ? { success: intent.success } : {}),
@@ -80,6 +94,7 @@ export function deterministicAnswer(facts: Facts) {
   const range = `${facts.range.from} to ${facts.range.to} (exclusive end; ${facts.range.timezone})`;
   if (facts.total === 0)
     return `No matching data was found for ${range}. No measurements or causes have been invented.`;
+  if ('payloads' in facts.values) return payloadFallback(facts.values.payloads);
   if ('averageLatencyMs' in facts.values) {
     const stats = facts.values;
     return `From ${range}: ${stats.total} monitoring attempts; ${stats.successful} successful and ${stats.failed} failed. Average HTTP response latency: ${stats.averageLatencyMs === null ? 'unavailable' : stats.averageLatencyMs.toFixed(2) + ' ms'}. Transport failures are excluded from that average.`;

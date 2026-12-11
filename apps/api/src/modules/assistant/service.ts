@@ -109,6 +109,11 @@ export function createAssistant(database: Database, ai: AiFoundation) {
 export type Assistant = ReturnType<typeof createAssistant>;
 
 function compactFacts(facts: Facts) {
+  if ('payloads' in facts.values) {
+    const { commonFields: ignored, ...safe } = facts.values.payloads;
+    void ignored;
+    return { ...facts, values: { payloads: safe } };
+  }
   if ('records' in facts.values)
     return {
       ...facts,

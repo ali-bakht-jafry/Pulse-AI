@@ -17,6 +17,7 @@ export function useRealtime() {
       void client.invalidateQueries({ queryKey: ['statistics'] });
       void client.invalidateQueries({ queryKey: ['records'] });
       void client.invalidateQueries({ queryKey: ['incidents'] });
+      void client.invalidateQueries({ queryKey: ['payloads'] });
       void client.invalidateQueries({ queryKey: ['ai-usage'] });
     });
     socket.on('disconnect', () => setConnection('reconnecting'));
@@ -26,6 +27,7 @@ export function useRealtime() {
       if (!eventSchema.safeParse(event).success) return;
       void client.invalidateQueries({ queryKey: ['statistics'] });
       // Let a person reading or inspecting the table choose when its rows move.
+      void client.invalidateQueries({ queryKey: ['payloads'] });
       setPending(true);
     });
     const incidentUpdated = (event: unknown) => {
