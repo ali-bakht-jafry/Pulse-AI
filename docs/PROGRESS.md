@@ -1,5 +1,9 @@
 # Project progress
 
+## Phase 8 complete
+
+Grounded assistant, real SSE, safe database retrieval, cache and professional accessible UI are implemented and verified. Full container check and 37 isolated DB tests passed; actual browser fallback passed three viewport sizes and axe. See [Phase 8 report](PHASE_8_REPORT.md). Live Groq verification remains pending the key. Continuing authorized Phases 9-11.
+
 Updated: 2026-12-11 (Asia/Karachi).
 
 ## Current delivery — Phases7 through11

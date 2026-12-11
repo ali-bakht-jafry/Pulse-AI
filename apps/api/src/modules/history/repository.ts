@@ -81,6 +81,10 @@ export function createHistoryRepository(database: Database) {
     },
     async statistics(filters: StatisticsFilters) {
       const { from, to, bucketMinutes } = filters;
+      const successFilter =
+        filters.success === undefined
+          ? Prisma.empty
+          : Prisma.sql` AND success = ${filters.success}`;
       const aggregate = Prisma.sql`count(*)::int AS total, count(*) FILTER (WHERE success)::int AS successful,
         count("statusCode")::int AS responses,
         avg("latencyMs") FILTER (WHERE "statusCode" IS NOT NULL) AS "averageLatencyMs",
@@ -88,14 +92,17 @@ export function createHistoryRepository(database: Database) {
       const [totals, trend, latest] = await database.$transaction(
         [
           database.$queryRaw<Aggregate[]>(
-            Prisma.sql`SELECT ${aggregate} FROM "MonitoringRecord" WHERE "requestedAt" >= ${from} AND "requestedAt" < ${to}`,
+            Prisma.sql`SELECT ${aggregate} FROM "MonitoringRecord" WHERE "requestedAt" >= ${from} AND "requestedAt" < ${to}${successFilter}`,
           ),
           database.$queryRaw<
             Trend[]
           >(Prisma.sql`SELECT date_bin(${bucketMinutes + ' minutes'}::interval, "requestedAt", '1970-01-01'::timestamptz) AS timestamp, ${aggregate}
-          FROM "MonitoringRecord" WHERE "requestedAt" >= ${from} AND "requestedAt" < ${to} GROUP BY 1 ORDER BY 1 LIMIT 288`),
+          FROM "MonitoringRecord" WHERE "requestedAt" >= ${from} AND "requestedAt" < ${to}${successFilter} GROUP BY 1 ORDER BY 1 LIMIT 288`),
           database.monitoringRecord.findFirst({
-            where: { requestedAt: { gte: from, lt: to } },
+            where: {
+              requestedAt: { gte: from, lt: to },
+              ...(filters.success !== undefined ? { success: filters.success } : {}),
+            },
             select: { requestedAt: true },
             orderBy: { requestedAt: 'desc' },
           }),

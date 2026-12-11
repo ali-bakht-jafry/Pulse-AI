@@ -5,6 +5,7 @@ import { createAccounting } from './modules/ai/accounting.js';
 import { createAiCache } from './modules/ai/cache.js';
 import { createGateway } from './modules/ai/gateway.js';
 import { createGroqProvider } from './modules/ai/provider.js';
+import { createAssistant } from './modules/assistant/service.js';
 import { createApp } from './app.js';
 import { loadEnvironment } from './config/load-env.js';
 import { createLogger } from './lib/logger.js';
@@ -35,6 +36,7 @@ const server = createServer(
   createApp(env, logger, database ? () => verifyDatabase(database) : undefined, {
     ...(database ? { history: createHistoryRepository(database) } : {}),
     ...(ai ? { ai } : {}),
+    ...(ai && database ? { assistant: createAssistant(database, ai) } : {}),
     execute: () => (execute ? execute() : Promise.resolve({ state: 'unavailable' })),
   }),
 );

@@ -1,5 +1,9 @@
 # API contracts — Phase 1 selected design
 
+## Implemented Phase 8 assistant
+
+`POST /api/ai/chat` accepts `{question, timezone}`; question is 1-2000 characters and time zone is an IANA name. Returns SSE context/delta/complete events; deltas are provisional until complete. Invalid/ambiguous ranges return 400, unavailable DB returns 503 and busy/rate limited requests return 429. Client disconnect aborts upstream. Complete includes mode, reason, measured facts, resolved range and call IDs. Missing provider/quota/invalid output returns deterministic facts.
+
 Phase7 implements GET `/api/ai/usage`: trailing-hour used/remaining/limit, actual known token totals, unknown-usage count, equivalent paid estimate (not billing), per-state/purpose counts, configured-model/provider flag and process-local cache metrics. No query overrides; safe503 on unavailable accounting. AI credentials never appear in this response. Assistant/incident/payload routes are implemented in their next authorized phases.
 
 ## Phase5 implemented transport

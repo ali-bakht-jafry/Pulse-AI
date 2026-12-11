@@ -13,6 +13,10 @@ const list = base.extend({
   sortOrder: z.enum(['asc', 'desc']).default('desc'),
 });
 const stats = base.extend({
+  success: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .optional(),
   bucketMinutes: z.coerce
     .number()
     .pipe(z.union([z.literal(5), z.literal(15), z.literal(60), z.literal(360), z.literal(1440)]))
@@ -43,7 +47,11 @@ export function parseStatistics(query: unknown, now = new Date()) {
   // Epoch-aligned partial buckets may add one at either edge.
   if (Math.ceil(span / (bucketMinutes * 60_000)) + 1 > 288)
     throw new InvalidQuery('Use a wider trend bucket');
-  return { ...dates, bucketMinutes };
+  return {
+    ...dates,
+    bucketMinutes,
+    ...(parsed.data.success !== undefined ? { success: parsed.data.success } : {}),
+  };
 }
 export type ListFilters = ReturnType<typeof parseList>;
 export type StatisticsFilters = ReturnType<typeof parseStatistics>;

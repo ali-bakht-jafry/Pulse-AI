@@ -28,6 +28,14 @@ import { useRealtime } from './use-realtime';
 import './dashboard.css';
 
 const LatencyChart = lazy(() => import('./LatencyChart'));
+const AssistantPanel = lazy(() => import('./AssistantPanel'));
+type View = 'overview' | 'history' | 'assistant';
+const viewFromHash = (): View =>
+  window.location.hash === '#assistant'
+    ? 'assistant'
+    : window.location.hash === '#history'
+      ? 'history'
+      : 'overview';
 const ranges: Record<Range, string> = {
   '24h': 'Last 24 hours',
   '7d': 'Last 7 days',
@@ -41,9 +49,8 @@ const initialFilters: HistoryFilters = {
 };
 
 export function Dashboard() {
-  const [view, setView] = useState(() =>
-    window.location.hash === '#history' ? 'history' : 'overview',
-  );
+  const [view, setView] = useState<View>(viewFromHash);
+  const monitoringView = view === 'overview' || view === 'history';
   const [range, setRange] = useState<Range>('24h');
   const [filters, setFilters] = useState<HistoryFilters>(initialFilters);
   const [selected, setSelected] = useState<string | null>(null);
@@ -54,15 +61,18 @@ export function Dashboard() {
     queryKey: ['statistics', range],
     queryFn: ({ signal }) => getStatistics(range, signal),
     refetchInterval: 60_000,
+    enabled: monitoringView,
   });
   const records = useQuery({
     queryKey: ['records', range, filters],
     queryFn: ({ signal }) => getRecords(range, filters, signal),
     refetchInterval: realtime.pending ? false : 60_000,
+    enabled: monitoringView,
   });
   useEffect(() => {
     const change = () => {
       if (window.location.hash === '#history') setView('history');
+      else if (window.location.hash === '#assistant') setView('assistant');
       else if (window.location.hash === '#overview' || window.location.hash === '')
         setView('overview');
     };
@@ -126,10 +136,14 @@ export function Dashboard() {
             <ShieldAlert size={18} aria-hidden="true" />
             Incidents<span className="soon">Soon</span>
           </div>
-          <div className="nav-item future">
+          <a
+            href="#assistant"
+            className={view === 'assistant' ? 'nav-item active' : 'nav-item'}
+            aria-current={view === 'assistant' ? 'page' : undefined}
+          >
             <Sparkles size={18} aria-hidden="true" />
-            AI insights<span className="soon">Soon</span>
-          </div>
+            Assistant
+          </a>
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-monitor">
@@ -169,7 +183,13 @@ export function Dashboard() {
           <div className="breadcrumb">
             <span>Workspace</span>
             <span className="breadcrumb-slash">/</span>
-            <strong>{view === 'history' ? 'Request history' : 'Overview'}</strong>
+            <strong>
+              {view === 'assistant'
+                ? 'Assistant'
+                : view === 'history'
+                  ? 'Request history'
+                  : 'Overview'}
+            </strong>
           </div>
           <div className={'connection-pill ' + realtime.connection} role="status">
             <span className="status-dot" aria-hidden="true" />
@@ -184,60 +204,74 @@ export function Dashboard() {
                 YOUR MONITORING WORKSPACE
               </div>
               <h1>
-                {view === 'history' ? 'Request history' : 'Monitoring overview'}
+                {view === 'assistant'
+                  ? 'Monitoring assistant'
+                  : view === 'history'
+                    ? 'Request history'
+                    : 'Monitoring overview'}
                 <span className="heading-dot">.</span>
               </h1>
               <p>
-                {view === 'history'
-                  ? 'The complete picture behind every request.'
-                  : 'A real-time pulse on your API performance.'}
+                {view === 'assistant'
+                  ? 'Useful answers, grounded in measured data.'
+                  : view === 'history'
+                    ? 'The complete picture behind every request.'
+                    : 'A real-time pulse on your API performance.'}
               </p>
             </div>
-            <div className="page-actions">
-              <label className="range-control">
-                <Clock3 size={16} aria-hidden="true" />
-                <span className="sr-only">Time range</span>
-                <select
-                  value={range}
-                  onChange={(e) => {
-                    setRange(e.target.value as Range);
-                    setFilters({ ...filters, page: 1 });
-                    realtime.clearPending();
-                  }}
-                >
-                  {Object.entries(ranges).map(([value, label]) => (
-                    <option value={value} key={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button className="button refresh-button" disabled={fetching} onClick={refresh}>
-                <RefreshCw size={15} className={fetching ? 'refreshing' : ''} aria-hidden="true" />
-                {fetching ? 'Refreshing' : 'Refresh data'}
-              </button>
+            {monitoringView && (
+              <div className="page-actions">
+                <label className="range-control">
+                  <Clock3 size={16} aria-hidden="true" />
+                  <span className="sr-only">Time range</span>
+                  <select
+                    value={range}
+                    onChange={(e) => {
+                      setRange(e.target.value as Range);
+                      setFilters({ ...filters, page: 1 });
+                      realtime.clearPending();
+                    }}
+                  >
+                    {Object.entries(ranges).map(([value, label]) => (
+                      <option value={value} key={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <button className="button refresh-button" disabled={fetching} onClick={refresh}>
+                  <RefreshCw
+                    size={15}
+                    className={fetching ? 'refreshing' : ''}
+                    aria-hidden="true"
+                  />
+                  {fetching ? 'Refreshing' : 'Refresh data'}
+                </button>
+              </div>
+            )}
+          </div>
+          {monitoringView && (
+            <div className="context-line">
+              <span>
+                <Globe2 size={13} aria-hidden="true" />
+                <span className="mono">httpbin.org/anything</span>
+                <span className="context-divider" />
+                <span>POST</span>
+              </span>
+              <span>
+                {statistics.dataUpdatedAt
+                  ? `Synced ${utc(new Date(statistics.dataUpdatedAt).toISOString())} UTC`
+                  : 'Waiting for monitoring data'}
+              </span>
             </div>
-          </div>
-          <div className="context-line">
-            <span>
-              <Globe2 size={13} aria-hidden="true" />
-              <span className="mono">httpbin.org/anything</span>
-              <span className="context-divider" />
-              <span>POST</span>
-            </span>
-            <span>
-              {statistics.dataUpdatedAt
-                ? `Synced ${utc(new Date(statistics.dataUpdatedAt).toISOString())} UTC`
-                : 'Waiting for monitoring data'}
-            </span>
-          </div>
+          )}
           {realtime.connection !== 'live' && realtime.connection !== 'connecting' && (
             <div className="inline-warning" role="status">
               Live updates are interrupted. Saved data remains available; it refreshes periodically
               and when the connection recovers.
             </div>
           )}
-          {statistics.isError && (
+          {monitoringView && statistics.isError && (
             <div className="error-banner" role="alert">
               <TriangleAlert size={19} aria-hidden="true" />
               <div>
@@ -465,19 +499,32 @@ export function Dashboard() {
               </div>
             </>
           )}
-          <HistoryPanel
-            records={records.data?.data ?? []}
-            total={records.data?.meta.total ?? 0}
-            totalPages={records.data?.meta.totalPages ?? 0}
-            filters={filters}
-            onFilters={setFilters}
-            onInspect={setSelected}
-            loading={records.isPending}
-            error={records.isError}
-            onRetry={() => void records.refetch()}
-            pending={realtime.pending}
-            onUpdate={refresh}
-          />
+          {monitoringView && (
+            <HistoryPanel
+              records={records.data?.data ?? []}
+              total={records.data?.meta.total ?? 0}
+              totalPages={records.data?.meta.totalPages ?? 0}
+              filters={filters}
+              onFilters={setFilters}
+              onInspect={setSelected}
+              loading={records.isPending}
+              error={records.isError}
+              onRetry={() => void records.refetch()}
+              pending={realtime.pending}
+              onUpdate={refresh}
+            />
+          )}
+          {view === 'assistant' && (
+            <Suspense
+              fallback={
+                <div className="panel-state" role="status">
+                  Loading assistant…
+                </div>
+              }
+            >
+              <AssistantPanel />
+            </Suspense>
+          )}
           <footer className="page-footer">
             <span>
               <Radio size={13} aria-hidden="true" />

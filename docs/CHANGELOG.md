@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11: Phase 8 assistant
+
+Added validated intents, safe bounded retrieval, SSE/cancellation, shared quota/cache integration, measured-data fallbacks and assistant/usage UI. Container checks, 37 DB tests and actual browser fallback/accessibility passed; live Groq pending.
+
 ## 2026-12-11 — Phase7 AI foundation
 
 Added official Groq provider adapter, shared persistent trailing-hour quota, token preflight/actual usage/cost/duration accounting, bounded revision-aware cache and safe usage API. Added nullable duration/usage metadata migration; preserved development data.122 unit/UI and32 DB tests, lint/types/build and audit0 passed. Groq key remains pending; no live provider success claimed. See PHASE_7_REPORT.

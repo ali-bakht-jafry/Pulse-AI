@@ -14,6 +14,8 @@ import { triggerRoutes } from './modules/monitoring/routes.js';
 import type { ExecutionResult } from './modules/monitoring/service.js';
 import { aiUsageRoutes } from './modules/ai/routes.js';
 import type { AiFoundation } from './modules/ai/routes.js';
+import { assistantRoutes } from './modules/assistant/routes.js';
+import type { Assistant } from './modules/assistant/service.js';
 
 export function createApp(
   env: Environment,
@@ -23,6 +25,7 @@ export function createApp(
     history?: HistoryRepository;
     execute?: () => Promise<ExecutionResult>;
     ai?: AiFoundation;
+    assistant?: Assistant;
   } = {},
 ) {
   const app = express();
@@ -75,6 +78,7 @@ export function createApp(
   app.use('/api', historyRoutes(features.history));
   app.use('/api', triggerRoutes(env, features.execute));
   app.use('/api', aiUsageRoutes(features.ai));
+  app.use('/api', assistantRoutes(features.assistant));
   app.use('/api', notFound);
   if (env.NODE_ENV === 'production') {
     const webRoot = fileURLToPath(new URL('../../web/dist/', import.meta.url));
